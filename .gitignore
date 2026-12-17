@@ -1,0 +1,21 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# Temp & Logs
+*.log
+*.tmp
+~*.xlsx
+
+# Python
+__pycache__/
+*.py[cod]
+
+# RPG Maker MV runtime save files
+game/save/

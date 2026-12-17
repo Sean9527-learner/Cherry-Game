@@ -1,0 +1,126 @@
+{
+  "source_sheet": "城堡區域",
+  "total_rooms": 12,
+  "rooms": [
+    {
+      "id": "living_room",
+      "name": "客廳",
+      "floor": "一樓",
+      "move_ap_cost": 0,
+      "loot_categories": [
+        "生活用品"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bathroom",
+      "name": "浴室",
+      "floor": "一樓",
+      "move_ap_cost": 0,
+      "loot_categories": [
+        "生活用品"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "lab",
+      "name": "調藥室",
+      "floor": "二樓",
+      "move_ap_cost": 0,
+      "loot_categories": [
+        "藥水",
+        "書"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "lab_secret",
+      "name": "調藥室密室",
+      "floor": "二樓",
+      "move_ap_cost": 0,
+      "loot_categories": [
+        "黑暗藥水",
+        "禁書"
+      ],
+      "notes": "男主 2 秘密據點"
+    },
+    {
+      "id": "kitchen",
+      "name": "廚房",
+      "floor": "一樓",
+      "move_ap_cost": 0,
+      "loot_categories": [
+        "食物"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "room_mc",
+      "name": "女主房間",
+      "floor": "二樓",
+      "move_ap_cost": 0,
+      "loot_categories": [],
+      "notes": "睡覺（結算隔天 AP）"
+    },
+    {
+      "id": "room_charA",
+      "name": "男主 1 房間",
+      "floor": "二樓",
+      "move_ap_cost": 0,
+      "loot_categories": [
+        "生活用品"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "room_charB",
+      "name": "男主 2 房間",
+      "floor": "二樓",
+      "move_ap_cost": 0,
+      "loot_categories": [
+        "書"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "room_charC",
+      "name": "男主 3 房間",
+      "floor": "一樓",
+      "move_ap_cost": 0,
+      "loot_categories": [
+        "玩具",
+        "食物"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "balcony",
+      "name": "陽台",
+      "floor": "二樓",
+      "move_ap_cost": 0,
+      "loot_categories": [],
+      "notes": ""
+    },
+    {
+      "id": "garden",
+      "name": "花園",
+      "floor": "戶外",
+      "move_ap_cost": 0,
+      "loot_categories": [
+        "花"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "basement",
+      "name": "地下堡壘",
+      "floor": "戶外地下",
+      "move_ap_cost": 0,
+      "loot_categories": [
+        "藥水",
+        "書"
+      ],
+      "notes": "男主 1 秘密據點"
+    }
+  ]
+}

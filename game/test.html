@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>遊戲系統測試 V0.4</title>
+
+    <style>
+
+        body {
+            background: #222;
+            color: white;
+            font-family: sans-serif;
+            padding: 30px;
+        }
+
+        pre {
+            background: #333;
+            padding: 20px;
+            border-radius: 10px;
+            white-space: pre-wrap;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            background: #555;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #777;
+        }
+
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        button.selected {
+            background: #a05c76;
+        }
+
+        #time {
+            font-size: 28px;
+            color: #e5c18d;
+        }
+
+        #apText {
+            font-size: 24px;
+        }
+
+        .barBackground {
+            width: 100%;
+            max-width: 500px;
+            height: 22px;
+            background: #444;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        #apBar {
+            background: #65b88b;
+        }
+
+        .affectionBar {
+            background: #cc7895;
+        }
+
+        #message {
+            color: #e5c18d;
+            min-height: 24px;
+        }
+
+        #selectedCharacter {
+            color: #e8a0ba;
+        }
+
+        #interactionStatus {
+            color: #ccc;
+            line-height: 1.8;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #555;
+            margin: 25px 0;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>遊戲核心系統測試 V0.4</h1>
+
+    <h2>日期與時間系統</h2>
+
+    <p id="time"></p>
+
+    <button class="gameAction" onclick="nextPeriod()">
+        消磨時間
+    </button>
+
+    <button class="gameAction" onclick="goToSleep()">
+        回房睡覺
+    </button>
+
+    <hr>
+
+    <h2>AP 體力系統</h2>
+
+    <p id="apText"></p>
+
+    <div class="barBackground">
+        <div id="apBar" class="bar"></div>
+    </div>
+
+    <hr>
+
+    <h2>三位男主角好感度</h2>
+
+    <p id="affectionText1"></p>
+
+    <div class="barBackground">
+        <div id="affectionBar1"
+             class="bar affectionBar"></div>
+    </div>
+
+    <p id="affectionText2"></p>
+
+    <div class="barBackground">
+        <div id="affectionBar2"
+             class="bar affectionBar"></div>
+    </div>
+
+    <p id="affectionText3"></p>
+
+    <div class="barBackground">
+        <div id="affectionBar3"
+             class="bar affectionBar"></div>
+    </div>
+
+    <hr>
+
+    <h2>選擇互動對象</h2>
+
+    <button id="male01"
+            onclick="selectCharacter('male01')">
+        男主角 1
+    </button>
+
+    <button id="male02"
+            onclick="selectCharacter('male02')">
+        男主角 2
+    </button>
+
+    <button id="male03"
+            onclick="selectCharacter('male03')">
+        男主角 3
+    </button>
+
+    <h3 id="selectedCharacter"></h3>
+
+    <h3>人物互動測試</h3>
+
+    <button class="gameAction"
+            onclick="interact('talk')">
+        聊天 -15 AP
+    </button>
+
+    <button class="gameAction"
+            onclick="interact('gift')">
+        普通禮物 -10 AP
+    </button>
+
+    <button class="gameAction"
+            onclick="interact('favoriteGift')">
+        偏好禮物 -10 AP
+    </button>
+
+    <button class="gameAction"
+            onclick="interact('blood')">
+        獻血 -20 AP
+    </button>
+
+    <button class="gameAction"
+            onclick="interact('intimate')">
+        親密互動 -30 AP
+    </button>
+
+    <p id="interactionStatus"></p>
+
+    <hr>
+
+    <h2>小遊戲測試</h2>
+
+    <button class="gameAction"
+            onclick="doAction('laundry')">
+        衣物分類 -10 AP
+    </button>
+
+    <button class="gameAction"
+            onclick="doAction('cards')">
+        翻牌小遊戲 -10 AP
+    </button>
+
+    <button class="gameAction"
+            onclick="doAction('baking')">
+        烤蛋糕 -10 AP
+    </button>
+
+    <hr>
+
+    <h2>遊戲提示</h2>
+
+    <p id="message">等待玩家操作。</p>
+
+    <hr>
+
+    <h2>開發測試工具</h2>
+
+    <button class="gameAction" onclick="recoverAP()">
+        測試恢復 +20 AP
+    </button>
+
+    <button class="gameAction"
+            onclick="testAffection(10)">
+        測試好感度 +10
+    </button>
+
+    <button class="gameAction"
+            onclick="testAffection(-10)">
+        測試好感度 -10
+    </button>
+
+    <button onclick="resetGame()">
+        重設遊戲
+    </button>
+
+    <pre id="result"></pre>
+
+    <!-- 依序載入遊戲插件 -->
+
+    <script src="js/plugins/01_Game_Core.js"></script>
+    <script src="js/plugins/02_Game_Time.js"></script>
+    <script src="js/plugins/03_Game_AP.js"></script>
+    <script src="js/plugins/04_Game_Affection.js"></script>
+
+    <script>
+
+        // 預設選擇男主角1
+        let selectedCharacter = "male01";
+
+        // 更新遊戲畫面
+        function updateDisplay() {
+
+            document.getElementById("time")
+                .textContent = GameTime.getDisplayText();
+
+            document.getElementById("apText")
+                .textContent =
+                "AP：" + GameAP.getDisplayText();
+
+            let percentage =
+                GameAP.getAP() /
+                GameAP.getMaxAP() * 100;
+
+            let bar =
+                document.getElementById("apBar");
+
+            bar.style.width = percentage + "%";
+
+            if (percentage <= 20) {
+                bar.style.background = "#ce6262";
+            } else if (percentage <= 50) {
+                bar.style.background = "#d5a148";
+            } else {
+                bar.style.background = "#65b88b";
+            }
+
+            // 更新三位男主角好感度
+            let characters = [
+                "male01",
+                "male02",
+                "male03"
+            ];
+
+            characters.forEach(function (id, index) {
+
+                let value = GameAffection.get(id);
+
+                document.getElementById(
+                    "affectionText" + (index + 1)
+                ).textContent =
+                    GameAffection.characters[id] +
+                    "：" + value + " / 100";
+
+                document.getElementById(
+                    "affectionBar" + (index + 1)
+                ).style.width =
+                    value /
+                    GameCore.config.maxAffection *
+                    100 + "%";
+
+                // 標示目前選擇的人物
+                document.getElementById(id)
+                    .classList.toggle(
+                        "selected",
+                        id === selectedCharacter
+                    );
+
+            });
+
+            // 顯示目前選擇的角色
+            document.getElementById("selectedCharacter")
+                .textContent =
+                "目前對象：" +
+                GameAffection.characters[
+                    selectedCharacter
+                ];
+
+            // 顯示互動解鎖狀態
+            let affection = GameAffection.get(
+                selectedCharacter
+            );
+
+            let bloodCount =
+                GameAffection.getDailyCount(
+                    selectedCharacter, "blood"
+                );
+
+            let bloodRequired =
+                GameAffection.rules.blood.required;
+
+            let intimateRequired =
+                GameAffection.rules.intimate.required;
+
+            document.getElementById("interactionStatus")
+                .textContent =
+                "獻血：" +
+                (affection >= bloodRequired
+                    ? "已解鎖"
+                    : "尚未解鎖（需要好感度 " +
+                      bloodRequired + "）") +
+                "｜今日次數 " + bloodCount + "/1" +
+                "；親密互動：" +
+                (affection >= intimateRequired
+                    ? "已解鎖"
+                    : "尚未解鎖（需要好感度 " +
+                      intimateRequired + "）");
+
+            // 遊戲結束後停用活動按鈕
+            document.querySelectorAll(".gameAction")
+                .forEach(function (button) {
+
+                    button.disabled =
+                        GameTime.isFinished();
+
+                });
+
+            // 顯示目前遊戲資料
+            document.getElementById("result")
+                .textContent = JSON.stringify(
+                    GameCore.state, null, 4
+                );
+
+        }
+
+        // 顯示提示
+        function showMessage(text) {
+
+            document.getElementById("message")
+                .textContent = text;
+
+        }
+
+        // 選擇男主角
+        function selectCharacter(id) {
+
+            selectedCharacter = id;
+
+            showMessage(
+                "已選擇 " +
+                GameAffection.characters[id]
+            );
+
+            updateDisplay();
+
+        }
+
+        // 人物互動
+        function interact(actionId) {
+
+            let message = GameAffection.interact(
+                selectedCharacter,
+                actionId
+            );
+
+            showMessage(message);
+            updateDisplay();
+
+        }
+
+        // 消磨時間
+        function nextPeriod() {
+
+            let result = GameTime.nextPeriod();
+
+            if (result === "forcedSleep") {
+
+                showMessage(
+                    "妳因熬夜而睡著了。" +
+                    "隔天體力為50 AP。"
+                );
+
+            } else if (result === "finished") {
+
+                showMessage("遊戲期限已結束。");
+
+            } else {
+
+                showMessage("時間流逝了。");
+
+            }
+
+            updateDisplay();
+
+        }
+
+        // 回房睡覺
+        function goToSleep() {
+
+            if (GameAP.sleepNow()) {
+
+                if (GameTime.isFinished()) {
+
+                    showMessage("遊戲期限已結束。");
+
+                } else {
+
+                    showMessage(
+                        "休息完畢，迎接新的一天。" +
+                        "目前體力：" +
+                        GameAP.getAP() + " AP。"
+                    );
+
+                }
+
+            } else {
+
+                showMessage("請先回到自己的房間。");
+
+            }
+
+            updateDisplay();
+
+        }
+
+        // 小遊戲測試
+        function doAction(actionId) {
+
+            showMessage(
+                GameAP.performAction(actionId)
+            );
+
+            updateDisplay();
+
+        }
+
+        // 測試恢復AP
+        function recoverAP() {
+
+            if (GameAP.recover(20)) {
+
+                showMessage("體力恢復。");
+
+            } else {
+
+                showMessage("目前無法恢復體力。");
+
+            }
+
+            updateDisplay();
+
+        }
+
+        // 測試增加或減少好感度
+        function testAffection(amount) {
+
+            let change = GameAffection.add(
+                selectedCharacter,
+                amount
+            );
+
+            if (change !== false) {
+
+                showMessage(
+                    "好感度測試完成，實際變化：" +
+                    change
+                );
+
+            }
+
+            updateDisplay();
+
+        }
+
+        // 重設遊戲
+        function resetGame() {
+
+            GameCore.reset();
+
+            selectedCharacter = "male01";
+
+            showMessage("遊戲已重設。");
+
+            updateDisplay();
+
+        }
+
+        updateDisplay();
+
+    </script>
+
+</body>
+
+</html>

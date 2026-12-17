@@ -1,0 +1,327 @@
+{
+  "source_sheet": "角色與事件鎖",
+  "special_events": [
+    {
+      "id": "evt_A_01",
+      "name": "陽台澆玫瑰花",
+      "character": "男主 1",
+      "location": "陽台",
+      "schedule_window": null,
+      "affection_required": 20,
+      "description": null,
+      "one_time_priority": true
+    },
+    {
+      "id": "evt_A_02",
+      "name": "花園偶遇",
+      "character": "男主 1",
+      "location": "花園",
+      "schedule_window": null,
+      "affection_required": 40,
+      "description": null,
+      "one_time_priority": true
+    },
+    {
+      "id": "evt_A_03",
+      "name": "地下堡壘的秘密",
+      "character": "男主 1",
+      "location": "地下堡壘",
+      "schedule_window": null,
+      "affection_required": 60,
+      "description": "撞見許多獻血女性遺體浸泡於福馬林之真相事件",
+      "one_time_priority": true
+    },
+    {
+      "id": "evt_B_01",
+      "name": "吸血鬼也喝咖啡",
+      "character": "男主 2",
+      "location": "廚房",
+      "schedule_window": null,
+      "affection_required": 30,
+      "description": null,
+      "one_time_priority": true
+    },
+    {
+      "id": "evt_B_02",
+      "name": "科學家的潔癖",
+      "character": "男主 2",
+      "location": "浴室",
+      "schedule_window": null,
+      "affection_required": 50,
+      "description": null,
+      "one_time_priority": true
+    },
+    {
+      "id": "evt_B_03",
+      "name": "調藥室密室",
+      "character": "男主 2",
+      "location": "調藥室密室",
+      "schedule_window": null,
+      "affection_required": 70,
+      "description": null,
+      "one_time_priority": true
+    },
+    {
+      "id": "evt_C_01",
+      "name": "孤單弟弟",
+      "character": "男主 3",
+      "location": "男主 3 房間",
+      "schedule_window": null,
+      "affection_required": 10,
+      "description": null,
+      "one_time_priority": true
+    },
+    {
+      "id": "evt_C_02",
+      "name": "兔娃娃的忌妒",
+      "character": "男主 3",
+      "location": "男主 3 房間",
+      "schedule_window": null,
+      "affection_required": 30,
+      "description": "吃醋",
+      "one_time_priority": true
+    },
+    {
+      "id": "evt_C_03",
+      "name": "家裡的秘密",
+      "character": "男主 3",
+      "location": "浴室",
+      "schedule_window": null,
+      "affection_required": 50,
+      "description": "好感度夠高後說出家裡的秘密",
+      "one_time_priority": true
+    }
+  ],
+  "repeatable_moves": [
+    {
+      "id": "move_A_01",
+      "name": "陽台澆玫瑰花",
+      "character": "男主 1",
+      "location": "陽台",
+      "schedule_window": "夜晚／一五六\n深夜／三日",
+      "affection_required": 20,
+      "description": "女主半身外掛在陽台",
+      "repeatable": true
+    },
+    {
+      "id": "move_A_02_1",
+      "name": "花園偶遇1",
+      "character": "男主 1",
+      "location": "花園",
+      "schedule_window": "夜晚／三四日\n深夜／一四",
+      "affection_required": 40,
+      "description": "女主咬著玫瑰花、男主咬其脖子",
+      "repeatable": true
+    },
+    {
+      "id": "move_A_02_2",
+      "name": "花園偶遇2",
+      "character": "男主 1",
+      "location": "花園",
+      "schedule_window": "夜晚／三四日\n深夜／一四",
+      "affection_required": 40,
+      "description": "女主塞滿玫瑰花",
+      "repeatable": true
+    },
+    {
+      "id": "move_A_03_1",
+      "name": "地下堡壘的秘密1",
+      "character": "男主 1",
+      "location": "地下堡壘",
+      "schedule_window": "上午／二、下午／二\n深夜／二五六",
+      "affection_required": 60,
+      "description": "趴在大型透明福馬林罐子上",
+      "repeatable": true
+    },
+    {
+      "id": "move_A_03_2",
+      "name": "地下堡壘的秘密2",
+      "character": "男主 1",
+      "location": "地下堡壘",
+      "schedule_window": "上午／二、下午／二\n深夜／二五六",
+      "affection_required": 60,
+      "description": "在獻計桌上",
+      "repeatable": true
+    },
+    {
+      "id": "move_A_04",
+      "name": "向A獻血",
+      "character": "男主 1",
+      "location": "男主 1 所在地皆可",
+      "schedule_window": "任何時段",
+      "affection_required": 5,
+      "description": "一天內對各個男主各限一次",
+      "repeatable": true
+    },
+    {
+      "id": "move_A_05",
+      "name": "與A愛愛",
+      "character": "男主 1",
+      "location": "男主 1 所在地皆可",
+      "schedule_window": "任何時段",
+      "affection_required": 20,
+      "description": null,
+      "repeatable": true
+    },
+    {
+      "id": "move_A_06",
+      "name": "與A愛愛-進階",
+      "character": "男主 1",
+      "location": "男主 1 所在地皆可",
+      "schedule_window": "任何時段",
+      "affection_required": 40,
+      "description": null,
+      "repeatable": true
+    },
+    {
+      "id": "move_B_01",
+      "name": "吸血鬼也喝咖啡",
+      "character": "男主 2",
+      "location": "廚房",
+      "schedule_window": null,
+      "affection_required": 30,
+      "description": "廚房檯面上",
+      "repeatable": true
+    },
+    {
+      "id": "move_B_02_1",
+      "name": "科學家的潔癖1",
+      "character": "男主 2",
+      "location": "浴室",
+      "schedule_window": null,
+      "affection_required": 50,
+      "description": "馬桶",
+      "repeatable": true
+    },
+    {
+      "id": "move_B_02_2",
+      "name": "科學家的潔癖2",
+      "character": "男主 2",
+      "location": "浴室",
+      "schedule_window": null,
+      "affection_required": 50,
+      "description": "浴缸裡檢查",
+      "repeatable": true
+    },
+    {
+      "id": "move_B_03_1",
+      "name": "科學家的密室1",
+      "character": "男主 2",
+      "location": "調藥室密室",
+      "schedule_window": null,
+      "affection_required": 70,
+      "description": "趴在研究桌，打翻的藥水",
+      "repeatable": true
+    },
+    {
+      "id": "move_B_03_2",
+      "name": "科學家的密室2",
+      "character": "男主 2",
+      "location": "調藥室密室",
+      "schedule_window": null,
+      "affection_required": 70,
+      "description": "觸手怪物",
+      "repeatable": true
+    },
+    {
+      "id": "move_B_04",
+      "name": "向B獻血",
+      "character": "男主 2",
+      "location": "男主 2 所在地皆可",
+      "schedule_window": "任何時段",
+      "affection_required": 5,
+      "description": "一天內對各個男主各限一次",
+      "repeatable": true
+    },
+    {
+      "id": "move_B_05",
+      "name": "與B愛愛",
+      "character": "男主 2",
+      "location": "男主 2 所在地皆可",
+      "schedule_window": "任何時段",
+      "affection_required": 30,
+      "description": null,
+      "repeatable": true
+    },
+    {
+      "id": "move_B_06",
+      "name": "與B愛愛-進階",
+      "character": "男主 2",
+      "location": "男主 2 所在地皆可",
+      "schedule_window": "任何時段",
+      "affection_required": 50,
+      "description": null,
+      "repeatable": true
+    },
+    {
+      "id": "move_C_01",
+      "name": "兔子抱抱",
+      "character": "男主 3",
+      "location": "男主 3 房間",
+      "schedule_window": null,
+      "affection_required": 10,
+      "description": null,
+      "repeatable": true
+    },
+    {
+      "id": "move_C_02_1",
+      "name": "兔娃娃的忌妒1",
+      "character": "男主 3",
+      "location": "男主 3 房間",
+      "schedule_window": "每天深夜",
+      "affection_required": 30,
+      "description": null,
+      "repeatable": true
+    },
+    {
+      "id": "move_C_02_2",
+      "name": "兔娃娃的忌妒2",
+      "character": "男主 3",
+      "location": "男主 3 房間",
+      "schedule_window": "每天深夜",
+      "affection_required": 30,
+      "description": null,
+      "repeatable": true
+    },
+    {
+      "id": "move_C_03",
+      "name": "家裡的秘密",
+      "character": "男主 3",
+      "location": "浴室",
+      "schedule_window": "週六上午",
+      "affection_required": 50,
+      "description": null,
+      "repeatable": true
+    },
+    {
+      "id": "move_C_04",
+      "name": "向C獻血",
+      "character": "男主 3",
+      "location": "男主 3 所在地皆可",
+      "schedule_window": "任何時段",
+      "affection_required": 5,
+      "description": "一天內對各個男主各限一次",
+      "repeatable": true
+    },
+    {
+      "id": "move_C_05",
+      "name": "與C愛愛",
+      "character": "男主 3",
+      "location": "男主 3 所在地皆可",
+      "schedule_window": "任何時段",
+      "affection_required": 10,
+      "description": null,
+      "repeatable": true
+    },
+    {
+      "id": "move_C_06",
+      "name": "與C愛愛-進階",
+      "character": "男主 3",
+      "location": "男主 3 所在地皆可",
+      "schedule_window": "任何時段",
+      "affection_required": 30,
+      "description": null,
+      "repeatable": true
+    }
+  ]
+}

@@ -1,0 +1,678 @@
+{
+  "source_sheet": "日常週表",
+  "cycle_days": 7,
+  "slots": [
+    {
+      "weekday": "Mon",
+      "period": "上午",
+      "period_label": "上午 (08:00-12:00)",
+      "char_A": {
+        "location": "男主 1 房間",
+        "activity": "睡覺",
+        "has_special_cg_flag": false,
+        "raw": "男主 1 房間（睡覺）"
+      },
+      "char_B": {
+        "location": "廚房",
+        "activity": "煮咖啡",
+        "has_special_cg_flag": false,
+        "raw": "廚房（煮咖啡）"
+      },
+      "char_C": {
+        "location": "男主 3 房間",
+        "activity": "抱娃娃賴床",
+        "has_special_cg_flag": false,
+        "raw": "男主 3 房間（抱娃娃賴床）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Mon",
+      "period": "下午",
+      "period_label": "下午 (13:00-18:00)",
+      "char_A": {
+        "location": "浴室",
+        "activity": "戴耳機泡澡",
+        "has_special_cg_flag": false,
+        "raw": "浴室（戴耳機泡澡）"
+      },
+      "char_B": {
+        "location": "調藥室",
+        "activity": "調配藥水",
+        "has_special_cg_flag": false,
+        "raw": "調藥室（調配藥水）"
+      },
+      "char_C": {
+        "location": "客廳",
+        "activity": "跟兔娃娃說話",
+        "has_special_cg_flag": false,
+        "raw": "客廳（跟兔娃娃說話）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Mon",
+      "period": "夜晚",
+      "period_label": "夜晚 (19:00-22:59)",
+      "char_A": {
+        "location": "陽台",
+        "activity": "澆玫瑰花",
+        "has_special_cg_flag": true,
+        "raw": "陽台（澆玫瑰花）特CG"
+      },
+      "char_B": {
+        "location": "調藥室",
+        "activity": "整理筆記／看書",
+        "has_special_cg_flag": false,
+        "raw": "調藥室（整理筆記／看書）"
+      },
+      "char_C": {
+        "location": "客廳",
+        "activity": "跟兔娃娃說話",
+        "has_special_cg_flag": false,
+        "raw": "客廳（跟兔娃娃說話）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Mon",
+      "period": "深夜",
+      "period_label": "深夜 (23:00-01:00)",
+      "char_A": {
+        "location": "花園",
+        "activity": "賞花",
+        "has_special_cg_flag": false,
+        "raw": "花園（賞花）"
+      },
+      "char_B": {
+        "location": "調藥室密室",
+        "activity": "深夜研究",
+        "has_special_cg_flag": false,
+        "raw": "調藥室密室（深夜研究）"
+      },
+      "char_C": {
+        "location": "男主 3 房間",
+        "activity": "忌妒",
+        "has_special_cg_flag": true,
+        "raw": "男主 3 房間（忌妒）特CG"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Tue",
+      "period": "上午",
+      "period_label": "上午 (08:00-12:00)",
+      "char_A": {
+        "location": "地下堡壘",
+        "activity": "欣賞遺體",
+        "has_special_cg_flag": true,
+        "raw": "地下堡壘（欣賞遺體）特CG"
+      },
+      "char_B": {
+        "location": "廚房",
+        "activity": "煮咖啡",
+        "has_special_cg_flag": false,
+        "raw": "廚房（煮咖啡）"
+      },
+      "char_C": {
+        "location": "客廳",
+        "activity": "抱娃娃躺地上",
+        "has_special_cg_flag": false,
+        "raw": "客廳（抱娃娃躺地上）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Tue",
+      "period": "下午",
+      "period_label": "下午 (13:00-18:00)",
+      "char_A": {
+        "location": "地下堡壘",
+        "activity": "欣賞遺體",
+        "has_special_cg_flag": true,
+        "raw": "地下堡壘（欣賞遺體）特CG"
+      },
+      "char_B": {
+        "location": "調藥室",
+        "activity": "調配藥水",
+        "has_special_cg_flag": false,
+        "raw": "調藥室（調配藥水）"
+      },
+      "char_C": {
+        "location": "男主 3 房間",
+        "activity": "抱兔娃娃",
+        "has_special_cg_flag": false,
+        "raw": "男主 3 房間（抱兔娃娃）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Tue",
+      "period": "夜晚",
+      "period_label": "夜晚 (19:00-22:59)",
+      "char_A": {
+        "location": "客廳",
+        "activity": "躺沙發聽音樂",
+        "has_special_cg_flag": false,
+        "raw": "客廳（躺沙發聽音樂）"
+      },
+      "char_B": {
+        "location": "廚房",
+        "activity": "煮咖啡",
+        "has_special_cg_flag": true,
+        "raw": "廚房（煮咖啡）特CG"
+      },
+      "char_C": {
+        "location": "客廳",
+        "activity": "跟兔娃娃說話",
+        "has_special_cg_flag": false,
+        "raw": "客廳（跟兔娃娃說話）"
+      },
+      "note": "週二晚上大家都在一樓"
+    },
+    {
+      "weekday": "Tue",
+      "period": "深夜",
+      "period_label": "深夜 (23:00-01:00)",
+      "char_A": {
+        "location": "地下堡壘",
+        "activity": "欣賞遺體",
+        "has_special_cg_flag": true,
+        "raw": "地下堡壘（欣賞遺體）特CG"
+      },
+      "char_B": {
+        "location": "調藥室密室",
+        "activity": "深夜研究",
+        "has_special_cg_flag": false,
+        "raw": "調藥室密室（深夜研究）"
+      },
+      "char_C": {
+        "location": "男主 3 房間",
+        "activity": "忌妒",
+        "has_special_cg_flag": true,
+        "raw": "男主 3 房間（忌妒）特CG"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Wed",
+      "period": "上午",
+      "period_label": "上午 (08:00-12:00)",
+      "char_A": {
+        "location": "男主 1 房間",
+        "activity": "睡覺",
+        "has_special_cg_flag": false,
+        "raw": "男主 1 房間（睡覺）"
+      },
+      "char_B": {
+        "location": "廚房",
+        "activity": "煮咖啡",
+        "has_special_cg_flag": false,
+        "raw": "廚房（煮咖啡）"
+      },
+      "char_C": {
+        "location": "男主 3 房間",
+        "activity": "抱娃娃賴床",
+        "has_special_cg_flag": false,
+        "raw": "男主 3 房間（抱娃娃賴床）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Wed",
+      "period": "下午",
+      "period_label": "下午 (13:00-18:00)",
+      "char_A": {
+        "location": "浴室",
+        "activity": "戴耳機泡澡",
+        "has_special_cg_flag": false,
+        "raw": "浴室（戴耳機泡澡）"
+      },
+      "char_B": {
+        "location": "浴室",
+        "activity": "瘋狂洗手",
+        "has_special_cg_flag": true,
+        "raw": "浴室（瘋狂洗手）特CG"
+      },
+      "char_C": {
+        "location": "客廳",
+        "activity": "跟兔娃娃說話",
+        "has_special_cg_flag": false,
+        "raw": "客廳（跟兔娃娃說話）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Wed",
+      "period": "夜晚",
+      "period_label": "夜晚 (19:00-22:59)",
+      "char_A": {
+        "location": "花園",
+        "activity": "賞花",
+        "has_special_cg_flag": false,
+        "raw": "花園（賞花）"
+      },
+      "char_B": {
+        "location": "調藥室",
+        "activity": "整理筆記／看書",
+        "has_special_cg_flag": false,
+        "raw": "調藥室（整理筆記／看書）"
+      },
+      "char_C": {
+        "location": "客廳",
+        "activity": "跟兔娃娃說話",
+        "has_special_cg_flag": false,
+        "raw": "客廳（跟兔娃娃說話）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Wed",
+      "period": "深夜",
+      "period_label": "深夜 (23:00-01:00)",
+      "char_A": {
+        "location": "陽台",
+        "activity": "看月亮",
+        "has_special_cg_flag": false,
+        "raw": "陽台（看月亮）"
+      },
+      "char_B": {
+        "location": "調藥室密室",
+        "activity": "深夜研究",
+        "has_special_cg_flag": false,
+        "raw": "調藥室密室（深夜研究）"
+      },
+      "char_C": {
+        "location": "男主 3 房間",
+        "activity": "忌妒",
+        "has_special_cg_flag": true,
+        "raw": "男主 3 房間（忌妒）特CG"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Thu",
+      "period": "上午",
+      "period_label": "上午 (08:00-12:00)",
+      "char_A": {
+        "location": "男主 1 房間",
+        "activity": "睡覺",
+        "has_special_cg_flag": false,
+        "raw": "男主 1 房間（睡覺）"
+      },
+      "char_B": {
+        "location": "廚房",
+        "activity": "煮咖啡",
+        "has_special_cg_flag": false,
+        "raw": "廚房（煮咖啡）"
+      },
+      "char_C": {
+        "location": "男主 3 房間",
+        "activity": "抱娃娃賴床",
+        "has_special_cg_flag": false,
+        "raw": "男主 3 房間（抱娃娃賴床）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Thu",
+      "period": "下午",
+      "period_label": "下午 (13:00-18:00)",
+      "char_A": {
+        "location": "浴室",
+        "activity": "戴耳機泡澡",
+        "has_special_cg_flag": false,
+        "raw": "浴室（戴耳機泡澡）"
+      },
+      "char_B": {
+        "location": "調藥室",
+        "activity": "調配藥水",
+        "has_special_cg_flag": false,
+        "raw": "調藥室（調配藥水）"
+      },
+      "char_C": {
+        "location": "男主 3 房間",
+        "activity": "抱兔娃娃",
+        "has_special_cg_flag": false,
+        "raw": "男主 3 房間（抱兔娃娃）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Thu",
+      "period": "夜晚",
+      "period_label": "夜晚 (19:00-22:59)",
+      "char_A": {
+        "location": "花園",
+        "activity": "賞花",
+        "has_special_cg_flag": false,
+        "raw": "花園（賞花）"
+      },
+      "char_B": {
+        "location": "調藥室",
+        "activity": "整理筆記／看書",
+        "has_special_cg_flag": false,
+        "raw": "調藥室（整理筆記／看書）"
+      },
+      "char_C": {
+        "location": "客廳",
+        "activity": "跟兔娃娃說話",
+        "has_special_cg_flag": false,
+        "raw": "客廳（跟兔娃娃說話）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Thu",
+      "period": "深夜",
+      "period_label": "深夜 (23:00-01:00)",
+      "char_A": {
+        "location": "花園",
+        "activity": "賞花",
+        "has_special_cg_flag": false,
+        "raw": "花園（賞花）"
+      },
+      "char_B": {
+        "location": "調藥室密室",
+        "activity": "深夜研究",
+        "has_special_cg_flag": false,
+        "raw": "調藥室密室（深夜研究）"
+      },
+      "char_C": {
+        "location": "男主 3 房間",
+        "activity": "忌妒",
+        "has_special_cg_flag": true,
+        "raw": "男主 3 房間（忌妒）特CG"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Fri",
+      "period": "上午",
+      "period_label": "上午 (08:00-12:00)",
+      "char_A": {
+        "location": "男主 1 房間",
+        "activity": "睡覺",
+        "has_special_cg_flag": false,
+        "raw": "男主 1 房間（睡覺）"
+      },
+      "char_B": {
+        "location": "廚房",
+        "activity": "煮咖啡",
+        "has_special_cg_flag": false,
+        "raw": "廚房（煮咖啡）"
+      },
+      "char_C": {
+        "location": "客廳",
+        "activity": "抱娃娃躺地上",
+        "has_special_cg_flag": false,
+        "raw": "客廳（抱娃娃躺地上）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Fri",
+      "period": "下午",
+      "period_label": "下午 (13:00-18:00)",
+      "char_A": {
+        "location": "浴室",
+        "activity": "戴耳機泡澡",
+        "has_special_cg_flag": false,
+        "raw": "浴室（戴耳機泡澡）"
+      },
+      "char_B": {
+        "location": "調藥室",
+        "activity": "調配藥水",
+        "has_special_cg_flag": false,
+        "raw": "調藥室（調配藥水）"
+      },
+      "char_C": {
+        "location": "客廳",
+        "activity": "跟兔娃娃說話",
+        "has_special_cg_flag": false,
+        "raw": "客廳（跟兔娃娃說話）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Fri",
+      "period": "夜晚",
+      "period_label": "夜晚 (19:00-22:59)",
+      "char_A": {
+        "location": "陽台",
+        "activity": "澆玫瑰花",
+        "has_special_cg_flag": true,
+        "raw": "陽台（澆玫瑰花）特CG"
+      },
+      "char_B": {
+        "location": "調藥室",
+        "activity": "整理筆記／看書",
+        "has_special_cg_flag": false,
+        "raw": "調藥室（整理筆記／看書）"
+      },
+      "char_C": {
+        "location": "廚房",
+        "activity": "跟兔娃娃說話",
+        "has_special_cg_flag": false,
+        "raw": "廚房（跟兔娃娃說話）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Fri",
+      "period": "深夜",
+      "period_label": "深夜 (23:00-01:00)",
+      "char_A": {
+        "location": "地下堡壘",
+        "activity": "欣賞遺體",
+        "has_special_cg_flag": true,
+        "raw": "地下堡壘（欣賞遺體）特CG"
+      },
+      "char_B": {
+        "location": "調藥室密室",
+        "activity": "深夜研究",
+        "has_special_cg_flag": false,
+        "raw": "調藥室密室（深夜研究）"
+      },
+      "char_C": {
+        "location": "男主 3 房間",
+        "activity": "忌妒",
+        "has_special_cg_flag": true,
+        "raw": "男主 3 房間（忌妒）特CG"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Sat",
+      "period": "上午",
+      "period_label": "上午 (08:00-12:00)",
+      "char_A": {
+        "location": "男主 1 房間",
+        "activity": "睡覺",
+        "has_special_cg_flag": false,
+        "raw": "男主 1 房間（睡覺）"
+      },
+      "char_B": {
+        "location": "調藥室密室",
+        "activity": "深夜研究",
+        "has_special_cg_flag": false,
+        "raw": "調藥室密室（深夜研究）"
+      },
+      "char_C": {
+        "location": "浴室",
+        "activity": "在上廁所",
+        "has_special_cg_flag": true,
+        "raw": "浴室（在上廁所）特CG"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Sat",
+      "period": "下午",
+      "period_label": "下午 (13:00-18:00)",
+      "char_A": {
+        "location": "浴室",
+        "activity": "戴耳機泡澡",
+        "has_special_cg_flag": false,
+        "raw": "浴室（戴耳機泡澡）"
+      },
+      "char_B": {
+        "location": "浴室",
+        "activity": "瘋狂洗手",
+        "has_special_cg_flag": true,
+        "raw": "浴室（瘋狂洗手）特CG"
+      },
+      "char_C": {
+        "location": "客廳",
+        "activity": "跟兔娃娃說話",
+        "has_special_cg_flag": false,
+        "raw": "客廳（跟兔娃娃說話）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Sat",
+      "period": "夜晚",
+      "period_label": "夜晚 (19:00-22:59)",
+      "char_A": {
+        "location": "陽台",
+        "activity": "澆玫瑰花",
+        "has_special_cg_flag": true,
+        "raw": "陽台（澆玫瑰花）特CG"
+      },
+      "char_B": {
+        "location": "調藥室",
+        "activity": "整理筆記／看書",
+        "has_special_cg_flag": false,
+        "raw": "調藥室（整理筆記／看書）"
+      },
+      "char_C": {
+        "location": "廚房",
+        "activity": "跟兔娃娃說話",
+        "has_special_cg_flag": false,
+        "raw": "廚房（跟兔娃娃說話）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Sat",
+      "period": "深夜",
+      "period_label": "深夜 (23:00-01:00)",
+      "char_A": {
+        "location": "地下堡壘",
+        "activity": "欣賞遺體",
+        "has_special_cg_flag": true,
+        "raw": "地下堡壘（欣賞遺體）特CG"
+      },
+      "char_B": {
+        "location": "調藥室密室",
+        "activity": "深夜研究",
+        "has_special_cg_flag": false,
+        "raw": "調藥室密室（深夜研究）"
+      },
+      "char_C": {
+        "location": "男主 3 房間",
+        "activity": "忌妒",
+        "has_special_cg_flag": true,
+        "raw": "男主 3 房間（忌妒）特CG"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Sun",
+      "period": "上午",
+      "period_label": "上午 (08:00-12:00)",
+      "char_A": {
+        "location": "男主 1 房間",
+        "activity": "睡覺",
+        "has_special_cg_flag": false,
+        "raw": "男主 1 房間（睡覺）"
+      },
+      "char_B": {
+        "location": "調藥室密室",
+        "activity": "深夜研究",
+        "has_special_cg_flag": false,
+        "raw": "調藥室密室（深夜研究）"
+      },
+      "char_C": {
+        "location": "男主 3 房間",
+        "activity": "抱娃娃賴床",
+        "has_special_cg_flag": false,
+        "raw": "男主 3 房間（抱娃娃賴床）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Sun",
+      "period": "下午",
+      "period_label": "下午 (13:00-18:00)",
+      "char_A": {
+        "location": "浴室",
+        "activity": "戴耳機泡澡",
+        "has_special_cg_flag": false,
+        "raw": "浴室（戴耳機泡澡）"
+      },
+      "char_B": {
+        "location": "調藥室",
+        "activity": "調配藥水",
+        "has_special_cg_flag": false,
+        "raw": "調藥室（調配藥水）"
+      },
+      "char_C": {
+        "location": "客廳",
+        "activity": "跟兔娃娃說話",
+        "has_special_cg_flag": false,
+        "raw": "客廳（跟兔娃娃說話）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Sun",
+      "period": "夜晚",
+      "period_label": "夜晚 (19:00-22:59)",
+      "char_A": {
+        "location": "花園",
+        "activity": "賞花",
+        "has_special_cg_flag": false,
+        "raw": "花園（賞花）"
+      },
+      "char_B": {
+        "location": "調藥室",
+        "activity": "整理筆記／看書",
+        "has_special_cg_flag": false,
+        "raw": "調藥室（整理筆記／看書）"
+      },
+      "char_C": {
+        "location": "客廳",
+        "activity": "跟兔娃娃說話",
+        "has_special_cg_flag": false,
+        "raw": "客廳（跟兔娃娃說話）"
+      },
+      "note": null
+    },
+    {
+      "weekday": "Sun",
+      "period": "深夜",
+      "period_label": "深夜 (23:00-01:00)",
+      "char_A": {
+        "location": "陽台",
+        "activity": "看月亮",
+        "has_special_cg_flag": false,
+        "raw": "陽台（看月亮）"
+      },
+      "char_B": {
+        "location": "調藥室密室",
+        "activity": "深夜研究",
+        "has_special_cg_flag": false,
+        "raw": "調藥室密室（深夜研究）"
+      },
+      "char_C": {
+        "location": "男主 3 房間",
+        "activity": "忌妒",
+        "has_special_cg_flag": true,
+        "raw": "男主 3 房間（忌妒）特CG"
+      },
+      "note": null
+    }
+  ]
+}

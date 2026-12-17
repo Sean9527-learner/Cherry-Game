@@ -1,0 +1,308 @@
+#!/usr/bin/env python3
+"""Parse design/source/遊戲企劃表.xlsx into structured JSON files and extract embedded images.
+
+Uses only the Python standard library (zipfile + xml.etree.ElementTree + json)
+so collaborators can re-run it anytime without installing third-party packages.
+
+Usage:
+    python3 tools/export_design_docs.py
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import zipfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Dict, List, Any
+
+NS = {
+    "main": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
+    "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+}
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+XLSX_PATH = REPO_ROOT / "design" / "source" / "遊戲企劃表.xlsx"
+DATA_DIR = REPO_ROOT / "design" / "data"
+ASSETS_DIR = REPO_ROOT / "docs" / "assets"
+
+
+def load_workbook_sheets(xlsx_path: Path) -> Dict[str, Dict[int, Dict[str, str]]]:
+    """Return {sheet_name: {row_num: {col_letter: value}}} for all sheets."""
+    sheets_data: Dict[str, Dict[int, Dict[str, str]]] = {}
+    with zipfile.ZipFile(xlsx_path) as zf:
+        sst: List[str] = []
+        if "xl/sharedStrings.xml" in zf.namelist():
+            sst_root = ET.fromstring(zf.read("xl/sharedStrings.xml"))
+            for si in sst_root.findall("main:si", NS):
+                sst.append("".join(t.text or "" for t in si.findall(".//main:t", NS)))
+
+        wb_root = ET.fromstring(zf.read("xl/workbook.xml"))
+        rels_root = ET.fromstring(zf.read("xl/_rels/workbook.xml.rels"))
+        rel_map = {rel.attrib["Id"]: rel.attrib["Target"] for rel in rels_root}
+
+        for sheet in wb_root.findall(".//main:sheet", NS):
+            name = sheet.attrib["name"]
+            rid = sheet.attrib["{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"]
+            target = "xl/" + rel_map[rid].lstrip("/")
+            ws_root = ET.fromstring(zf.read(target))
+            rows: Dict[int, Dict[str, str]] = {}
+            for row in ws_root.findall(".//main:sheetData/main:row", NS):
+                r_num = int(row.attrib.get("r", "0"))
+                cells: Dict[str, str] = {}
+                for c in row.findall("main:c", NS):
+                    ref = c.attrib.get("r", "")
+                    m = re.match(r"([A-Z]+)(\d+)", ref)
+                    col = m.group(1) if m else "?"
+                    cell_type = c.attrib.get("t", "")
+                    v_el = c.find("main:v", NS)
+                    is_el = c.find("main:is", NS)
+                    val = None
+                    if cell_type == "s" and v_el is not None and v_el.text is not None:
+                        val = sst[int(v_el.text)]
+                    elif cell_type == "inlineStr" and is_el is not None:
+                        val = "".join(x.text or "" for x in is_el.findall(".//main:t", NS))
+                    elif v_el is not None and v_el.text is not None:
+                        val = v_el.text
+                    if val is not None and str(val).strip() != "":
+                        cells[col] = str(val).strip()
+                if cells:
+                    rows[r_num] = cells
+            sheets_data[name] = rows
+    return sheets_data
+
+
+def extract_embedded_images(xlsx_path: Path, out_dir: Path) -> List[str]:
+    """Extract embedded PNG reference diagrams from the workbook."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    mapping = {
+        "xl/media/image1.png": "plan_sheet1_reference.png",
+        "xl/media/image2.png": "plan_sheet10_layer_order.png",
+    }
+    extracted: List[str] = []
+    with zipfile.ZipFile(xlsx_path) as zf:
+        for src, dst_name in mapping.items():
+            if src in zf.namelist():
+                dst = out_dir / dst_name
+                dst.write_bytes(zf.read(src))
+                extracted.append(str(dst.relative_to(REPO_ROOT)))
+    return extracted
+
+
+def parse_int_or_str(val: str | None) -> Any:
+    if val is None:
+        return None
+    try:
+        if "." in val:
+            f = float(val)
+            return int(f) if f.is_integer() else f
+        return int(val)
+    except ValueError:
+        return val
+
+
+def build_rooms(sheet: Dict[int, Dict[str, str]]) -> Dict[str, Any]:
+    rooms = []
+    for r in range(5, 17):
+        row = sheet.get(r)
+        if not row or "A" not in row:
+            continue
+        items_raw = row.get("E", "無")
+        loot_categories = [] if items_raw == "無" else [s.strip() for s in re.split(r"[、,，/]", items_raw) if s.strip()]
+        rooms.append({
+            "id": row["A"],
+            "name": row.get("B", ""),
+            "floor": row.get("C", ""),
+            "move_ap_cost": parse_int_or_str(row.get("D", "0")),
+            "loot_categories": loot_categories,
+            "notes": row.get("F", ""),
+        })
+    return {"source_sheet": "城堡區域", "total_rooms": len(rooms), "rooms": rooms}
+
+
+def build_characters_and_locks(sheet: Dict[int, Dict[str, str]]) -> Dict[str, Any]:
+    characters = []
+    char_blocks = [
+        (6, 7, 8, "男主 1", "male01"),
+        (9, 10, 11, "男主 2", "male02"),
+        (12, 13, 14, "男主 3", "male03"),
+    ]
+    for r1, r2, r3, label, code_alias in char_blocks:
+        row1 = sheet.get(r1, {})
+        row2 = sheet.get(r2, {})
+        row3 = sheet.get(r3, {})
+        fav_raw = row1.get("C", "")
+        favorites = [s.strip() for s in re.split(r"[、,，]", fav_raw) if s.strip()]
+        characters.append({
+            "id": row1.get("A", ""),
+            "code_alias_current": code_alias,
+            "label": label,
+            "profile": row1.get("B", ""),
+            "favorite_gifts": favorites,
+            "stage_locks": [
+                parse_int_or_str(row1.get("D")),
+                parse_int_or_str(row2.get("E")),
+                parse_int_or_str(row3.get("F")),
+            ],
+            "breakthrough_mechanic": row1.get("G", ""),
+            "secret_unlock_rule": row3.get("G", ""),
+        })
+
+    lock_progression = []
+    for r in range(17, 26):
+        row = sheet.get(r)
+        if not row:
+            continue
+        lock_progression.append({
+            "character": row.get("A", ""),
+            "cap_before": parse_int_or_str(row.get("B")),
+            "breakthrough_minigame": row.get("C", ""),
+            "cap_after": parse_int_or_str(row.get("D")),
+        })
+
+    return {
+        "source_sheet": "角色與事件鎖",
+        "characters": characters,
+        "lock_progression": lock_progression,
+    }
+
+
+def build_events_and_moves(sheet: Dict[int, Dict[str, str]]) -> Dict[str, Any]:
+    special_events = []
+    for r in range(29, 40):
+        row = sheet.get(r)
+        if not row or "A" not in row:
+            continue
+        special_events.append({
+            "id": row["A"],
+            "name": row.get("B", ""),
+            "character": row.get("C", ""),
+            "location": row.get("D", ""),
+            "schedule_window": row.get("E", None),
+            "affection_required": parse_int_or_str(row.get("F")),
+            "description": row.get("G", None),
+            "one_time_priority": True,
+        })
+
+    repeatable_moves = []
+    for r in range(44, 69):
+        row = sheet.get(r)
+        if not row or "A" not in row:
+            continue
+        repeatable_moves.append({
+            "id": row["A"],
+            "name": row.get("B", ""),
+            "character": row.get("C", ""),
+            "location": row.get("D", ""),
+            "schedule_window": row.get("E", None),
+            "affection_required": parse_int_or_str(row.get("F")),
+            "description": row.get("G", None),
+            "repeatable": True,
+        })
+
+    return {
+        "source_sheet": "角色與事件鎖",
+        "special_events": special_events,
+        "repeatable_moves": repeatable_moves,
+    }
+
+
+def parse_schedule_entry(raw: str) -> Dict[str, Any]:
+    has_special_cg = "特CG" in raw
+    cleaned = raw.replace("特CG", "").strip()
+    m = re.match(r"^([^（(]+)[（(]([^）)]+)[）)]$", cleaned)
+    if m:
+        location, activity = m.group(1).strip(), m.group(2).strip()
+    else:
+        location, activity = cleaned, ""
+    return {
+        "location": location,
+        "activity": activity,
+        "has_special_cg_flag": has_special_cg,
+        "raw": raw,
+    }
+
+
+def build_schedules(sheet: Dict[int, Dict[str, str]]) -> Dict[str, Any]:
+    slots = []
+    for r in range(5, 33):
+        row = sheet.get(r)
+        if not row or "A" not in row:
+            continue
+        period_raw = row.get("B", "").replace("\n", " ")
+        period_name = period_raw.split()[0] if period_raw else ""
+        slots.append({
+            "weekday": row["A"],
+            "period": period_name,
+            "period_label": period_raw,
+            "char_A": parse_schedule_entry(row.get("C", "")),
+            "char_B": parse_schedule_entry(row.get("F", "")),
+            "char_C": parse_schedule_entry(row.get("I", "")),
+            "note": row.get("L", None),
+        })
+    return {"source_sheet": "日常週表", "cycle_days": 7, "slots": slots}
+
+
+def build_art_manifest(sheet: Dict[int, Dict[str, str]]) -> Dict[str, Any]:
+    assets = []
+    by_category: Dict[str, int] = {}
+    by_phase: Dict[str, int] = {}
+    for r in range(7, 155):
+        row = sheet.get(r)
+        if not row or "A" not in row:
+            continue
+        category = row.get("B", "")
+        phase = row.get("F", "")
+        by_category[category] = by_category.get(category, 0) + 1
+        by_phase[phase] = by_phase.get(phase, 0) + 1
+        assets.append({
+            "id": row["A"],
+            "category": category,
+            "name": row.get("C", ""),
+            "filename": row.get("D", ""),
+            "spec": row.get("E", ""),
+            "phase": phase,
+            "status": row.get("G", ""),
+            "basis": row.get("H", ""),
+            "notes": row.get("I", ""),
+        })
+    return {
+        "source_sheet": "美術清單",
+        "total_slots": len(assets),
+        "summary_by_category": by_category,
+        "summary_by_phase": by_phase,
+        "assets": assets,
+    }
+
+
+def write_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    if not XLSX_PATH.exists():
+        raise FileNotFoundError(f"Missing source workbook: {XLSX_PATH}")
+
+    sheets = load_workbook_sheets(XLSX_PATH)
+    extracted_images = extract_embedded_images(XLSX_PATH, ASSETS_DIR)
+
+    outputs = {
+        DATA_DIR / "rooms.json": build_rooms(sheets["城堡區域"]),
+        DATA_DIR / "characters_and_locks.json": build_characters_and_locks(sheets["角色與事件鎖"]),
+        DATA_DIR / "events_and_moves.json": build_events_and_moves(sheets["角色與事件鎖"]),
+        DATA_DIR / "schedules.json": build_schedules(sheets["日常週表"]),
+        DATA_DIR / "art_manifest.json": build_art_manifest(sheets["美術清單"]),
+    }
+
+    for out_path, data in outputs.items():
+        write_json(out_path, data)
+        print(f"Wrote {out_path.relative_to(REPO_ROOT)}")
+
+    for img in extracted_images:
+        print(f"Extracted {img}")
+
+
+if __name__ == "__main__":
+    main()

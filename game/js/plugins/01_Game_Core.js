@@ -60,6 +60,7 @@
         room_charB: "room_charB",
         room_charC: "room_charC",
         balcony: "balcony",
+        stairs_2f: "stairs_2f",
         castle_gate: "castle_gate",
         garden: "garden",
         basement_entrance: "basement_entrance",

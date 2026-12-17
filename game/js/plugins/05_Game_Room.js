@@ -48,11 +48,10 @@
                 { x: 28, y: 66 },
                 { x: 72, y: 64 }
             ],
-            hasStairsUp: true,
-            stairsLabel: "🪜 樓梯（上二樓）",
+            upLabel: "🪜 樓梯（二樓樓梯口）",
             downLabel: "🚪 出門（城堡門口）",
-            note: "挑高的古堡大廳，中央設有通往二樓的樓梯，大門外即為城堡門口。",
-            neighbors: { left: "room_charC", right: "bathroom", down: "castle_gate" }
+            note: "挑高的古堡大廳，中央設有通往二樓樓梯口的樓梯，大門外即為城堡門口。",
+            neighbors: { left: "room_charC", right: "bathroom", up: "stairs_2f", down: "castle_gate" }
         },
         bathroom: {
             id: "bathroom",
@@ -120,9 +119,8 @@
             ],
             minigame: "laundry",
             facilityLabel: "衣物整理箱（衣物分類 -10 AP）",
-            downLabel: "🪜 下樓（客廳）",
             note: "深色絲絨簾幕環繞的寢室，外側相連著專屬陽台。",
-            neighbors: { left: "balcony", right: "room_mc", down: "living_room" }
+            neighbors: { left: "balcony", right: "room_mc" }
         },
         room_mc: {
             id: "room_mc",
@@ -137,9 +135,23 @@
             pickupCoords: [],
             canSleep: true,
             facilityLabel: "四柱睡床（就寢結算隔天 AP）",
-            downLabel: "🪜 下樓（客廳）",
             note: "女主於古堡二樓的私人起居室，可在此就寢結束今日行程。",
-            neighbors: { left: "room_charA", right: "room_charB", down: "living_room" }
+            neighbors: { left: "room_charA", right: "stairs_2f" }
+        },
+        stairs_2f: {
+            id: "stairs_2f",
+            name: "二樓樓梯口",
+            floor: "二樓",
+            floorKey: "2F",
+            moveCost: 0,
+            bg: "bg_2f_stairs.png",
+            fg: null,
+            lightPrefix: "light_2f_stairs",
+            items: [],
+            pickupCoords: [],
+            downLabel: "🪜 下樓（客廳）",
+            note: "二樓長廊中央的樓梯口，向左通往女主房間與男主 1 房間（陽台），向右通往男主 2 房間與調藥室。",
+            neighbors: { left: "room_mc", right: "room_charB", down: "living_room" }
         },
         room_charB: {
             id: "room_charB",
@@ -154,9 +166,8 @@
             pickupCoords: [
                 { x: 74, y: 60 }
             ],
-            downLabel: "🪜 下樓（客廳）",
             note: "整齊排滿古籍與學術筆記的簡潔書房兼寢室。",
-            neighbors: { left: "room_mc", right: "lab", down: "living_room" }
+            neighbors: { left: "stairs_2f", right: "lab" }
         },
         lab: {
             id: "lab",
@@ -172,9 +183,8 @@
                 { x: 25, y: 60 },
                 { x: 75, y: 58 }
             ],
-            downLabel: "🪜 下樓（客廳）",
             note: "排滿蒸餾瓶與草藥架的實驗室，內側似乎還有隱藏密室門扉。",
-            neighbors: { left: "room_charB", right: "lab_secret", down: "living_room" }
+            neighbors: { left: "room_charB", right: "lab_secret" }
         },
         lab_secret: {
             id: "lab_secret",
@@ -272,7 +282,7 @@
     };
 
     GameRoom.order = [
-        "balcony", "room_charA", "room_mc", "room_charB", "lab", "lab_secret",
+        "balcony", "room_charA", "room_mc", "stairs_2f", "room_charB", "lab", "lab_secret",
         "room_charC", "living_room", "bathroom", "kitchen",
         "castle_gate", "garden", "basement_entrance", "basement"
     ];
@@ -443,7 +453,7 @@
         return [
             {
                 floorName: "二樓（2F）",
-                rooms: ["balcony", "room_charA", "room_mc", "room_charB", "lab", "lab_secret"]
+                rooms: ["balcony", "room_charA", "room_mc", "stairs_2f", "room_charB", "lab", "lab_secret"]
             },
             {
                 floorName: "一樓（1F）",

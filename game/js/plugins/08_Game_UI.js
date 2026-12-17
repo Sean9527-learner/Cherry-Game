@@ -63,6 +63,7 @@
     function buildRoomSVG(roomId) {
         var palettes = {
             room_mc: { sky: "#281e22", wall: "#35272b", accent: "#c8a36a", label: "女主房間｜四柱床與梳妝鏡" },
+            stairs_2f: { sky: "#231b1c", wall: "#302426", accent: "#d9b982", label: "二樓樓梯口｜古堡迴旋階梯與二樓長廊" },
             room_charA: { sky: "#1f191d", wall: "#2b2025", accent: "#a8444e", label: "男主 1 房間｜暗紅絲絨臥室" },
             balcony: { sky: "#131c28", wall: "#232833", accent: "#b54c58", label: "二樓陽台｜夜色石欄與玫瑰花架" },
             room_charB: { sky: "#1a2024", wall: "#252c31", accent: "#6d98ab", label: "男主 2 房間｜高牆古籍書架" },
@@ -85,6 +86,14 @@
                 '<rect x="520" y="210" width="240" height="250" rx="8" fill="#1b1414" stroke="' + p.accent + '" stroke-width="2"/>' +
                 '<ellipse cx="640" cy="400" rx="58" ry="40" fill="#a84a2a" opacity="0.55"/>' +
                 '<rect x="340" y="455" width="600" height="105" rx="18" fill="#46262a" stroke="' + p.accent + '" stroke-width="2"/>';
+        } else if (roomId === "stairs_2f") {
+            extraProp =
+                '<rect x="180" y="160" width="920" height="320" fill="none" stroke="' + p.accent + '" stroke-opacity="0.32" stroke-width="2"/>' +
+                '<rect x="460" y="340" width="360" height="18" fill="#3a2826" stroke="' + p.accent + '" stroke-width="2"/>' +
+                '<polygon points="490,358 790,358 840,535 440,535" fill="#261a19" stroke="' + p.accent + '" stroke-width="2"/>' +
+                '<line x1="470" y1="395" x2="810" y2="395" stroke="' + p.accent + '" stroke-opacity="0.55" stroke-width="2"/>' +
+                '<line x1="460" y1="435" x2="820" y2="435" stroke="' + p.accent + '" stroke-opacity="0.55" stroke-width="2"/>' +
+                '<line x1="450" y1="475" x2="830" y2="475" stroke="' + p.accent + '" stroke-opacity="0.55" stroke-width="2"/>';
         } else if (roomId === "bathroom") {
             extraProp =
                 '<rect x="440" y="130" width="400" height="180" rx="12" fill="#202a2e" stroke="' + p.accent + '" stroke-width="2"/>' +
@@ -715,7 +724,7 @@
                 '<button type="button" id="btn-stairs-stay">暫不上樓（留在一樓客廳）</button>' +
                 "</div>";
         } else if (state.modal === "map") {
-            title = "🗺️ 古堡 14 區域地圖（移動 0 AP）";
+            title = "🗺️ 古堡 15 區域地圖（移動 0 AP）";
             var currentId = GameRoom.getCurrentId();
             var positions = GameSchedule.getAllCurrentPositions();
             bodyHtml = GameRoom.getFloorLayout().map(function (fl) {
@@ -1089,7 +1098,7 @@
         state.cgEvent = null;
         state.modal = null;
         state.screen = "play";
-        setToast("第 1 天開始：目前位於一樓「客廳」。可點擊「樓梯」上二樓、「出門」前往城堡門口，或左右移動探索。");
+        setToast("第 1 天開始：目前位於一樓「客廳」。可走「樓梯」前往二樓樓梯口、「出門」前往城堡門口，或左右探索一樓。");
         GameUI.render();
     };
 

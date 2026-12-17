@@ -60,7 +60,10 @@
         room_charB: "room_charB",
         room_charC: "room_charC",
         balcony: "balcony",
+        stairs_2f: "stairs_2f",
+        castle_gate: "castle_gate",
         garden: "garden",
+        basement_entrance: "basement_entrance",
         basement: "basement"
     };
 
@@ -99,7 +102,7 @@
         return affectionObj;
     }
 
-    // 建立初始遊戲資料
+    // 建立初始遊戲資料（第 1 天開局位於一樓客廳；第 2 天起睡醒於女主房間 room_mc）
     GameCore.createState = function () {
         var affection = attachAffectionAliases({
             char_A: 0,
@@ -111,7 +114,7 @@
             day: 1,
             period: 0,
             ap: 100,
-            room: "room_mc",
+            room: "living_room",
             affection: affection,
             affectionStage: {
                 char_A: 0,
@@ -149,7 +152,7 @@
         base.day = Number.isFinite(raw.day) ? raw.day : 1;
         base.period = Number.isFinite(raw.period) ? raw.period : 0;
         base.ap = Number.isFinite(raw.ap) ? raw.ap : 100;
-        base.room = GameCore.normalizeRoomId(raw.room || "room_mc");
+        base.room = GameCore.normalizeRoomId(raw.room || "living_room");
 
         if (raw.affection && typeof raw.affection === "object") {
             base.affection.char_A = Number(raw.affection.char_A ?? raw.affection.male01 ?? 0) || 0;

@@ -76,10 +76,7 @@
     <p id="roomStatus"></p>
     <button class="gameAction" onclick="nextPeriod()">消磨時間</button>
     <button class="gameAction" onclick="goToSleep()">回房睡覺（需在 room_mc）</button>
-    <button class="gameAction" onclick="moveRoom('room_mc')">移動至女主房間 (room_mc)</button>
-    <button class="gameAction" onclick="moveRoom('kitchen')">移動至廚房 (kitchen)</button>
-    <button class="gameAction" onclick="moveRoom('basement')">測試進入地下堡壘 (需男主1 60)</button>
-    <button class="gameAction" onclick="moveRoom('lab_secret')">測試進入密室 (需男主2 70)</button>
+    <div id="roomButtons" style="margin-top:8px;"></div>
 
     <hr>
 
@@ -154,7 +151,15 @@
                 return c.name + "(" + c.activity + ")";
             });
             document.getElementById("roomStatus").textContent =
-                "目前位置：" + room.name + " [" + room.id + "]｜在場男主：" + (charsHere.length ? charsHere.join("、") : "無");
+                "目前位置：" + room.name + " [" + room.id + "]（" + room.floor + "）｜在場男主：" + (charsHere.length ? charsHere.join("、") : "無");
+
+            var roomBtnsHtml = GameRoom.getAll().map(function (r) {
+                var unlocked = GameRoom.isUnlocked(r.id);
+                var cls = "gameAction" + (r.id === room.id ? " selected" : "");
+                return '<button class="' + cls + '" onclick="moveRoom(\'' + r.id + '\')">' +
+                    r.floorKey + " " + r.name + (unlocked ? "" : " 🔒") + "</button>";
+            }).join("");
+            document.getElementById("roomButtons").innerHTML = roomBtnsHtml;
 
             document.getElementById("apText").textContent = "AP：" + GameAP.getDisplayText();
             var pct = GameAP.getAP() / GameAP.getMaxAP() * 100;

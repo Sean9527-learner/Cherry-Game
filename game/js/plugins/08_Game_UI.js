@@ -63,6 +63,7 @@
     function buildRoomSVG(roomId) {
         var palettes = {
             room_mc: { sky: "#281e22", wall: "#35272b", accent: "#c8a36a", label: "女主房間｜四柱床與梳妝鏡" },
+            stairs_2f: { sky: "#231b1c", wall: "#302426", accent: "#d9b982", label: "二樓樓梯口｜古堡迴旋階梯與二樓長廊" },
             room_charA: { sky: "#1f191d", wall: "#2b2025", accent: "#a8444e", label: "男主 1 房間｜暗紅絲絨臥室" },
             balcony: { sky: "#131c28", wall: "#232833", accent: "#b54c58", label: "二樓陽台｜夜色石欄與玫瑰花架" },
             room_charB: { sky: "#1a2024", wall: "#252c31", accent: "#6d98ab", label: "男主 2 房間｜高牆古籍書架" },
@@ -72,10 +73,12 @@
             living_room: { sky: "#241b1a", wall: "#332522", accent: "#cf9e5c", label: "古堡客廳｜挑高壁爐與絲絨長沙發" },
             bathroom: { sky: "#1c2326", wall: "#293338", accent: "#88aeb8", label: "一樓浴室｜雕花鏡台與大理石浴缸" },
             kitchen: { sky: "#261f1a", wall: "#362b23", accent: "#d49556", label: "古堡廚房｜磚造烤箱與中島檯面" },
+            castle_gate: { sky: "#141a24", wall: "#202630", accent: "#d9b982", label: "城堡門口｜古堡正門與石階分岔路" },
             garden: { sky: "#111b1e", wall: "#192927", accent: "#bd4e5a", label: "戶外花園｜月光玫瑰園與石徑" },
-            basement: { sky: "#121518", wall: "#1c2026", accent: "#5c8c9c", label: "地下堡壘｜拱頂石室與大型保存槽" }
+            basement_entrance: { sky: "#13161b", wall: "#22262e", accent: "#a8444e", label: "地下堡壘門口｜玫瑰紋章厚重石門" },
+            basement: { sky: "#121518", wall: "#1c2026", accent: "#5c8c9c", label: "地下堡壘裡面｜拱頂石室與大型保存槽" }
         };
-        var p = palettes[roomId] || palettes.room_mc;
+        var p = palettes[roomId] || palettes.living_room;
         var extraProp = "";
 
         if (roomId === "living_room") {
@@ -83,6 +86,14 @@
                 '<rect x="520" y="210" width="240" height="250" rx="8" fill="#1b1414" stroke="' + p.accent + '" stroke-width="2"/>' +
                 '<ellipse cx="640" cy="400" rx="58" ry="40" fill="#a84a2a" opacity="0.55"/>' +
                 '<rect x="340" y="455" width="600" height="105" rx="18" fill="#46262a" stroke="' + p.accent + '" stroke-width="2"/>';
+        } else if (roomId === "stairs_2f") {
+            extraProp =
+                '<rect x="180" y="160" width="920" height="320" fill="none" stroke="' + p.accent + '" stroke-opacity="0.32" stroke-width="2"/>' +
+                '<rect x="460" y="340" width="360" height="18" fill="#3a2826" stroke="' + p.accent + '" stroke-width="2"/>' +
+                '<polygon points="490,358 790,358 840,535 440,535" fill="#261a19" stroke="' + p.accent + '" stroke-width="2"/>' +
+                '<line x1="470" y1="395" x2="810" y2="395" stroke="' + p.accent + '" stroke-opacity="0.55" stroke-width="2"/>' +
+                '<line x1="460" y1="435" x2="820" y2="435" stroke="' + p.accent + '" stroke-opacity="0.55" stroke-width="2"/>' +
+                '<line x1="450" y1="475" x2="830" y2="475" stroke="' + p.accent + '" stroke-opacity="0.55" stroke-width="2"/>';
         } else if (roomId === "bathroom") {
             extraProp =
                 '<rect x="440" y="130" width="400" height="180" rx="12" fill="#202a2e" stroke="' + p.accent + '" stroke-width="2"/>' +
@@ -92,12 +103,23 @@
                 '<rect x="170" y="230" width="260" height="280" rx="10" fill="#241c17" stroke="' + p.accent + '" stroke-width="2"/>' +
                 '<path d="M235,390 A65,75 0 0 1 365,390 L365,450 L235,450 Z" fill="#a84f2a" opacity="0.5" stroke="' + p.accent + '"/>' +
                 '<rect x="470" y="430" width="590" height="110" rx="6" fill="#2d231d" stroke="' + p.accent + '" stroke-width="2"/>';
+        } else if (roomId === "castle_gate") {
+            extraProp =
+                '<circle cx="980" cy="140" r="48" fill="#efe6d5" opacity="0.68"/>' +
+                '<path d="M460,535 L460,210 Q640,120 820,210 L820,535 Z" fill="#282328" stroke="' + p.accent + '" stroke-width="3"/>' +
+                '<line x1="640" y1="168" x2="640" y2="535" stroke="' + p.accent + '" stroke-opacity="0.55" stroke-width="2"/>' +
+                '<polygon points="320,535 960,535 1120,720 160,720" fill="#231f22" stroke="' + p.accent + '" stroke-opacity="0.3"/>';
         } else if (roomId === "garden") {
             extraProp =
                 '<circle cx="960" cy="145" r="56" fill="#efe6d5" opacity="0.72"/>' +
                 '<path d="M0,490 Q640,420 1280,490 L1280,720 L0,720 Z" fill="#172821"/>' +
                 '<circle cx="240" cy="510" r="14" fill="#bd4e5a"/><circle cx="310" cy="530" r="12" fill="#bd4e5a"/>' +
                 '<circle cx="960" cy="520" r="14" fill="#bd4e5a"/><circle cx="1025" cy="495" r="11" fill="#bd4e5a"/>';
+        } else if (roomId === "basement_entrance") {
+            extraProp =
+                '<path d="M430,535 L430,220 Q640,145 850,220 L850,535 Z" fill="#1c1f26" stroke="' + p.accent + '" stroke-width="3"/>' +
+                '<circle cx="640" cy="360" r="44" fill="none" stroke="' + p.accent + '" stroke-width="3"/>' +
+                '<circle cx="640" cy="360" r="14" fill="' + p.accent + '" opacity="0.65"/>';
         } else if (roomId === "basement") {
             extraProp =
                 '<rect x="220" y="160" width="140" height="330" rx="16" fill="#253b42" opacity="0.55" stroke="' + p.accent + '" stroke-width="2"/>' +
@@ -349,7 +371,7 @@
             });
         }
 
-        // 5. 四向移動箭頭
+        // 5. 四向移動箭頭與客廳樓梯（上二樓選擇）
         var dirs = [
             { key: "left", cls: "nav-left", arrow: "◀" },
             { key: "right", cls: "nav-right", arrow: "▶" },
@@ -357,6 +379,12 @@
             { key: "down", cls: "nav-down", arrow: "▼" }
         ];
         var arrowsHtml = "";
+        if (room.hasStairsUp) {
+            arrowsHtml +=
+                '<button type="button" class="nav-arrow nav-up btn-gold" data-action="stairs-up">' +
+                "<span>▲ " + escapeHtml(room.stairsLabel || "🪜 樓梯（上二樓）") + "</span>" +
+                "</button>";
+        }
         dirs.forEach(function (d) {
             var targetId = room.neighbors && room.neighbors[d.key];
             if (!targetId) return;
@@ -364,14 +392,23 @@
             if (!target) return;
             var unlocked = GameRoom.isUnlocked(targetId);
             var lockText = unlocked ? "" : " 🔒";
+            var labelText =
+                (d.key === "up" && room.upLabel) ? room.upLabel :
+                (d.key === "down" && room.downLabel) ? room.downLabel :
+                target.name;
             arrowsHtml +=
                 '<button type="button" class="nav-arrow ' + d.cls + (unlocked ? "" : " is-locked") + '" data-dir="' + d.key + '">' +
-                "<span>" + d.arrow + " " + escapeHtml(target.name) + lockText + "</span>" +
+                "<span>" + d.arrow + " " + escapeHtml(labelText) + lockText + "</span>" +
                 "</button>";
         });
         el.navContainer.innerHTML = arrowsHtml;
         el.navContainer.querySelectorAll(".nav-arrow").forEach(function (btn) {
             btn.addEventListener("click", function () {
+                if (btn.getAttribute("data-action") === "stairs-up") {
+                    state.modal = "stairs";
+                    GameUI.render();
+                    return;
+                }
                 GameUI.moveByDir(btn.getAttribute("data-dir"));
             });
         });
@@ -656,8 +693,38 @@
         var title = "";
         var bodyHtml = "";
 
-        if (state.modal === "map") {
-            title = "🗺️ 古堡 12 區域地圖（移動 0 AP）";
+        if (state.modal === "stairs") {
+            title = "🪜 古堡樓梯 — 要上二樓嗎？（移動 0 AP）";
+            var posAll = GameSchedule.getAllCurrentPositions();
+            var targets = GameRoom.getSecondFloorStairsTargets();
+            var subNotes = {
+                room_charA: "可由此前往「陽台」",
+                room_mc: "可在此就寢結束本日",
+                room_charB: "男主 2 書房與寢室",
+                lab: "可由此前往「調藥室密室 🔒」"
+            };
+            var cardsHtml = targets.map(function (rid) {
+                var r = GameRoom.get(rid);
+                var chars = posAll.filter(function (p) { return p.room === rid; });
+                var pills = chars.map(function (c) {
+                    return '<span class="map-char-pill">' + escapeHtml(c.name) + "</span>";
+                }).join("");
+                return (
+                    '<button type="button" class="map-room-btn" data-room="' + rid + '">' +
+                    '<div style="font-weight:700; font-size:15px;">' + escapeHtml(r.name) + "</div>" +
+                    '<div style="font-size:12px; color:var(--text-muted);">' + escapeHtml(subNotes[rid] || "") + "</div>" +
+                    '<div class="map-char-pills">' + pills + "</div>" +
+                    "</button>"
+                );
+            }).join("");
+            bodyHtml =
+                '<p style="color:var(--text-muted); margin-top:0;">請選擇要前往的二樓房間，或留在客廳：</p>' +
+                '<div class="map-rooms-row" style="grid-template-columns: repeat(2, minmax(0, 1fr));">' + cardsHtml + "</div>" +
+                '<div style="margin-top:16px; text-align:right;">' +
+                '<button type="button" id="btn-stairs-stay">暫不上樓（留在一樓客廳）</button>' +
+                "</div>";
+        } else if (state.modal === "map") {
+            title = "🗺️ 古堡 15 區域地圖（移動 0 AP）";
             var currentId = GameRoom.getCurrentId();
             var positions = GameSchedule.getAllCurrentPositions();
             bodyHtml = GameRoom.getFloorLayout().map(function (fl) {
@@ -854,6 +921,15 @@
             });
         });
 
+        var btnStairsStay = $("btn-stairs-stay");
+        if (btnStairsStay) {
+            btnStairsStay.addEventListener("click", function () {
+                state.modal = null;
+                setToast("決定先留在一樓客廳。");
+                GameUI.render();
+            });
+        }
+
         el.modalBody.querySelectorAll("[data-ntab]").forEach(function (btn) {
             btn.addEventListener("click", function () {
                 state.notebookTab = btn.getAttribute("data-ntab");
@@ -1022,7 +1098,7 @@
         state.cgEvent = null;
         state.modal = null;
         state.screen = "play";
-        setToast("第 1 天開始：目前位於二樓「女主房間」。點擊方向箭頭或上方地圖開始探索。");
+        setToast("第 1 天開始：目前位於一樓「客廳」。可走「樓梯」前往二樓樓梯口、「出門」前往城堡門口，或左右探索一樓。");
         GameUI.render();
     };
 

@@ -15,6 +15,8 @@
     window.GameCore = GameCore;
 
     GameCore.version = "1.0.0";
+    // 若已載入 tools/export_design_docs.py 產出之 js/data/design_data.js，掛載供各插件查閱
+    GameCore.designData = window.GameDesignData || null;
 
     // 遊戲基本設定
     GameCore.config = {

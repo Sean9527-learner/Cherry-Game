@@ -32,22 +32,24 @@
 
 ## 快速啟動與測試
 
-### 1. 網頁原型測試（目前可直接執行）
-目前 [`game/test.html`](game/test.html) 已串接 `01_Game_Core.js` ～ `04_Game_Affection.js`，可測試時間、AP、睡眠與好感度互動：
-- **VS Code**：在 `game/test.html` 上按右鍵 → `Open with Live Server`
+### 1. 網頁灰模可玩版（V1.0，目前可直接遊玩）
+`game/` 已完整串接 `01_Game_Core.js` ～ `11_Game_Save.js` 與 `1280×720` 五層畫布介面：
+- **完整可玩版**：[`game/index.html`](game/index.html)（獨立備份入口：[`game/web_play.html`](game/web_play.html)，避免日後匯入 RPG Maker MV 核心檔時覆寫）
+- **開發測試面板**：[`game/test.html`](game/test.html)（純數值除錯介面）
+- **VS Code**：在 `game/index.html`（或 `game/web_play.html`）按右鍵 → `Open with Live Server`
 - **指令列本機預覽**：
   ```bash
   python3 -m http.server 8080 --directory game
   ```
-  接著於瀏覽器開啟 `http://localhost:8080/test.html`。
+  接著於瀏覽器開啟 `http://localhost:8080/index.html`（或 `/web_play.html`、`/test.html`）。
 
-### 2. RPG Maker MV 專案（待初始化引擎核心檔）
-- 目前 `game/Game.rpgproject` 與 `game/index.html` 為空白佔位檔，`game/data/`、`game/js/libs/` 尚未匯入 RPG Maker MV 預設核心檔案。
-- 使用 RPG Maker MV 建立／匯入基底專案至 `game/` 後，於 **Tools → Plugin Manager** 啟用 `Community_Basic` 並設定 `screenWidth = 1280`、`screenHeight = 720`，再依序掛載 `01`～`11` 自訂插件。
+### 2. RPG Maker MV 專案（可選匯入引擎核心檔）
+- 目前 `game/Game.rpgproject` 已設定 `RPGMV 1.6.2` 標頭，但 `game/data/`、`game/js/libs/` 尚未匯入 RPG Maker MV 預設核心檔案。
+- 日後若需於 RPG Maker MV 編輯器開啟，建議僅將 MV 產生的 `data/`、`js/libs/` 與 `js/rpg_*.js` 補入 `game/`（或保留 `game/web_play.html` 作為獨立網頁入口），於 **Tools → Plugin Manager** 設定 `screenWidth = 1280`、`screenHeight = 720`，並依序掛載 `01`～`11` 插件。
 
-### 3. 更新 Excel 企劃表後同步 JSON
+### 3. 更新 Excel 企劃表後同步 JSON 與遊戲 JS 資料檔
 修改 `design/source/遊戲企劃表.xlsx` 後，執行：
 ```bash
 python3 tools/export_design_docs.py
 ```
-即可重新產生 `design/data/*.json` 與 `docs/assets/` 內嵌圖。
+即可同步重新產生 `design/data/*.json`、`game/js/data/design_data.js`（掛載為 `window.GameDesignData`）與 `docs/assets/` 內嵌圖。

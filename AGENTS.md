@@ -17,32 +17,33 @@
 
 | 插件檔案（`game/js/plugins/`） | 狀態 | 負責系統 | 對應企劃文件 | 對應結構化資料 |
 | :--- | :---: | :--- | :--- | :--- |
-| `01_Game_Core.js` | 已實作 V0.1 | 全域設定與狀態 (`window.GameCore`) | [`docs/00_overview.md`](docs/00_overview.md) | — |
-| `02_Game_Time.js` | 已實作 V0.2 | 日期、星期、4 時段 (`window.GameTime`) | [`docs/01_time_and_ap.md`](docs/01_time_and_ap.md) | — |
-| `03_Game_AP.js` | 已實作 V0.2 | AP 消耗、睡眠恢復 (`window.GameAP`) | [`docs/01_time_and_ap.md`](docs/01_time_and_ap.md) | — |
-| `04_Game_Affection.js` | 已實作 V0.1 | 好感度、每日限制 (`window.GameAffection`) | [`docs/02_characters_and_events.md`](docs/02_characters_and_events.md) | [`characters_and_locks.json`](design/data/characters_and_locks.json) |
-| `05_Game_Room.js` | 框架佔位 | 12 區域切換、樓層與門禁 | [`docs/03_world_and_rooms.md`](docs/03_world_and_rooms.md) | [`rooms.json`](design/data/rooms.json) |
-| `06_Game_Schedule.js` | 框架佔位 | 3 位男主 7 天循環行程 | [`docs/04_weekly_schedule.md`](docs/04_weekly_schedule.md) | [`schedules.json`](design/data/schedules.json) |
-| `07_Game_Interaction.js` | 框架佔位 | 角色／道具互動、特殊事件與動作 | [`docs/02_characters_and_events.md`](docs/02_characters_and_events.md) | [`events_and_moves.json`](design/data/events_and_moves.json) |
-| `08_Game_UI.js` | 框架佔位 | 探索 HUD、圖層疊加與對話立繪介面 | [`docs/05_art_pipeline_and_assets.md`](docs/05_art_pipeline_and_assets.md) | [`art_manifest.json`](design/data/art_manifest.json) |
-| `09_Game_Minigame.js` | 框架佔位 | 衣物分類、花園翻牌、廚房烤蛋糕 | [`docs/02_characters_and_events.md`](docs/02_characters_and_events.md) | [`characters_and_locks.json`](design/data/characters_and_locks.json) |
-| `10_Game_Gallery.js` | 框架佔位 | CG 與事件回顧圖鑑 | [`docs/05_art_pipeline_and_assets.md`](docs/05_art_pipeline_and_assets.md) | [`art_manifest.json`](design/data/art_manifest.json) |
-| `11_Game_Save.js` | 框架佔位 | ESC 隨時存讀檔擴充 | [`docs/00_overview.md`](docs/00_overview.md) | — |
+| `01_Game_Core.js` | 已實作 V1.0 | 全域設定、狀態、ID 正規化、背包與事件匯流排 (`window.GameCore`) | [`docs/00_overview.md`](docs/00_overview.md) | `game/js/data/design_data.js` |
+| `02_Game_Time.js` | 已實作 V1.0 | 日期、星期、4 時段與跨日重置 (`window.GameTime`) | [`docs/01_time_and_ap.md`](docs/01_time_and_ap.md) | — |
+| `03_Game_AP.js` | 已實作 V1.0 | AP 消耗、睡眠恢復 (`window.GameAP`) | [`docs/01_time_and_ap.md`](docs/01_time_and_ap.md) | — |
+| `04_Game_Affection.js` | 已實作 V1.0 | 好感度、階段鎖、每日限制與小遊戲突破 (`window.GameAffection`) | [`docs/02_characters_and_events.md`](docs/02_characters_and_events.md) | [`characters_and_locks.json`](design/data/characters_and_locks.json) |
+| `05_Game_Room.js` | 已實作 V1.0 | 12 區域切換、樓層門禁與每日道具刷新 (`window.GameRoom`) | [`docs/03_world_and_rooms.md`](docs/03_world_and_rooms.md) | [`rooms.json`](design/data/rooms.json) |
+| `06_Game_Schedule.js` | 已實作 V1.0 | 3 位男主 7 天循環行程與同室多角色 (`window.GameSchedule`) | [`docs/04_weekly_schedule.md`](docs/04_weekly_schedule.md) | [`schedules.json`](design/data/schedules.json) |
+| `07_Game_Interaction.js` | 已實作 V1.0 | 11 道具、送禮、9 大事件 CG 與多位置動作 (`window.GameInteraction`) | [`docs/02_characters_and_events.md`](docs/02_characters_and_events.md) | [`events_and_moves.json`](design/data/events_and_moves.json) |
+| `08_Game_UI.js` | 已實作 V1.0 | 1280×720 五層畫布、模式 A/B、地圖／背包／週表與結局 (`window.GameUI`) | [`docs/05_art_pipeline_and_assets.md`](docs/05_art_pipeline_and_assets.md) | [`art_manifest.json`](design/data/art_manifest.json) |
+| `09_Game_Minigame.js` | 已實作 V1.0 | 衣物分類、花園翻牌、廚房烤蛋糕突破小遊戲 (`window.GameMinigame`) | [`docs/02_characters_and_events.md`](docs/02_characters_and_events.md) | [`characters_and_locks.json`](design/data/characters_and_locks.json) |
+| `10_Game_Gallery.js` | 已實作 V1.0 | 32 插槽 CG 與場景演出回顧圖鑑 (`window.GameGallery`) | [`docs/05_art_pipeline_and_assets.md`](docs/05_art_pipeline_and_assets.md) | [`art_manifest.json`](design/data/art_manifest.json) |
+| `11_Game_Save.js` | 已實作 V1.0 | ESC 自動＋6 槽存讀檔、JSON 匯出與 MV DataManager 橋接 (`window.GameSave`) | [`docs/00_overview.md`](docs/00_overview.md) | — |
 
 ---
 
-## 3. 已知代號與規格對齊提醒（開發前必讀）
+## 3. 代號與規格對齊狀態（V1.0 已統一）
 
-在編輯 `01`～`07` 插件前，請務必閱讀 [`docs/06_code_architecture.md`](docs/06_code_architecture.md) 中的差異表：
-1. **角色代號**：企劃表為 `char_A` / `char_B` / `char_C`；現有程式碼 (`01`/`04`/`test.html`) 暫用 `male01` / `male02` / `male03`。
-2. **女主房間代號**：企劃表為 `room_mc`；現有程式碼 (`01`/`03`) 暫用 `bedroom`。
-3. **互動數值差異**：`04_Game_Affection.js` 內的送禮增幅、每日上限、獻血門檻（20 vs 5）、親密門檻（50 vs 依角色分級）與企劃表尚未完全一致，且階段好感鎖上限（20/40/60 等）尚未實作。
+原 [`docs/06_code_architecture.md`](docs/06_code_architecture.md) 所列差異已於 **V1.0** 全數對齊企劃表：
+1. **角色代號**：已統一使用 `char_A` / `char_B` / `char_C`（`01_Game_Core.js` 仍保留 `male01`～`male03` 向下相容轉換）。
+2. **女主房間代號**：已統一使用 `room_mc`（保留 `bedroom` 自動轉換）。
+3. **互動數值與階段鎖**：已全面對齊企劃表（聊天／共用送禮／獻血每日限 1 次、獻血門檻 `5`、普通禮物 `+1~2`／偏好 `+5~10`、親密互動依角色分級、三階段好感鎖與小遊戲突破）。
 
 ---
 
 ## 4. 檔案與命名守則
 
-- **插件順序**：嚴格遵循 `01` → `11` 編號載入，不可顛倒依賴關係。
+- **插件順序**：嚴格遵循 `js/data/design_data.js` → `01` → `11` 編號載入，不可顛倒依賴關係。
+- **獨立網頁入口備份**：`game/index.html` 與 `game/web_play.html` 皆為獨立瀏覽器灰模入口；日後若以 RPG Maker MV 初始化覆寫 `game/index.html`，仍可由 `game/web_play.html` 直接遊玩獨立網頁版。
 - **美術檔名**：小寫英文 + 底線（`bg_*`, `light_*`, `fg_*`, `spr_*`, `portrait_*`, `item_*`, `mini_*`, `ui_*`, `sys_*`）；事件 CG 保留事件 ID 大小寫（如 `cg_evt_A_01.png`）。
 - **素材分離**：高解析原稿放 `assets-src/`，遊戲執行期測試／正式圖（1280×720 基準）放 `game/img/pictures/`。
-- **單一真相來源**：修改遊戲數值或行程表時，應同步更新 `docs/*.md`、`design/data/*.json` 與對應 `game/js/plugins/*.js`。
+- **單一真相來源**：修改 `design/source/遊戲企劃表.xlsx` 後，執行 `python3 tools/export_design_docs.py` 即可同步產生 `design/data/*.json` 與 `game/js/data/design_data.js`；同時應視需要同步更新 `docs/*.md` 與對應 `game/js/plugins/*.js`。

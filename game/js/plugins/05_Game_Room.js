@@ -48,8 +48,11 @@
                 { x: 28, y: 66 },
                 { x: 72, y: 64 }
             ],
-            note: "挑高的古堡大廳，中央壁爐旁擺著絲絨沙發。",
-            neighbors: { left: "room_charC", right: "bathroom", up: "room_mc", down: "garden" }
+            hasStairsUp: true,
+            stairsLabel: "🪜 樓梯（上二樓）",
+            downLabel: "🚪 出門（城堡門口）",
+            note: "挑高的古堡大廳，中央設有通往二樓的樓梯，大門外即為城堡門口。",
+            neighbors: { left: "room_charC", right: "bathroom", down: "castle_gate" }
         },
         bathroom: {
             id: "bathroom",
@@ -117,8 +120,9 @@
             ],
             minigame: "laundry",
             facilityLabel: "衣物整理箱（衣物分類 -10 AP）",
+            downLabel: "🪜 下樓（客廳）",
             note: "深色絲絨簾幕環繞的寢室，外側相連著專屬陽台。",
-            neighbors: { left: "balcony", right: "room_mc" }
+            neighbors: { left: "balcony", right: "room_mc", down: "living_room" }
         },
         room_mc: {
             id: "room_mc",
@@ -133,6 +137,7 @@
             pickupCoords: [],
             canSleep: true,
             facilityLabel: "四柱睡床（就寢結算隔天 AP）",
+            downLabel: "🪜 下樓（客廳）",
             note: "女主於古堡二樓的私人起居室，可在此就寢結束今日行程。",
             neighbors: { left: "room_charA", right: "room_charB", down: "living_room" }
         },
@@ -149,8 +154,9 @@
             pickupCoords: [
                 { x: 74, y: 60 }
             ],
+            downLabel: "🪜 下樓（客廳）",
             note: "整齊排滿古籍與學術筆記的簡潔書房兼寢室。",
-            neighbors: { left: "room_mc", right: "lab" }
+            neighbors: { left: "room_mc", right: "lab", down: "living_room" }
         },
         lab: {
             id: "lab",
@@ -166,8 +172,9 @@
                 { x: 25, y: 60 },
                 { x: 75, y: 58 }
             ],
-            note: "排滿蒸餾瓶與草藥架的實驗室，內側似乎還有隱藏門扉。",
-            neighbors: { left: "room_charB", right: "lab_secret" }
+            downLabel: "🪜 下樓（客廳）",
+            note: "排滿蒸餾瓶與草藥架的實驗室，內側似乎還有隱藏密室門扉。",
+            neighbors: { left: "room_charB", right: "lab_secret", down: "living_room" }
         },
         lab_secret: {
             id: "lab_secret",
@@ -191,6 +198,21 @@
             note: "男主 2 秘密據點，存放著禁書與研究用深色藥水。",
             neighbors: { left: "lab" }
         },
+        castle_gate: {
+            id: "castle_gate",
+            name: "城堡門口",
+            floor: "戶外",
+            floorKey: "OUT",
+            moveCost: 0,
+            bg: "bg_castle_gate.png",
+            fg: null,
+            lightPrefix: "light_castle_gate",
+            items: [],
+            pickupCoords: [],
+            upLabel: "🚪 進門（客廳）",
+            note: "古堡大門外的石階廣場，左側通往玫瑰花園，右側通往地下堡壘門口。",
+            neighbors: { up: "living_room", left: "garden", right: "basement_entrance" }
+        },
         garden: {
             id: "garden",
             name: "花園",
@@ -207,12 +229,27 @@
             ],
             minigame: "cards",
             facilityLabel: "藥草花圃（花園翻牌 -10 AP）",
-            note: "種植大量紅玫瑰與調藥素材的月下庭園，深處通往地下階梯。",
-            neighbors: { up: "living_room", down: "basement" }
+            note: "種植大量紅玫瑰與調藥素材的月下庭園。",
+            neighbors: { right: "castle_gate" }
+        },
+        basement_entrance: {
+            id: "basement_entrance",
+            name: "地下堡壘門口",
+            floor: "戶外地下",
+            floorKey: "B1",
+            moveCost: 0,
+            bg: "bg_basement_entrance.png",
+            fg: null,
+            lightPrefix: "light_basement_entrance",
+            items: [],
+            pickupCoords: [],
+            downLabel: "進入地下堡壘裡面",
+            note: "古堡外圍通往地下的厚重石門入口，門上刻著深紅玫瑰紋章。",
+            neighbors: { left: "castle_gate", down: "basement" }
         },
         basement: {
             id: "basement",
-            name: "地下堡壘",
+            name: "地下堡壘裡面",
             floor: "戶外地下",
             floorKey: "B1",
             moveCost: 0,
@@ -227,18 +264,22 @@
             lock: {
                 charId: "char_A",
                 required: 60,
-                reason: "好感度未達 60（男主 1），地下堡壘入口封鎖。"
+                reason: "好感度未達 60（男主 1），地下堡壘石門封鎖。"
             },
-            note: "男主 1 秘密據點，位於花園地底的封閉研究保存庫。",
-            neighbors: { up: "garden" }
+            note: "男主 1 秘密據點，位於地下堡壘內部的封閉研究保存庫。",
+            neighbors: { up: "basement_entrance" }
         }
     };
 
     GameRoom.order = [
         "balcony", "room_charA", "room_mc", "room_charB", "lab", "lab_secret",
         "room_charC", "living_room", "bathroom", "kitchen",
-        "garden", "basement"
+        "castle_gate", "garden", "basement_entrance", "basement"
     ];
+
+    GameRoom.getSecondFloorStairsTargets = function () {
+        return ["room_charA", "room_mc", "room_charB", "lab"];
+    };
 
     GameRoom.getAll = function () {
         return GameRoom.order.map(function (id) {
@@ -252,7 +293,7 @@
     };
 
     GameRoom.getCurrentId = function () {
-        return GameCore.normalizeRoomId(GameCore.state.room || "room_mc");
+        return GameCore.normalizeRoomId(GameCore.state.room || "living_room");
     };
 
     GameRoom.getCurrent = function () {
@@ -410,7 +451,7 @@
             },
             {
                 floorName: "戶外與地下",
-                rooms: ["garden", "basement"]
+                rooms: ["castle_gate", "garden", "basement_entrance", "basement"]
             }
         ];
     };

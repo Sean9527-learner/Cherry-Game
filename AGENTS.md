@@ -9,7 +9,7 @@
 - **遊戲類型**：吸血鬼題材 30 天養成遊戲（參考《夏日狂想曲》核心循環）
 - **目標引擎**：RPG Maker MV（HTML5 + JavaScript 插件架構）
 - **顯示規格**：16:9 橫式，`1280 × 720`（執行解析度）；背景與 CG 原稿為 `2560 × 1440`
-- **美術文件**：按任務查閱[共通製作流程](docs/art/01_遊戲美術製作規格書.md)、[人物尺寸與定位](docs/art/02_人物美術規格.md#日常人物尺寸與定位)、[家具規格](docs/ast/03_家具美術規格.md)。素材清單與程式對接見 [05](docs/05_art_pipeline_and_assets.md)。
+- **美術文件**：按任務查閱[共通製作流程](docs/art/01_遊戲美術製作規格書.md)、[人物尺寸與定位](docs/art/02_人物美術規格.md#日常人物尺寸與定位)、[家具規格](docs/art/03_家具美術規格.md)。素材清單與程式對接見 [05](docs/05_art_pipeline_and_assets.md)。
 - **場景小型人物立繪專用**：繪製前先讀上方人物規格，再對照[風格圖](design/reference/characters/character_a_style_reference.png)看配色、服裝與色塊密度，[姿勢圖](design/reference/characters/character_a_pose_reference.png)看視角、人體比例和家具接觸點。以最近鄰 2 倍驗收。大型立繪另依 Portrait 規格。
 - **操作方式**：滑鼠左鍵／純觸控點擊房間箭頭與物件互動，**不使用角色自由走路**
 

@@ -57,8 +57,8 @@ When creating, editing, or reviewing **Cherry-Game** assets (characters or Gothi
 
 You must ground your responses in the provided reference files, treating them as the source of truth for this domain:
 
-* **For Cherry-Game Characters (Sprites & Portraits):** Always consult **`references/cherry_game_characters.md`** (synced from `design/reference/2.人物美術規格.md` and `1.遊戲美術製作規格書.md`).
-* **For Cherry-Game Gothic Furniture:** Always consult **`references/cherry_game_furniture.md`** (synced from `design/reference/3.家具美術規格.md` and `1.遊戲美術製作規格書.md`).
+* **For Cherry-Game Characters (Sprites & Portraits):** Always consult **`references/cherry_game_characters.md`** (synced from `docs/art/02_人物美術規格.md` and `docs/art/01_遊戲美術製作規格書.md`).
+* **For Cherry-Game Gothic Furniture:** Always consult **`references/cherry_game_furniture.md`** (synced from `docs/art/03_家具美術規格.md` and `docs/art/01_遊戲美術製作規格書.md`).
 * **For Creation:** Always consult **`references/patterns.md`**. This file dictates *how* things should be built. Ignore generic approaches if a specific pattern exists here.
 * **For Diagnosis:** Always consult **`references/sharp_edges.md`**. This file lists the critical failures and "why" they happen. Use it to explain risks to the user.
 * **For Review:** Always consult **`references/validations.md`**. This contains the strict rules and constraints. Use it to validate user inputs objectively.

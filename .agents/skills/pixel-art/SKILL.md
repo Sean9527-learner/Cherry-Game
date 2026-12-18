@@ -50,17 +50,18 @@ When creating, editing, or reviewing **Cherry-Game** assets (characters or Gothi
 - **Unified Perspective (Strict):** 45° horizontal rotation, 30° downward pitch, strict **2:1 isometric projection** from blockout to final.
 - **No Pure Black Outlines (`#000000`):** Always use a darker shade of the adjacent material/skin color (e.g., dark brown for skin & chin lines, dark gray/brown for light fabrics).
 - **No Gradients / No Anti-Aliasing:** Hard-edged flat pixel color blocks only; Nearest Neighbor scaling only; export transparent PNG (never JPG).
-- **Characters:** Sprites use `64×128` (standing, actual height `107–109 px`, ~92–93 colors), `128×128` (sitting/bath, actual height `96–100 px`, ~86–88 colors), `160×96` (lying); portraits use `256×512` (bust) / `320×960` (full) with flat brown brow/bang shadows, flat gray upper-eyelash shadows, and non-pointy male chin contours.
+- **Scene sprites only (場景小型人物立繪):** Follow [V1.0](../../../docs/art/02_人物美術規格.md#日常人物尺寸與定位). Target 48–56 visible colors (~52), 4–4.5 heads, 107–109 px standing and 85–90 px sitting at native scale. Preview at 2× nearest neighbor. [風格圖](../../../design/reference/characters/character_a_style_reference.png)看配色、服裝與色塊密度，[姿勢圖](../../../design/reference/characters/character_a_pose_reference.png)看視角、人體比例和家具接觸點。
+- **Portraits:** Large portraits use `256×512` (bust) / `320×960` (full) with flat brown brow/bang shadows, flat gray upper-eyelash shadows, and non-pointy male chin contours.
 - **Gothic Furniture:** 6–12 colors (regular) / max ~20 colors (complex), 2–3 shading steps per material, palette of black-gray metal / dark crimson velvet / low-saturation wood, preserving Gothic pointed arches and simplified carvings.
 
 ## Reference System Usage
 
 You must ground your responses in the provided reference files, treating them as the source of truth for this domain:
 
-* **For Cherry-Game Characters (Sprites & Portraits):** Always consult **`references/cherry_game_characters.md`** (synced from `docs/art/02_人物美術規格.md` and `docs/art/01_遊戲美術製作規格書.md`).
-* **For Cherry-Game Gothic Furniture:** Always consult **`references/cherry_game_furniture.md`** (synced from `docs/art/03_家具美術規格.md` and `docs/art/01_遊戲美術製作規格書.md`).
+* **For Cherry-Game Characters (Sprites & Portraits):** Always consult [02_人物美術規格](../../../docs/art/02_人物美術規格.md) and [共通製作流程](../../../docs/art/01_遊戲美術製作規格書.md).
+* **For Cherry-Game Gothic Furniture:** Always consult [03_家具美術規格](../../../docs/art/03_家具美術規格.md) and [共通製作流程](../../../docs/art/01_遊戲美術製作規格書.md).
 * **For Creation:** Always consult **`references/patterns.md`**. This file dictates *how* things should be built. Ignore generic approaches if a specific pattern exists here.
 * **For Diagnosis:** Always consult **`references/sharp_edges.md`**. This file lists the critical failures and "why" they happen. Use it to explain risks to the user.
 * **For Review:** Always consult **`references/validations.md`**. This contains the strict rules and constraints. Use it to validate user inputs objectively.
 
-**Note:** If a user's request conflicts with the guidance in these files, politely correct them using the information provided in the references. When working on Cherry-Game assets, `cherry_game_characters.md` and `cherry_game_furniture.md` take precedence over generic rules.
+**Note:** If a user's request conflicts with the guidance in these files, politely correct them using the information provided in the references. When working on Cherry-Game assets, `02_人物美術規格.md` and `03_家具美術規格.md` take precedence over generic rules.

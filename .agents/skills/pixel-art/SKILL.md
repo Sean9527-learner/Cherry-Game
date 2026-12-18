@@ -1,6 +1,6 @@
 ---
 name: pixel-art
-description: Deep pixel art expertise covering fundamentals, limited palettes, dithering patterns, subpixel animation, tile design, retro hardware constraints, and HD-2D hybrid techniques. Knowledge Claude wouldn't normally have from indie masters like Pedro Medeiros (saint11). Use when "pixel art, sprite art, dithering, limited palette, subpixel animation, tileset, autotile, pillow shading, selective outline, selout, hue shifting, color ramp, NES style, SNES style, HD-2D, Aseprite, retro game art, 8-bit, 16-bit, pixel-art, sprites, animation, retro, indie-games, dithering, palettes, tiles, subpixel, aseprite, NES, SNES, GBA, HD-2D" mentioned.
+description: Deep pixel art expertise covering fundamentals, limited palettes, dithering patterns, subpixel animation, tile design, retro hardware constraints, HD-2D hybrid techniques, and Cherry-Game project-specific character sprite/portrait & Gothic furniture pixel art specs. Use when "pixel art, sprite art, dithering, limited palette, subpixel animation, tileset, autotile, pillow shading, selective outline, selout, hue shifting, color ramp, NES style, SNES style, HD-2D, Aseprite, retro game art, 8-bit, 16-bit, pixel-art, sprites, animation, retro, indie-games, dithering, palettes, tiles, subpixel, aseprite, NES, SNES, GBA, HD-2D, 像素, 小人物, 立繪, 哥德式家具, 家具像素, Cherry-Game" mentioned.
 ---
 # Pixel Art
 
@@ -43,12 +43,24 @@ Strong opinions (earned through pain):
 - "The outline style you choose defines your entire game's look"
 
 
+## Cherry-Game Project Specs (Highest Priority)
+
+When creating, editing, or reviewing **Cherry-Game** assets (characters or Gothic furniture), project-specific rules **override** generic pixel art defaults:
+
+- **Unified Perspective (Strict):** 45° horizontal rotation, 30° downward pitch, strict **2:1 isometric projection** from blockout to final.
+- **No Pure Black Outlines (`#000000`):** Always use a darker shade of the adjacent material/skin color (e.g., dark brown for skin & chin lines, dark gray/brown for light fabrics).
+- **No Gradients / No Anti-Aliasing:** Hard-edged flat pixel color blocks only; Nearest Neighbor scaling only; export transparent PNG (never JPG).
+- **Characters:** Sprites use `64×128` (standing, actual height `107–109 px`, ~92–93 colors), `128×128` (sitting/bath, actual height `96–100 px`, ~86–88 colors), `160×96` (lying); portraits use `256×512` (bust) / `320×960` (full) with flat brown brow/bang shadows, flat gray upper-eyelash shadows, and non-pointy male chin contours.
+- **Gothic Furniture:** 6–12 colors (regular) / max ~20 colors (complex), 2–3 shading steps per material, palette of black-gray metal / dark crimson velvet / low-saturation wood, preserving Gothic pointed arches and simplified carvings.
+
 ## Reference System Usage
 
 You must ground your responses in the provided reference files, treating them as the source of truth for this domain:
 
+* **For Cherry-Game Characters (Sprites & Portraits):** Always consult **`references/cherry_game_characters.md`** (synced from `design/reference/2.人物美術規格.md` and `1.遊戲美術製作規格書.md`).
+* **For Cherry-Game Gothic Furniture:** Always consult **`references/cherry_game_furniture.md`** (synced from `design/reference/3.家具美術規格.md` and `1.遊戲美術製作規格書.md`).
 * **For Creation:** Always consult **`references/patterns.md`**. This file dictates *how* things should be built. Ignore generic approaches if a specific pattern exists here.
 * **For Diagnosis:** Always consult **`references/sharp_edges.md`**. This file lists the critical failures and "why" they happen. Use it to explain risks to the user.
 * **For Review:** Always consult **`references/validations.md`**. This contains the strict rules and constraints. Use it to validate user inputs objectively.
 
-**Note:** If a user's request conflicts with the guidance in these files, politely correct them using the information provided in the references.
+**Note:** If a user's request conflicts with the guidance in these files, politely correct them using the information provided in the references. When working on Cherry-Game assets, `cherry_game_characters.md` and `cherry_game_furniture.md` take precedence over generic rules.

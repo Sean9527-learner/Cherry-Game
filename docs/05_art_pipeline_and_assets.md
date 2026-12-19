@@ -210,3 +210,29 @@
 | `ART-146` | MOVE 演出預留 | move_C_04 | `move_c_04_base.png` | 依場景構圖；待定 | P4 待確認 | 待繪製 | 僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認 |
 | `ART-147` | MOVE 演出預留 | move_C_05 | `move_c_05_base.png` | 依場景構圖；待定 | P4 待確認 | 待繪製 | 僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認 |
 | `ART-148` | MOVE 演出預留 | move_C_06 | `move_c_06_base.png` | 依場景構圖；待定 | P4 待確認 | 待繪製 | 僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認 |
+
+---
+
+## 4. V1.1 擴充插槽預留（新版 19 區地圖、血條／忠誠度 UI 與糖果商店）
+
+> 本節整理自 `design/reference/ui_wireframes/` 8 張手繪構圖，獨立列於原 Excel `ART-001` ～ `ART-148` 之外；詳細像素尺寸（1× 原稿 `640×360`／2× 顯示 `1280×720`）請見 [`docs/08_ui_layout_and_blood_system_spec.md`](08_ui_layout_and_blood_system_spec.md)。
+
+| 類別 | 項目名稱 | 建議檔名 | 1× 原稿／2× 顯示建議 | 對應畫面／用途 |
+| :--- | :--- | :--- | :--- | :--- |
+| BG 背景 | 二樓樓梯口 | `bg_2f_stairs.png` | `640×360` / `1280×720` | `stairs_2f`（二樓中央樞紐） |
+| BG 背景 | 2F 長廊 | `bg_2f_hallway.png` | `640×360` / `1280×720` | `hallway_2f`（連接男主 1、女主房、3F 閣樓） |
+| BG 背景 | 3F 閣樓 | `bg_3f_attic.png` | `640×360` / `1280×720` | `attic_3f`（新增探索區域） |
+| BG 背景 | 城堡門外 | `bg_castle_gate.png` | `640×360` / `1280×720` | `castle_gate`（戶外動線樞紐） |
+| BG 背景 | 地下堡壘門口 | `bg_basement_entrance.png` | `640×360` / `1280×720` | `basement_entrance`（地下堡壘石門入口） |
+| BG 背景 | 教堂 | `bg_church.png` | `640×360` / `1280×720` | `church`（新增外出區域） |
+| BG 背景 | 告解室（商店） | `bg_confessional.png` | `640×360` / `1280×720` | `confessional`（購買糖果與道具） |
+| ITEM 道具 | 糖果（補血消耗品） | `item_candy.png` | 原稿 `128×128`（格內 `80×80`） | 小遊戲獎勵／告解室商店購買，背包直接使用微回血 |
+| UI 介面 | 左下女主狀態頭像（正常／疲憊／昏倒） | `ui_mc_status_{normal,tired,faint}.png` | `68×88` / `136×176` | `01_main.png` 左下血量與 AP 狀態顯示 |
+| UI 介面 | 女主血條框與條 | `ui_blood_bar.png` | `110×12` / `220×24` | `01_main.png` 左下 AP 條下方（`< 20` 紅框警示） |
+| UI 介面 | 背包／男主總覽彈窗底框 | `ui_modal_panel.png` | `440×276` / `880×552` | `02_bag_open`、`03_boys` 共用底框 |
+| UI 介面 | 道具選中粗框高亮 | `ui_slot_selected.png` | `56×56` / `112×112` | `02_bag_open&select` 粗框標記 |
+| UI 介面 | 右下日期／時段框 | `ui_date_time_box.png` | `96×22` + `96×46`（1×） | `01_main.png` 右下 `date` / `Time` 框 |
+| UI 介面 | 忠誠度條框與條 | `ui_loyalty_bar.png` | `104×10` / `208×20` | `03_boys.png` 好感條下方 |
+| PORTRAIT | 男主中型立繪（3 位） | `portrait_char_{a,b,c}_mid.png` | `104×124` / `208×248` | `03_boys.png` 狀態總覽三等分並排（手繪原稿建議 `416×496`） |
+| SYSTEM | 每日入睡結算與存檔過場 | `sys_saving_bg.png` / `ui_saving_icon.png` | 全螢幕 + `140×36`（1×） | `05_saving.png` 結算文案框與 `saving...` 提示 |
+

@@ -47,6 +47,7 @@ Strong opinions (earned through pain):
 
 When creating, editing, or reviewing **Cherry-Game** assets (characters or Gothic furniture), project-specific rules **override** generic pixel art defaults:
 
+- **Required for scene sprites and furniture.** Read [小型人物與家具視角強制驗收](../../../docs/art/01_遊戲美術製作規格書.md#小型人物與家具視角強制驗收) before drawing, revising or reviewing. Measure each final variant on the native grid. Check structural edges or pose references and contact anchors. Attach coordinates, a 1× grid overlay and a 2× in-scene composite. Mark missing evidence 待驗. Correct failures and retest before reporting acceptance.
 - **Unified Perspective (Strict):** 45° horizontal rotation, 30° downward pitch, strict **2:1 isometric projection** from blockout to final.
 - **No Pure Black Outlines (`#000000`):** Always use a darker shade of the adjacent material/skin color (e.g., dark brown for skin & chin lines, dark gray/brown for light fabrics).
 - **No Gradients / No Anti-Aliasing:** Hard-edged flat pixel color blocks only; Nearest Neighbor scaling only; export transparent PNG (never JPG).

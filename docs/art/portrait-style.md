@@ -2,6 +2,18 @@
 
 適用於 256 × 512 px 大型對話立繪。人物配色、服裝、慣用手與性格以[人物美術規格](02_人物美術規格.md)為準。下列量測供起稿比對，兒童、不同體型和特殊視角可依設定調整。
 
+## 現行三人定稿
+
+| 男主一 | 男主二 | 男主三 |
+| --- | --- | --- |
+| ![男主一](../../art/portraits/portrait_char_a_talk1_source.png) | ![男主二](../../art/portraits/portrait_char_b_talk1_source.png) | ![男主三](../../art/portraits/portrait_char_c_talk1_source.png) |
+
+同倍率、底部對齊驗收。男主一、二可見高度 512 px，男主三 433 px。頭部大小與下巴線色以此組為準。
+
+## 歷史範例與量測
+
+下列數據僅適用於 V6 和 V13。
+
 | 男主一 V6 · 冷淡 | 男主二 V13 · 淺笑 |
 | --- | --- |
 | ![橘金捲髮，右手扶耳機](../../art/portraits/portrait_char_a_talk1_v6.png) | ![深藍紫短髮，右手戴黑手套](../../art/portraits/portrait_char_b_talk1_v13.png) |

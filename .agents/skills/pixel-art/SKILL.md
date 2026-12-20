@@ -48,21 +48,21 @@ Strong opinions (earned through pain):
 When creating, editing, or reviewing **Cherry-Game** assets (characters or Gothic furniture), project-specific rules **override** generic pixel art defaults:
 
 - **Required for scene sprites and furniture.** Read [小型人物與家具視角強制驗收](../../../docs/art/01_遊戲美術製作規格書.md#小型人物與家具視角強制驗收) before drawing, revising or reviewing. Measure each final variant on the native grid. Check structural edges or pose references and contact anchors. Attach coordinates, a 1× grid overlay and a 2× in-scene composite. Mark missing evidence 待驗. Correct failures and retest before reporting acceptance.
-- **Unified Perspective (Strict):** 45° horizontal rotation, 30° downward pitch, strict **2:1 isometric projection** from blockout to final.
+- **Scene sprites and furniture only (strict perspective):** 45° horizontal rotation, 30° downward pitch, strict **2:1 isometric projection** from blockout to final.
 - **No Pure Black Outlines (`#000000`):** Always use a darker shade of the adjacent material/skin color (e.g., dark brown for skin & chin lines, dark gray/brown for light fabrics).
 - **No Gradients / No Anti-Aliasing:** Hard-edged flat pixel color blocks only; Nearest Neighbor scaling only; export transparent PNG (never JPG).
-- **Scene sprites only (場景小型人物立繪):** Follow [V1.0](../../../docs/art/02_人物美術規格.md#日常人物尺寸與定位). Target 48–56 visible colors (~52), 4–4.5 heads, 107–109 px standing and 85–90 px sitting at native scale. Preview at 2× nearest neighbor. [風格圖](../../../design/reference/characters/character_a_style_reference.png)看配色、服裝與色塊密度，[姿勢圖](../../../design/reference/characters/character_a_pose_reference.png)看視角、人體比例和家具接觸點。
-- **Portraits:** Large portraits use `256×512` (bust) / `320×960` (full) with flat brown brow/bang shadows, flat gray upper-eyelash shadows, and non-pointy male chin contours.
+- **Scene sprites only (場景小型人物立繪):** Follow [V1.0](../../../docs/art/02a_小型人物立繪規格.md#日常人物尺寸與定位). Target 48–56 visible colors (~52), 4–4.5 heads, 107–109 px standing and 85–90 px sitting at native scale. Preview at 2× nearest neighbor. [風格圖](https://github.com/Sean9527-learner/Cherry-Game/blob/1072fe5562fac0cfad06ded93431db3b6ecffbc4/design/reference/characters/character_a_style_reference.png)看配色、服裝與色塊密度，[姿勢圖](https://github.com/Sean9527-learner/Cherry-Game/blob/1072fe5562fac0cfad06ded93431db3b6ecffbc4/design/reference/characters/character_a_pose_reference.png)看視角、人體比例和家具接觸點。
+- **Portraits:** Pixel test canvases use `256×512` (bust) / `320×960` (full) with flat brown brow/bang shadows, flat gray upper-eyelash shadows, and non-pointy male chin contours.
 - **Gothic Furniture:** Before creating, revising or reviewing furniture, read [家具美術規格 V2](../../../docs/art/03_家具美術規格.md). Follow its palette limits, detail density, scale and in-scene checks. Keep characters visually dominant.
 
 ## Reference System Usage
 
 You must ground your responses in the provided reference files, treating them as the source of truth for this domain:
 
-* **For Cherry-Game Characters (Sprites & Portraits):** Always consult [02_人物美術規格](../../../docs/art/02_人物美術規格.md) and [共通製作流程](../../../docs/art/01_遊戲美術製作規格書.md).
+* **Characters:** Read [common workflow](../../../docs/art/01_遊戲美術製作規格書.md) and select [scene sprites](../../../docs/art/02a_小型人物立繪規格.md) or [portraits](../../../docs/art/02b_大型人物立繪規格.md) according to the requested asset. For B, match portrait_char_b_talk1_source.png. No headphones or jewelry.
 * **For Cherry-Game Gothic Furniture:** Always consult [03_家具美術規格](../../../docs/art/03_家具美術規格.md) and [共通製作流程](../../../docs/art/01_遊戲美術製作規格書.md).
 * **For Creation:** Always consult **`references/patterns.md`**. This file dictates *how* things should be built. Ignore generic approaches if a specific pattern exists here.
 * **For Diagnosis:** Always consult **`references/sharp_edges.md`**. This file lists the critical failures and "why" they happen. Use it to explain risks to the user.
 * **For Review:** Always consult **`references/validations.md`**. This contains the strict rules and constraints. Use it to validate user inputs objectively.
 
-**Note:** If a user's request conflicts with the guidance in these files, politely correct them using the information provided in the references. When working on Cherry-Game assets, `02_人物美術規格.md` and `docs/art/03_家具美術規格.md` take precedence over generic rules.
+**Note:** If a user's request conflicts with the guidance in these files, politely correct them using the information provided in the references. When working on Cherry-Game assets, `02b_大型人物立繪規格.md`, `02a_小型人物立繪規格.md` and `docs/art/03_家具美術規格.md` take precedence over generic rules.

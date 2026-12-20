@@ -40,4 +40,4 @@
 | **忠誠度結局門檻** | 第 30 天真結局／守護結局／普通／背叛結局之好感度與忠誠度組合門檻 | `02_Game_Time.js`, `08_Game_UI.js`, `10_Game_Gallery.js` |
 | **新區域 NPC 與道具** | `hallway_2f`、`attic_3f`、`church`、`confessional` 的可撿取道具與 NPC 行程調整 | `05_Game_Room.js`, `06_Game_Schedule.js`, `07_Game_Interaction.js` |
 | **事件與互動時間** | `evt_A_01`～`evt_C_03` 與 `move_B_01`～`move_B_03_2`、`move_C_01`～`03` 的精確觸發時段與完整劇情 | `07_Game_Interaction.js` |
-| **美術比例與差分** | 依[日常人物規格](art/02_人物美術規格.md#日常人物尺寸與定位)驗證 2 倍顯示下的家具接觸點與點擊區、立繪表情是否採獨立圖層、小遊戲圖組張數 | `08_Game_UI.js`, `09_Game_Minigame.js` |
+| **美術比例與差分** | 依[日常人物規格](art/02a_小型人物立繪規格.md#日常人物尺寸與定位)驗證 2 倍顯示下的家具接觸點與點擊區、立繪表情是否採獨立圖層、小遊戲圖組張數 | `08_Game_UI.js`, `09_Game_Minigame.js` |

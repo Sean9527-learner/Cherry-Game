@@ -9,9 +9,9 @@
 - **遊戲類型**：吸血鬼題材 30 天養成遊戲（參考《夏日狂想曲》核心循環）
 - **目標引擎**：RPG Maker MV（HTML5 + JavaScript 插件架構）
 - **顯示規格**：16:9 橫式，`1280 × 720`（執行解析度）；背景與 CG 原稿為 `2560 × 1440`
-- **美術文件**：按任務查閱[共通製作流程](docs/art/01_遊戲美術製作規格書.md)、[人物尺寸與定位](docs/art/02_人物美術規格.md#日常人物尺寸與定位)、[家具規格](docs/art/03_家具美術規格.md)。素材清單與程式對接見 [05](docs/05_art_pipeline_and_assets.md)。
+- **美術文件**：按任務查閱[共通製作流程](docs/art/01_遊戲美術製作規格書.md)、[小型人物立繪](docs/art/02a_小型人物立繪規格.md)、[大型人物立繪](docs/art/02b_大型人物立繪規格.md)、[家具規格](docs/art/03_家具美術規格.md)。素材清單與程式對接見 [05](docs/05_art_pipeline_and_assets.md)。
 - **場景小型人物與家具** 每次製作、修改或審查前必讀[小型人物與家具視角強制驗收](docs/art/01_遊戲美術製作規格書.md#小型人物與家具視角強制驗收)。固定水平 45°、俯視 30°、2:1 格線。逐件附 1× 量測紀錄及 2× 實景證據。缺測標待驗，未通過須修正重驗，禁止當作合格成品交付。
-- **場景小型人物立繪專用**：繪製前先讀上方人物規格，再對照[風格圖](design/reference/characters/character_a_style_reference.png)看配色、服裝與色塊密度，[姿勢圖](design/reference/characters/character_a_pose_reference.png)看視角、人體比例和家具接觸點。以最近鄰 2 倍驗收。大型立繪另依 Portrait 規格。
+- **場景小型人物立繪專用**：繪製前先讀上方人物規格，再對照[風格圖](https://github.com/Sean9527-learner/Cherry-Game/blob/1072fe5562fac0cfad06ded93431db3b6ecffbc4/design/reference/characters/character_a_style_reference.png)看配色、服裝與色塊密度，[姿勢圖](https://github.com/Sean9527-learner/Cherry-Game/blob/1072fe5562fac0cfad06ded93431db3b6ecffbc4/design/reference/characters/character_a_pose_reference.png)看視角、人體比例和家具接觸點。以最近鄰 2 倍驗收。大型立繪另依 Portrait 規格。
 - **操作方式**：滑鼠左鍵／純觸控點擊房間箭頭與物件互動，**不使用角色自由走路**
 
 ---

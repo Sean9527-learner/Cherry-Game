@@ -1,6 +1,6 @@
 # 大型對話立繪作畫指南
 
-適用於 256 × 512 px 大型對話立繪。人物配色、服裝、慣用手與性格以[人物美術規格](02_人物美術規格.md)為準。下列量測供起稿比對，兒童、不同體型和特殊視角可依設定調整。
+適用於 256 × 512 px 大型對話立繪。人物配色、服裝、慣用手與性格以[人物美術規格](02b_大型人物立繪規格.md)為準。下列量測供起稿比對，兒童、不同體型和特殊視角可依設定調整。
 
 ## 現行三人定稿
 
@@ -136,7 +136,7 @@
 
 | 男主一 V6 · 冷淡 | 男主二 V13 · 淺笑 |
 | --- | --- |
-| ![橘金捲髮，右手扶耳機](../../art/portraits/portrait_char_a_talk1_v6.png) | ![深藍紫短髮，右手戴黑手套](../../art/portraits/portrait_char_b_talk1_v13.png) |
+| ![橘金捲髮，右手扶耳機](https://github.com/Sean9527-learner/Cherry-Game/blob/0d082bc4bb602e7386206811da772c36502b7837/art/portraits/portrait_char_a_talk1_v6.png) | ![深藍紫短髮，右手戴黑手套](https://github.com/Sean9527-learner/Cherry-Game/blob/9b5672685f33be9a7ed080203134e46e1bfd32b5/art/portraits/portrait_char_b_talk1_v13.png) |
 | 暖色襯衫，抬手形成斜線 | 冷色白袍，垂手形成長直線 |
 
 ## 先看兩張圖為什麼能放在同一個對話框
@@ -192,4 +192,4 @@
 - [ ] 最近鄰放大 2 倍，檢查髮尾、眼皮、下巴、指縫、領片和袋口。回到 1 倍確認仍能分辨。
 - [ ] 換淺灰與深色背景，排除黑框、白邊及誤挖的透明洞。正式素材為透明 PNG，Alpha 僅 0 或 255。
 - [ ] 交付完整表情圖。另需分層時，整頭與身體都保留 256 × 512 畫布，以 (0, 0) 疊合。逐張切換，確認髮型、頸部接縫與固定配件不跳動。
-- [ ] 在 1280 × 720 對話畫面試排，確認頭頂、手勢和文字互不遮擋。[男主一試排](../../art/portraits/portrait_char_a_talk1_v6_preview.png)使用 512 px 高預覽框，正式介面尺寸另行核對。
+- [ ] 在 1280 × 720 對話畫面試排，確認頭頂、手勢和文字互不遮擋。[男主一試排](https://github.com/Sean9527-learner/Cherry-Game/blob/0d082bc4bb602e7386206811da772c36502b7837/art/portraits/portrait_char_a_talk1_v6_preview.png)使用 512 px 高預覽框，正式介面尺寸另行核對。

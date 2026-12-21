@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>月影古堡三十日｜吸血鬼養成遊戲 灰模可玩版 V1.0</title>
+    <title>月影古堡三十日｜吸血鬼養成遊戲 灰模可玩版 V1.1</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23181315'/><text x='32' y='44' font-size='36' text-anchor='middle' fill='%23d9b982'>✦</text></svg>">
-    <meta name="description" content="參考《夏日狂想曲》30 天行程養成架構的吸血鬼古堡 12 區域探索與攻略遊戲灰模可玩版。">
+    <meta name="description" content="19 區域等角古堡探索、女主血條、男主忠誠度、糖果補血與告解室商店之 1280×720 灰模可玩版 V1.1。">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
@@ -14,90 +14,130 @@
 <body>
     <main id="viewport-frame">
         <div id="game-viewport" aria-label="1280x720 遊戲畫布">
-            <!-- 圖層 1：背景 -->
+            <!-- 圖層 1：等角背景 -->
             <div id="layer-bg" class="stage-layer"></div>
 
-            <!-- 圖層 2：光影 -->
+            <!-- 圖層 2：時段光影 -->
             <div id="layer-light" class="stage-layer light-morning"></div>
 
-            <!-- 圖層 3：人物與道具互動點 -->
+            <!-- 圖層 3：人物、可撿取道具與房間設施 -->
             <div id="layer-entities" class="stage-layer"></div>
 
             <!-- 圖層 4：前景遮罩 -->
             <div id="layer-fg" class="stage-layer"></div>
 
-            <!-- 圖層 5：遊戲操作介面 -->
+            <!-- 圖層 5：01_main.png 四角探索 HUD -->
             <div id="layer-ui" class="stage-layer">
-                <header id="hud-top">
-                    <div class="hud-left">
-                        <div id="hud-time" class="hud-time-badge">DAY 01 | 星期一 | 上午</div>
-                        <div class="hud-ap-box">
-                            <span id="hud-ap-text" class="hud-ap-label">AP 100 / 100</span>
-                            <div class="ap-track">
-                                <div id="hud-ap-fill" class="ap-fill" style="width:100%;"></div>
+                <!-- 左上：場景名 + bag + boys -->
+                <div id="hud-top-left">
+                    <div class="scene-title-box">
+                        <span id="hud-room-floor" class="scene-floor-sub">一樓 · 1F</span>
+                        <span id="hud-room-name" class="scene-name-main">1F 客廳</span>
+                    </div>
+                    <button type="button" id="btn-hud-bag" class="hud-icon-btn" title="打開背包">
+                        <span class="hud-icon-sym">🎒</span>
+                        <span class="hud-icon-lbl">bag</span>
+                    </button>
+                    <button type="button" id="btn-hud-boys" class="hud-icon-btn" title="男主好感與忠誠總覽">
+                        <span class="hud-icon-sym">♥</span>
+                        <span class="hud-icon-lbl">boys</span>
+                    </button>
+                </div>
+
+                <!-- 右上：輔助工具列 -->
+                <div id="hud-top-right">
+                    <button type="button" id="btn-hud-map" class="hud-util-btn">🗺️ 地圖 (19區)</button>
+                    <button type="button" id="btn-hud-gallery" class="hud-util-btn">🖼️ 回想圖鑑</button>
+                    <button type="button" id="btn-hud-wait" class="hud-util-btn">⏳ 消磨時間</button>
+                    <button type="button" id="btn-hud-esc" class="hud-util-btn">⚙️ ESC</button>
+                </div>
+                <div id="bg-asset-badge"></div>
+
+                <!-- 左下：女主狀態頭像 + AP 條 + 血條 -->
+                <div id="hud-bottom-left">
+                    <div id="mc-avatar-frame" class="mc-avatar-frame"></div>
+                    <div class="mc-bars-col">
+                        <div class="mc-gold-row">
+                            <span id="mc-status-label">狀態：正常</span>
+                            <span id="hud-gold-text">💰 100 G</span>
+                        </div>
+                        <div class="stat-bar-row">
+                            <div class="stat-bar-head">
+                                <span>AP 體力</span>
+                                <span id="hud-ap-text">100 / 100</span>
+                            </div>
+                            <div class="stat-track">
+                                <div id="hud-ap-fill" class="stat-fill" style="width:100%;"></div>
                             </div>
                         </div>
-                        <div id="hud-room" class="hud-room-pill">
-                            <span class="hud-floor-tag">二樓</span>
-                            <span>女主房間</span>
+                        <div class="stat-bar-row">
+                            <div class="stat-bar-head">
+                                <span>🩸 血量</span>
+                                <span id="hud-blood-text">100 / 100</span>
+                            </div>
+                            <div id="hud-blood-track" class="stat-track">
+                                <div id="hud-blood-fill" class="stat-fill blood-fill" style="width:100%;"></div>
+                            </div>
                         </div>
                     </div>
-                    <div class="hud-actions">
-                        <button type="button" id="btn-hud-map" class="hud-btn">🗺️ 地圖</button>
-                        <button type="button" id="btn-hud-bag" class="hud-btn">🎒 背包</button>
-                        <button type="button" id="btn-hud-notebook" class="hud-btn">📖 好感與週表</button>
-                        <button type="button" id="btn-hud-gallery" class="hud-btn">🖼️ CG圖鑑</button>
-                        <button type="button" id="btn-hud-wait" class="hud-btn">⏳ 消磨時間</button>
-                        <button type="button" id="btn-hud-sleep" class="hud-btn btn-gold">💤 就寢睡覺</button>
-                        <button type="button" id="btn-hud-esc" class="hud-btn">⚙️ ESC</button>
-                    </div>
-                </header>
+                </div>
 
-                <div id="bg-asset-badge"></div>
-                <div id="room-desc-card"></div>
+                <!-- 右下：date + Time 框 -->
+                <div id="hud-bottom-right">
+                    <div id="hud-date-bar" class="hud-date-bar">DAY 01 · 星期一</div>
+                    <div class="hud-time-body">
+                        <div id="hud-time-period" class="hud-time-period">上午</div>
+                        <div id="hud-time-range" class="hud-time-range">08:00-12:00</div>
+                        <button type="button" id="btn-hud-sleep" class="btn-gold hud-time-sleep-btn">🛏️ 回房睡覺</button>
+                    </div>
+                </div>
+
+                <!-- 等角四方向移動箭頭 -->
                 <div id="nav-arrows-container"></div>
 
+                <!-- 底部訊息列 -->
                 <div id="bottom-toast-bar">
                     <span id="toast-text">系統初始化中...</span>
                     <button type="button" id="toast-log-btn">行動紀錄</button>
                 </div>
             </div>
 
-            <!-- 標題畫面 -->
+            <!-- 00_start.png：主畫面 -->
             <section id="screen-title" class="screen-overlay">
-                <div class="title-card">
+                <div class="title-header-center">
                     <div class="title-crest">✦</div>
                     <h1 class="title-main">月影古堡三十日</h1>
-                    <p class="title-sub">
-                        吸血鬼題材養成遊戲 — 灰模可玩版 V1.0（1280×720）<br>
-                        12 城堡區域 · 3 位男主 7 日行程 · 階段鎖突破小遊戲 · 9 張事件 CG 插槽
-                    </p>
-                    <div class="title-menu">
-                        <button type="button" id="btn-title-new" class="btn-gold">開始新遊戲（DAY 01）</button>
-                        <button type="button" id="btn-title-continue">繼續遊戲（讀取最新存檔）</button>
-                        <button type="button" id="btn-title-gallery">CG 與場景圖鑑</button>
-                    </div>
-                    <div>
-                        <span class="asset-slot-tag">sys_title.png / sys_cover.png（img/pictures/ 預留插槽）</span>
-                    </div>
+                    <p class="title-sub">Cherry-Game V1.1｜19 區古堡探索 · 女主血條與忠誠度雙軌 · 告解室商店</p>
+                </div>
+                <div class="title-bottom-row">
+                    <nav class="title-menu-left" aria-label="主選單">
+                        <button type="button" id="btn-title-new" class="title-underline-btn">New game</button>
+                        <button type="button" id="btn-title-load" class="title-underline-btn">Load 載入</button>
+                        <button type="button" id="btn-title-gallery" class="title-underline-btn">回想</button>
+                        <button type="button" id="btn-title-exit" class="title-underline-btn">結束</button>
+                    </nav>
+                    <span class="asset-slot-tag">sys_title.png / 00_start（1280×720）</span>
                 </div>
             </section>
 
-            <!-- 模式 B：角色立繪與互動層 -->
+            <!-- 04_talk.png：對話與右側大型立繪層 -->
             <section id="overlay-mode-b" class="screen-overlay hidden"></section>
 
-            <!-- 全螢幕特殊事件 CG 演出層 -->
+            <!-- 全螢幕事件 CG 演出層 -->
             <section id="overlay-cg-event" class="screen-overlay hidden"></section>
 
-            <!-- 30 天結局畫面 -->
+            <!-- 05_saving.png：每日入睡結算與自動存檔過場 -->
+            <section id="overlay-saving" class="screen-overlay hidden"></section>
+
+            <!-- 30 天結局結算畫面 -->
             <section id="screen-ending" class="screen-overlay hidden"></section>
 
-            <!-- 通用彈窗（地圖／背包／好感週表／圖鑑／小遊戲／ESC 存讀檔） -->
+            <!-- 通用彈窗（02_bag_open / 03_boys / 地圖 / 告解室商店 / 小遊戲 / ESC） -->
             <div id="modal-backdrop" class="hidden" role="dialog" aria-modal="true">
                 <div class="modal-box">
                     <div class="modal-head">
                         <h2 id="modal-title">選單</h2>
-                        <button type="button" id="btn-modal-close">關閉 (ESC)</button>
+                        <button type="button" id="btn-modal-close">✕</button>
                     </div>
                     <div id="modal-body" class="modal-body"></div>
                 </div>
@@ -105,7 +145,7 @@
         </div>
     </main>
 
-    <!-- 載入由 Excel 企劃表同步產生之結構化設計資料與 01 ~ 11 插件模組 -->
+    <!-- 依序載入設計資料與 01 ~ 11 插件模組 -->
     <script src="js/data/design_data.js"></script>
     <script src="js/plugins/01_Game_Core.js"></script>
     <script src="js/plugins/02_Game_Time.js"></script>

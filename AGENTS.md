@@ -21,19 +21,19 @@
 
 | 插件檔案（`game/js/plugins/`） | 狀態 | 負責系統 | 對應企劃文件 | 對應結構化資料 |
 | :--- | :---: | :--- | :--- | :--- |
-| `01_Game_Core.js` | 已實作 V1.0 | 全域設定、狀態、ID 正規化、背包與事件匯流排 (`window.GameCore`) | [`docs/00_overview.md`](docs/00_overview.md) | `game/js/data/design_data.js` |
+| `01_Game_Core.js` | 已實作 V1.1 | 全域設定、狀態（含 `blood`/`loyalty`/`gold`）、ID 正規化、背包與事件匯流排 (`window.GameCore`) | [`docs/00_overview.md`](docs/00_overview.md) | `game/js/data/design_data.js` |
 | `02_Game_Time.js` | 已實作 V1.0 | 日期、星期、4 時段與跨日重置 (`window.GameTime`) | [`docs/01_time_and_ap.md`](docs/01_time_and_ap.md) | — |
-| `03_Game_AP.js` | 已實作 V1.0 | AP 消耗、睡眠恢復 (`window.GameAP`) | [`docs/01_time_and_ap.md`](docs/01_time_and_ap.md) | — |
-| `04_Game_Affection.js` | 已實作 V1.0 | 好感度、階段鎖、每日限制與小遊戲突破 (`window.GameAffection`) | [`docs/02_characters_and_events.md`](docs/02_characters_and_events.md) | [`characters_and_locks.json`](design/data/characters_and_locks.json) |
-| `05_Game_Room.js` | 已實作 V1.0 | 15 區域切換、樓層門禁與每日道具刷新 (`window.GameRoom`)；V1.1 擴充 19 區見 [08](docs/08_ui_layout_and_blood_system_spec.md) | [`docs/03_world_and_rooms.md`](docs/03_world_and_rooms.md) | [`rooms.json`](design/data/rooms.json) |
+| `03_Game_AP.js` | 已實作 V1.1 | AP 消耗、女主血條（低血量警戒／貧血昏倒）與睡眠雙重恢復 (`window.GameAP`) | [`docs/01_time_and_ap.md`](docs/01_time_and_ap.md) | — |
+| `04_Game_Affection.js` | 已實作 V1.1 | 好感度、忠誠度（捐血值）、階段鎖、每日限制與小遊戲突破 (`window.GameAffection`) | [`docs/02_characters_and_events.md`](docs/02_characters_and_events.md) | [`characters_and_locks.json`](design/data/characters_and_locks.json) |
+| `05_Game_Room.js` | 已實作 V1.1 | 19 區 2:1 等角四向切換、樓層門禁、告解室商店與每日道具刷新 (`window.GameRoom`) | [`docs/03_world_and_rooms.md`](docs/03_world_and_rooms.md) | [`rooms.json`](design/data/rooms.json) |
 | `06_Game_Schedule.js` | 已實作 V1.0 | 3 位男主 7 天循環行程與同室多角色 (`window.GameSchedule`) | [`docs/04_weekly_schedule.md`](docs/04_weekly_schedule.md) | [`schedules.json`](design/data/schedules.json) |
-| `07_Game_Interaction.js` | 已實作 V1.0 | 11 道具、送禮、9 大事件 CG 與多位置動作 (`window.GameInteraction`) | [`docs/02_characters_and_events.md`](docs/02_characters_and_events.md) | [`events_and_moves.json`](design/data/events_and_moves.json) |
-| `08_Game_UI.js` | 已實作 V1.0 | 1280×720 五層畫布、模式 A/B、地圖／背包／週表與結局 (`window.GameUI`)；新版構圖見 [08](docs/08_ui_layout_and_blood_system_spec.md) | [`docs/05_art_pipeline_and_assets.md`](docs/05_art_pipeline_and_assets.md) | [`art_manifest.json`](design/data/art_manifest.json) |
-| `09_Game_Minigame.js` | 已實作 V1.0 | 衣物分類、花園翻牌、廚房烤蛋糕突破小遊戲 (`window.GameMinigame`) | [`docs/02_characters_and_events.md`](docs/02_characters_and_events.md) | [`characters_and_locks.json`](design/data/characters_and_locks.json) |
+| `07_Game_Interaction.js` | 已實作 V1.1 | 12 道具（含 `item_candy`）、背包食用、告解室商店、送禮、9 大事件 CG 與獻血／多位置動作 (`window.GameInteraction`) | [`docs/02_characters_and_events.md`](docs/02_characters_and_events.md) | [`events_and_moves.json`](design/data/events_and_moves.json) |
+| `08_Game_UI.js` | 已實作 V1.1 | 1280×720 七大構圖（`00_start`～`05_saving`）、2:1 菱形等角舞台、雙軌結局 (`window.GameUI`) | [`docs/08_ui_layout_and_blood_system_spec.md`](docs/08_ui_layout_and_blood_system_spec.md) | [`art_manifest.json`](design/data/art_manifest.json) |
+| `09_Game_Minigame.js` | 已實作 V1.1 | 衣物分類、花園翻牌、廚房烤蛋糕突破小遊戲與糖果／金幣獎勵 (`window.GameMinigame`) | [`docs/02_characters_and_events.md`](docs/02_characters_and_events.md) | [`characters_and_locks.json`](design/data/characters_and_locks.json) |
 | `10_Game_Gallery.js` | 已實作 V1.0 | 32 插槽 CG 與場景演出回顧圖鑑 (`window.GameGallery`) | [`docs/05_art_pipeline_and_assets.md`](docs/05_art_pipeline_and_assets.md) | [`art_manifest.json`](design/data/art_manifest.json) |
-| `11_Game_Save.js` | 已實作 V1.0 | ESC 自動＋6 槽存讀檔、JSON 匯出與 MV DataManager 橋接 (`window.GameSave`) | [`docs/00_overview.md`](docs/00_overview.md) | — |
+| `11_Game_Save.js` | 已實作 V1.0 | ESC 自動＋6 槽存讀檔、JSON 匯出與 MV DataManager 橋接（向下相容 V1.0 存檔） (`window.GameSave`) | [`docs/00_overview.md`](docs/00_overview.md) | — |
 
-> **V1.1 企劃擴充草案（待實作）**：19 區新版地圖拓撲、`00_start`～`05_saving` 構圖尺寸、女主血條／貧血昏倒、男主忠誠度、糖果補血與告解室商店見 [`docs/08_ui_layout_and_blood_system_spec.md`](docs/08_ui_layout_and_blood_system_spec.md)（原始手繪圖位於 `design/reference/ui_wireframes/`）。
+> **V1.1 已實作對齊**：19 區新版地圖拓撲、`00_start`～`05_saving` 構圖、女主血條／貧血昏倒、男主忠誠度（捐血值）、糖果補血與告解室商店皆已實作，詳細規格見 [`docs/08_ui_layout_and_blood_system_spec.md`](docs/08_ui_layout_and_blood_system_spec.md)（原始手繪圖位於 `design/reference/ui_wireframes/`）。
 
 ---
 

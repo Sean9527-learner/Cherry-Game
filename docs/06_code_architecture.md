@@ -1,6 +1,6 @@
 # 06｜程式碼架構盤點與企劃對齊體檢報告
 
-> 更新日期：2026-12-17（V1.0 灰模可玩版）｜盤點對象：`game/index.html`、`game/web_play.html`、`game/test.html`、`game/js/data/design_data.js` 與 `game/js/plugins/01`～`11`
+> 更新日期：2026-12-21（V1.1 19 區＋獻血忠誠度＋線框構圖版）｜盤點對象：`game/index.html`、`game/web_play.html`、`game/test.html`、`game/js/data/design_data.js` 與 `game/js/plugins/01`～`11`
 
 ---
 
@@ -9,20 +9,20 @@
 | 檔案路徑 | 目前版本／狀態 | 核心職責與現況說明 |
 | :--- | :---: | :--- |
 | `game/Game.rpgproject` | **MV 標頭已建置** | `RPGMV 1.6.2` 專案識別檔（MV 引擎核心檔可依需要另行匯入 `data/` 與 `js/libs/`） |
-| `game/index.html` | **完整可玩版 V1.0** | `1280×720` 五層畫布遊戲主入口頁（標題、模式 A/B、事件 CG、地圖／背包／週表／圖鑑／小遊戲／ESC 存讀檔與結局） |
+| `game/index.html` | **完整可玩版 V1.1** | `1280×720` 七大線框構圖（`00_start`～`05_saving`）主入口頁（標題、2:1 菱形探索、對話、背包選取使用、男主雙條、告解室商店與雙軌結局） |
 | `game/web_play.html` | **獨立網頁備用入口** | 與 `game/index.html` 同步之獨立瀏覽器入口，避免日後 RPG Maker MV 初始化專案時覆寫 `index.html` |
-| `game/css/game.css` | **已實作 V1.0** | 16:9 響應式舞台縮放與古堡視覺樣式系統 |
-| `game/test.html` | **已升級 V1.0** | 全系統開發除錯面板，串接 `design_data.js` 與 `01`～`11` 插件（除 UI 層外） |
+| `game/css/game.css` | **已實作 V1.1** | 16:9 響應式舞台縮放與 `00_start`～`05_saving` 線框佈局樣式 |
+| `game/test.html` | **已升級 V1.1** | 全系統開發除錯面板（支援 19 區移動、血條／貧血、忠誠度、糖果補血與告解室商店測試） |
 | `game/js/data/design_data.js` | **自動產出** | 由 `tools/export_design_docs.py` 自 Excel 同步輸出之 `window.GameDesignData` |
-| `game/js/plugins/01_Game_Core.js` | **已實作 V1.0** | 全域 `window.GameCore`：設定、state、ID 正規化、背包操作、事件匯流排與 `designData` 掛載 |
+| `game/js/plugins/01_Game_Core.js` | **已實作 V1.1** | 全域 `window.GameCore`：設定、state（新增 `blood`、`loyalty`、`gold`、`lastSleepSummary`）、ID 正規化、V1.0 存檔向下相容與事件匯流排 |
 | `game/js/plugins/02_Game_Time.js` | **已實作 V1.0** | 全域 `window.GameTime`：30 天期限、Mon-Sun 循環、4 時段推進、跨日重置與深夜強制睡眠 |
-| `game/js/plugins/03_Game_AP.js` | **已實作 V1.0** | 全域 `window.GameAP`：全行動 AP 消耗表、時段推進與 `room_mc` 三段睡眠恢復（100/70/50） |
-| `game/js/plugins/04_Game_Affection.js` | **已實作 V1.0** | 全域 `window.GameAffection`：三位男主好感度、三階段上限鎖、每日互動限制與小遊戲突破 |
-| `game/js/plugins/05_Game_Room.js` | **已實作 V1.0** | 全域 `window.GameRoom`：城堡 12 大區域、樓層鄰接、秘密據點門禁（60/70）與每日道具刷新 |
+| `game/js/plugins/03_Game_AP.js` | **已實作 V1.1** | 全域 `window.GameAP`：AP 消耗、女主血條（低血量 `< 20` 警戒、歸零貧血昏倒強制跳日 `40 AP`／重置血量 `30`）與睡眠雙重恢復 |
+| `game/js/plugins/04_Game_Affection.js` | **已實作 V1.1** | 全域 `window.GameAffection`：三位男主好感度、忠誠度（捐血值，獻血 `-20 血` 換 `+10~15 忠誠`）、三階段上限鎖與小遊戲突破 |
+| `game/js/plugins/05_Game_Room.js` | **已實作 V1.1** | 全域 `window.GameRoom`：城堡 19 大區域（2:1 等角 `nw/ne/sw/se` 四向移動）、秘密據點門禁（60/70）、告解室商店與每日道具刷新 |
 | `game/js/plugins/06_Game_Schedule.js` | **已實作 V1.0** | 全域 `window.GameSchedule`：7 天 × 4 時段 × 3 男主完整行程與同室多角色支援 |
-| `game/js/plugins/07_Game_Interaction.js` | **已實作 V1.0** | 全域 `window.GameInteraction`：11 項道具、拾取／送禮、9 大一次性事件 CG 與多位置 `move_*` 互動 |
-| `game/js/plugins/08_Game_UI.js` | **已實作 V1.0** | 全域 `window.GameUI`：五層舞台渲染、內建 SVG 灰模與 `img/pictures/` 外部圖檔切換 |
-| `game/js/plugins/09_Game_Minigame.js` | **已實作 V1.0** | 全域 `window.GameMinigame`：衣物分類、花園翻牌、烤蛋糕三款可遊玩小遊戲與高分獎勵 |
+| `game/js/plugins/07_Game_Interaction.js` | **已實作 V1.1** | 全域 `window.GameInteraction`：12 項道具（含 `item_candy`）、背包無限次食用補血（`0 AP, +15 血`）、告解室商店、送禮與 9 大事件 CG |
+| `game/js/plugins/08_Game_UI.js` | **已實作 V1.1** | 全域 `window.GameUI`：完整對齊 `00_start`～`05_saving` 構圖、2:1 菱形等角 SVG 舞台、入睡過場結算與好感＋忠誠雙軌結局 |
+| `game/js/plugins/09_Game_Minigame.js` | **已實作 V1.1** | 全域 `window.GameMinigame`：衣物分類、花園翻牌、廚房烤蛋糕突破小遊戲，通關額外發放 `1 × item_candy` 與 `35/60 G` |
 | `game/js/plugins/10_Game_Gallery.js` | **已實作 V1.0** | 全域 `window.GameGallery`：32 個 CG／演出插槽解鎖與跨存檔 `localStorage` 持久化 |
 | `game/js/plugins/11_Game_Save.js` | **已實作 V1.0** | 全域 `window.GameSave`：自動＋6 手動存檔槽、JSON 匯出／匯入與 RPG Maker MV `DataManager` 橋接 |
 
@@ -49,25 +49,33 @@ flowchart LR
     Save --> UI
 ```
 
-### 核心 State 結構（`GameCore.state` V1.0）
+### 核心 State 結構（`GameCore.state` V1.1）
 ```js
 {
   day: 1,                  // 1 ~ 30（超過 30 視為遊戲結束）
   period: 0,               // 0: 上午, 1: 下午, 2: 夜晚, 3: 深夜
   ap: 100,                 // 0 ~ 100
-  room: "room_mc",         // 統一對齊企劃表 12 區域代號（相容舊值 "bedroom"）
+  blood: 100,              // 0 ~ 100（< 20 低血量警戒，<= 0 貧血昏倒）
+  gold: 100,               // 告解室商店貨幣（初始 100 G，小遊戲通關 +35/60 G）
+  room: "living_room",     // 開局 1F 客廳；19 區代號（相容舊值 "bedroom" -> "room_mc"）
   affection: {
     char_A: 0,             // 相容別名 male01
     char_B: 0,             // 相容別名 male02
     char_C: 0              // 相容別名 male03
   },
+  loyalty: {
+    char_A: 0,             // 0 ~ 100（男主忠誠度／捐血值，決定結局走向）
+    char_B: 0,
+    char_C: 0
+  },
   affectionStage: { char_A: 0, char_B: 0, char_C: 0 },
   dailyInteractions: { day: 1, counts: {} },
   dailyRoomPickups: { day: 1, picked: {} },
-  inventory: {},           // { item_rose: 1, ... }
+  inventory: { item_candy: 1 }, // 初始附贈 1 顆補血糖果
   unlockedEvents: [],      // 已觸發之一次性 evt_* 清單
   unlockedCG: [],          // 已解鎖之 cg_evt_* / move_* 清單
-  stats: { giftsGiven: 0, minigamesCleared: 0, bloodGiven: 0, talksCount: 0 },
+  lastSleepSummary: null,  // 供 05_saving 入睡過場顯示之結算文案與回復量
+  stats: { giftsGiven: 0, minigamesCleared: 0, bloodGiven: 0, talksCount: 0, candiesEaten: 0, faintCount: 0 },
   logs: []
 }
 ```

@@ -94,9 +94,33 @@
             name: "耳機",
             category: "日用品",
             icon: "item_headphones.png",
+            emoji: "🎧",
+            consumable: false,
             desc: "男主 1 泡澡與聽音樂時常用的耳罩式耳機，男主 1 的偏好禮物。"
+        },
+        item_candy: {
+            id: "item_candy",
+            name: "糖果",
+            category: "消耗品／補血",
+            icon: "item_candy.png",
+            emoji: "🍬",
+            consumable: true,
+            bloodRestore: 15,
+            desc: "微甜的紅莓糖果。在背包點選「使用」立即回復 15 點血量（0 AP、不推進時段、每日無次數上限）。"
         }
     };
+
+    // 告解室商店商品清單（教堂 → 告解室）
+    GameInteraction.shopCatalog = [
+        { itemId: "item_candy", price: 30, tag: "補血必備" },
+        { itemId: "item_rose", price: 50, tag: "男主 1 偏好" },
+        { itemId: "item_floral_tool", price: 60, tag: "男主 1 偏好" },
+        { itemId: "item_headphones", price: 70, tag: "男主 1 偏好" },
+        { itemId: "item_book", price: 50, tag: "男主 2 偏好" },
+        { itemId: "item_potion", price: 60, tag: "男主 2 偏好" },
+        { itemId: "item_toy", price: 45, tag: "男主 3 偏好" },
+        { itemId: "item_cake", price: 50, tag: "男主 3 偏好" }
+    ];
 
     // 9 個優先且僅觸發一次的特殊事件與 CG（ART-091 ~ ART-099）
     GameInteraction.specialEvents = [
@@ -382,6 +406,61 @@
         return { ok: true, item: item, message: msg };
     };
 
+    // 使用背包消耗品（例如糖果補血：0 AP、不推進時段、每日無上限）
+    GameInteraction.useItem = function (itemId) {
+        if (GameTime.isFinished()) {
+            return { ok: false, message: "遊戲期限已結束。" };
+        }
+        var item = GameInteraction.getItem(itemId);
+        if (!item) {
+            return { ok: false, message: "找不到此道具。" };
+        }
+        if (!item.consumable) {
+            return { ok: false, message: "「" + item.name + "」不是消耗品，僅可檢視說明或作為禮物贈送。" };
+        }
+        if (GameCore.getItemCount(itemId) <= 0) {
+            return { ok: false, message: "背包中沒有「" + item.name + "」。" };
+        }
+        if (item.bloodRestore && GameAP.getBlood() >= GameAP.getMaxBlood()) {
+            return { ok: false, message: "目前血量已滿（" + GameAP.getBloodDisplayText() + "），暫不需食用。" };
+        }
+
+        GameCore.removeItem(itemId, 1);
+        var restored = item.bloodRestore ? GameAP.recoverBlood(item.bloodRestore) : 0;
+        if (itemId === "item_candy") {
+            GameCore.state.stats.candiesEaten = (GameCore.state.stats.candiesEaten || 0) + 1;
+        }
+
+        var msg = "食用「" + item.name + "」，血量回復 +" + restored + "（目前 " + GameAP.getBloodDisplayText() + "）。";
+        GameCore.addLog(msg);
+        return { ok: true, item: item, restored: restored, bloodNow: GameAP.getBlood(), message: msg };
+    };
+
+    // 於教堂告解室購買道具
+    GameInteraction.buyItem = function (itemId) {
+        if (GameTime.isFinished()) {
+            return { ok: false, message: "遊戲期限已結束。" };
+        }
+        var entry = null;
+        for (var i = 0; i < GameInteraction.shopCatalog.length; i++) {
+            if (GameInteraction.shopCatalog[i].itemId === itemId) {
+                entry = GameInteraction.shopCatalog[i];
+                break;
+            }
+        }
+        if (!entry) {
+            return { ok: false, message: "商店未販售此商品。" };
+        }
+        var item = GameInteraction.getItem(itemId);
+        if (!GameCore.spendGold(entry.price)) {
+            return { ok: false, message: "金幣不足！（需要 " + entry.price + " G，目前 " + GameCore.getGold() + " G）" };
+        }
+        GameCore.addItem(itemId, 1);
+        var msg = "於告解室購買「" + item.name + "」× 1（花費 " + entry.price + " G，餘額 " + GameCore.getGold() + " G）。";
+        GameCore.addLog(msg);
+        return { ok: true, item: item, price: entry.price, goldLeft: GameCore.getGold(), message: msg };
+    };
+
     // 贈送禮物（會先檢查條件與每日總送禮上限再扣除道具）
     GameInteraction.giveGift = function (charId, itemId) {
         var cid = GameCore.normalizeCharId(charId);
@@ -426,6 +505,7 @@
         if (!res.ok) {
             return {
                 ok: false,
+                fainted: false,
                 expression: "upset",
                 dialogue: "（條件尚未滿足或體力不足：" + res.message + "）",
                 message: res.message,
@@ -443,13 +523,16 @@
         }
 
         var expression = actionId === "talk" ? "base" : "smile";
-        var triggeredEvent = GameInteraction.checkAutoEvents(GameRoom.getCurrentId());
+        var triggeredEvent = res.fainted ? null : GameInteraction.checkAutoEvents(GameRoom.getCurrentId());
 
         return {
             ok: true,
             charId: cid,
             actionId: actionId,
             reward: res.reward,
+            loyaltyGain: res.loyaltyGain || 0,
+            bloodCost: res.bloodCost || 0,
+            fainted: Boolean(res.fainted),
             moveId: res.moveId,
             expression: expression,
             dialogue: dialogue,

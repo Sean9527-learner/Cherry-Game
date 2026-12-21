@@ -1,11 +1,11 @@
 /*:
- * @plugindesc 人物好感度與階段鎖系統 V1.0
+ * @plugindesc 人物好感度、忠誠度（捐血值）與階段鎖系統 V1.1
  * @author Developer
  *
  * @help
- * 1. 管理三位男主（char_A / char_B / char_C）獨立好感度與階段上限鎖
- * 2. 嚴格對齊《遊戲企劃表.xlsx》數值與每日互動限制
- * 3. 整合小遊戲階段突破、AP 消耗、時間推進與圖鑑解鎖
+ * 1. 管理三位男主（char_A / char_B / char_C）獨立好感度（含三階段鎖）與忠誠度（捐血值）
+ * 2. 獻血（move_*_04）同時扣除女主血量、累積該男主忠誠度，並檢查是否觸發貧血昏倒
+ * 3. 好感度解鎖事件／親密／秘密房間；忠誠度決定第 30 天真結局／守護／背叛結局分岐
  *
  * 必須在 01、02、03 插件之後載入
  */
@@ -16,7 +16,6 @@
     var GameAffection = {};
     window.GameAffection = GameAffection;
 
-    // 三位男主企劃設定
     GameAffection.characterData = {
         char_A: {
             id: "char_A",
@@ -74,7 +73,6 @@
         char_C: "男主 3"
     };
 
-    // 依《遊戲企劃表.xlsx》對齊的互動數值與限制
     GameAffection.rules = {
         talk: {
             label: "日常聊天",
@@ -108,6 +106,9 @@
             required: 5,
             min: 6,
             max: 8,
+            bloodCost: 20,
+            loyaltyMin: 10,
+            loyaltyMax: 15,
             dailyLimit: 1,
             apAction: "blood",
             countKey: "blood",
@@ -162,6 +163,27 @@
         return GameCore.state.affection[cid] || 0;
     };
 
+    // 忠誠度（捐血值）讀取與增減
+    GameAffection.getLoyalty = function (id) {
+        var cid = GameCore.normalizeCharId(id);
+        if (!GameAffection.isValidCharacter(cid)) {
+            return 0;
+        }
+        return (GameCore.state.loyalty && GameCore.state.loyalty[cid]) || 0;
+    };
+
+    GameAffection.addLoyalty = function (id, amount) {
+        var cid = GameCore.normalizeCharId(id);
+        if (!GameAffection.isValidCharacter(cid) || !Number.isFinite(amount) || GameTime.isFinished()) {
+            return false;
+        }
+        var before = GameAffection.getLoyalty(cid);
+        var after = Math.max(0, Math.min(GameCore.config.maxLoyalty, before + amount));
+        GameCore.state.loyalty[cid] = after;
+        GameCore.emit("stateChanged", { reason: "loyalty", charId: cid, value: after });
+        return after - before;
+    };
+
     GameAffection.getStage = function (id) {
         var cid = GameCore.normalizeCharId(id);
         if (!GameAffection.isValidCharacter(cid)) {
@@ -203,7 +225,6 @@
         return GameAffection.get(cid) >= cap && cap < GameCore.config.maxAffection;
     };
 
-    // 由小遊戲通過後嘗試解鎖對應角色之階段上限鎖
     GameAffection.tryBreakthrough = function (minigameId) {
         var ids = GameAffection.getAllIds();
         for (var i = 0; i < ids.length; i++) {
@@ -235,7 +256,6 @@
         return { unlocked: false, reason: "無對應角色" };
     };
 
-    // 增加或減少好感度（受目前階段上限限制），回傳實際變動數值
     GameAffection.addDetailed = function (id, amount) {
         var cid = GameCore.normalizeCharId(id);
         if (
@@ -326,7 +346,6 @@
         return Boolean(data && data.favorites.indexOf(itemId) !== -1);
     };
 
-    // 檢查互動條件（空字串表示可執行）
     GameAffection.checkAction = function (characterId, actionId) {
         if (GameTime.isFinished()) {
             return "遊戲期限已結束。";
@@ -360,12 +379,11 @@
         return "";
     };
 
-    // 執行人物互動並回傳詳細結果物件
     GameAffection.interactDetailed = function (characterId, actionId) {
         var cid = GameCore.normalizeCharId(characterId);
         var error = GameAffection.checkAction(cid, actionId);
         if (error !== "") {
-            return { ok: false, message: error, reward: 0, wasCapped: false, moveId: null };
+            return { ok: false, message: error, reward: 0, loyaltyGain: 0, bloodCost: 0, fainted: false, wasCapped: false, moveId: null };
         }
 
         var rule = GameAffection.rules[actionId];
@@ -373,10 +391,16 @@
         var reward = GameAffection.randomReward(rule.min, rule.max);
         var addRes = GameAffection.addDetailed(cid, reward);
 
-        // 必須在時間推進之前記錄當日互動次數
+        // 忠誠度（獻血累積）
+        var loyaltyGain = 0;
+        if (rule.loyaltyMin && rule.loyaltyMax) {
+            var rawLoy = GameAffection.randomReward(rule.loyaltyMin, rule.loyaltyMax);
+            loyaltyGain = GameAffection.addLoyalty(cid, rawLoy) || 0;
+        }
+
+        // 必須在時間推進／昏倒前記錄當日互動次數
         GameAffection.recordAction(cid, actionId);
 
-        // 更新統計數據
         if (actionId === "talk") {
             GameCore.state.stats.talksCount = (GameCore.state.stats.talksCount || 0) + 1;
         } else if (actionId === "gift" || actionId === "favoriteGift") {
@@ -385,7 +409,6 @@
             GameCore.state.stats.bloodGiven = (GameCore.state.stats.bloodGiven || 0) + 1;
         }
 
-        // 若對應 move_X_04/05/06 演出插槽，記錄解鎖至圖鑑
         var moveId = null;
         if (rule.moveSlotSuffix) {
             moveId = "move_" + data.codeLetter + "_" + rule.moveSlotSuffix;
@@ -394,18 +417,49 @@
             }
         }
 
-        var apResult = GameAP.performAction(rule.apAction);
+        // 獻血扣除女主血量並檢查貧血昏倒
+        var bloodCost = rule.bloodCost || 0;
+        var fainted = false;
+        var apResult = "";
+
+        if (bloodCost > 0) {
+            var apCost = GameAP.actions[rule.apAction].cost;
+            GameAP.spend(apCost);
+            var bloodRes = GameAP.spendBlood(bloodCost);
+            fainted = bloodRes.fainted;
+
+            if (fainted) {
+                apResult = "獻血消耗 " + apCost + " AP 與 " + bloodCost + " 血量，因血量歸零觸發「貧血昏倒」，已強制送回女主房休息！";
+            } else {
+                var periodRes = GameTime.nextPeriod();
+                var timeMsg =
+                    periodRes === "forcedSleep" ? " 深夜體力耗盡進入強制睡眠，隔天體力恢復為 50 AP。" :
+                    periodRes === "finished" ? " 遊戲期限已結束。" :
+                    " 時間推進至「" + GameTime.getPeriod() + "」。";
+                var lowWarn = bloodRes.lowBlood ? " ⚠️ 血量過低（< 20），建議吃糖果或回房休養！" : "";
+                apResult = "獻血完成，消耗 " + apCost + " AP、血量 -" + bloodCost + "。" + timeMsg + lowWarn;
+                GameCore.addLog(apResult);
+            }
+        } else {
+            apResult = GameAP.performAction(rule.apAction);
+        }
+
         var lockNotice = "";
         if (addRes.wasCapped || GameAffection.isStageLocked(cid)) {
             lockNotice = "（已達階段上限 " + addRes.cap + "，請完成【" + data.breakthroughName + "】突破上限）";
         }
 
-        var msg = data.name + " 好感度 +" + addRes.delta + "。" + apResult + lockNotice;
+        var loyaltyText = loyaltyGain > 0 ? "、忠誠度 +" + loyaltyGain : "";
+        var msg = data.name + " 好感度 +" + addRes.delta + loyaltyText + "。" + apResult + lockNotice;
+
         return {
             ok: true,
             charId: cid,
             actionId: actionId,
             reward: addRes.delta,
+            loyaltyGain: loyaltyGain,
+            bloodCost: bloodCost,
+            fainted: fainted,
             wasCapped: addRes.wasCapped,
             isLocked: GameAffection.isStageLocked(cid),
             moveId: moveId,
@@ -413,10 +467,9 @@
         };
     };
 
-    // 相容舊版回傳純文字介面
     GameAffection.interact = function (characterId, actionId) {
         return GameAffection.interactDetailed(characterId, actionId).message;
     };
 
-    console.log("Game Affection V1.0 載入成功！");
+    console.log("Game Affection V1.1 載入成功！");
 })();

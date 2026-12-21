@@ -1,12 +1,16 @@
 /*:
- * @plugindesc 1280x720 灰模遊戲介面與演出控制器 V1.0
+ * @plugindesc 1280x720 灰模遊戲介面與演出控制器 V1.1
  * @author Developer
  *
  * @help
- * 1. 實作五層圖層結構：背景 -> 光影 -> 人物道具 -> 前景 -> UI
- * 2. 提供標題畫面、模式 A 城堡探索、模式 B 立繪互動、全螢幕事件 CG、
- *    地圖／背包／好感週表／圖鑑／小遊戲／ESC 存讀檔選單及 30 天結局畫面
- * 3. 支援預留美術檔名標籤顯示與 img/pictures/ 外部圖片切換（預設純 SVG 灰模零 404）
+ * 1. 完整實作 00_start ~ 05_saving 七種構圖介面：
+ *    - 00_start：頂部置中標題＋左下底線選單（New game / Load 載入 / 回想 / 結束）
+ *    - 01_main：2:1 等角菱形 19 區場景、四向門檻箭頭、左上場景/bag/boys、左下女主頭像+AP/血條、右下 date/Time
+ *    - 02_bag_open & select：點選道具顯示粗框，僅消耗品（糖果）出現「使用」按鈕
+ *    - 03_boys：三位男主中型立繪並排，顯示好感與忠誠（捐血值）雙條＋週表分頁
+ *    - 04_talk：右側大型立繪＋下方半透明對話框
+ *    - 05_saving：每日入睡／昏倒結算過場與 saving... 自動存檔提示
+ * 2. 新增教堂告解室商店介面與雙軌（好感度＋忠誠度）第 30 天多結局判定
  *
  * 必須在 01~07、09~11 插件之後載入
  */
@@ -20,12 +24,14 @@
     var state = {
         screen: "title", // "title" | "play" | "ending"
         modeB: null, // { charId, expression, dialogue, giftOpen, selectedGroupIdx, selectedPosIdx }
-        cgEvent: null, // special event object or gallery preview object
-        modal: null, // "map" | "bag" | "notebook" | "gallery" | "minigame" | "esc" | "logs" | "assets"
-        notebookTab: "affection", // "affection" | "schedule"
-        notebookChar: "char_A",
-        galleryFilter: "all", // "all" | "event" | "move"
-        toast: "歡迎來到月影古堡。請點擊人物、道具或方向箭頭開始探索。"
+        cgEvent: null,
+        savingSummary: null, // lastSleepSummary for 05_saving overlay
+        modal: null, // "bag" | "boys" | "map" | "shop" | "gallery" | "minigame" | "esc" | "logs"
+        selectedBagItem: null,
+        boysTab: "status", // "status" | "schedule"
+        boysSchedChar: "char_A",
+        galleryFilter: "all",
+        toast: "歡迎來到月影古堡。請點擊人物、道具或四向門檻開始探索。"
     };
 
     var el = {};
@@ -49,117 +55,84 @@
         return '<span class="asset-slot-tag">' + escapeHtml(filename) + "</span>";
     }
 
-    // 計算並縮放 1280x720 舞台以適應任何視窗尺寸
     GameUI.fitViewport = function () {
         var vp = $("game-viewport");
-        if (!vp) {
-            return;
-        }
+        if (!vp) return;
         var scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
         vp.style.transform = "scale(" + Math.max(0.25, scale) + ")";
     };
 
-    // 各房間專屬 SVG 灰模建築構圖（1280x720）
+    // 2:1 等角菱形房間 SVG 灰模（對齊 01_main.png 與 19 區）
     function buildRoomSVG(roomId) {
         var palettes = {
-            room_mc: { sky: "#281e22", wall: "#35272b", accent: "#c8a36a", label: "女主房間｜四柱床與梳妝鏡" },
-            stairs_2f: { sky: "#231b1c", wall: "#302426", accent: "#d9b982", label: "二樓樓梯口｜古堡迴旋階梯與二樓長廊" },
-            room_charA: { sky: "#1f191d", wall: "#2b2025", accent: "#a8444e", label: "男主 1 房間｜暗紅絲絨臥室" },
-            balcony: { sky: "#131c28", wall: "#232833", accent: "#b54c58", label: "二樓陽台｜夜色石欄與玫瑰花架" },
-            room_charB: { sky: "#1a2024", wall: "#252c31", accent: "#6d98ab", label: "男主 2 房間｜高牆古籍書架" },
-            lab: { sky: "#192224", wall: "#243033", accent: "#71a69e", label: "調藥室｜蒸餾儀器與草藥工作台" },
-            lab_secret: { sky: "#14181c", wall: "#1e2329", accent: "#c49456", label: "調藥室密室｜禁書櫃與封印研究台" },
-            room_charC: { sky: "#2a221d", wall: "#382c25", accent: "#d4a668", label: "男主 3 房間｜玩偶架與暖色寢室" },
-            living_room: { sky: "#241b1a", wall: "#332522", accent: "#cf9e5c", label: "古堡客廳｜挑高壁爐與絲絨長沙發" },
-            bathroom: { sky: "#1c2326", wall: "#293338", accent: "#88aeb8", label: "一樓浴室｜雕花鏡台與大理石浴缸" },
-            kitchen: { sky: "#261f1a", wall: "#362b23", accent: "#d49556", label: "古堡廚房｜磚造烤箱與中島檯面" },
-            castle_gate: { sky: "#141a24", wall: "#202630", accent: "#d9b982", label: "城堡門口｜古堡正門與石階分岔路" },
-            garden: { sky: "#111b1e", wall: "#192927", accent: "#bd4e5a", label: "戶外花園｜月光玫瑰園與石徑" },
-            basement_entrance: { sky: "#13161b", wall: "#22262e", accent: "#a8444e", label: "地下堡壘門口｜玫瑰紋章厚重石門" },
-            basement: { sky: "#121518", wall: "#1c2026", accent: "#5c8c9c", label: "地下堡壘裡面｜拱頂石室與大型保存槽" }
+            living_room: { wallL: "#332524", wallR: "#291d1d", floor: "#1e1616", accent: "#d4a25e", label: "1F 客廳｜壁爐與絲絨沙發" },
+            room_charC: { wallL: "#3b2e26", wallR: "#2f241e", floor: "#221a16", accent: "#dfb071", label: "男主 3 房｜兔娃娃與暖色寢室" },
+            kitchen: { wallL: "#382b22", wallR: "#2c221b", floor: "#1f1814", accent: "#d99859", label: "廚房｜磚造烤箱與料理中島" },
+            bathroom: { wallL: "#293439", wallR: "#212b30", floor: "#192125", accent: "#88aeb8", label: "廁所／浴室｜大理石浴缸與鏡台" },
+            stairs_2f: { wallL: "#302427", wallR: "#261c1f", floor: "#1b1416", accent: "#d9b982", label: "2F 樓梯口｜古堡迴旋階梯樞紐" },
+            room_charB: { wallL: "#252d33", wallR: "#1d2429", floor: "#161b1f", accent: "#6d98ab", label: "男主 2 房｜古籍高牆書房" },
+            lab: { wallL: "#233033", wallR: "#1c2629", floor: "#141c1e", accent: "#71a69e", label: "調藥室｜蒸餾儀器與草藥台" },
+            lab_secret: { wallL: "#1e2229", wallR: "#171a20", floor: "#111318", accent: "#c49456", label: "密室｜禁書櫃與封印研究台" },
+            hallway_2f: { wallL: "#2e2328", wallR: "#241b1f", floor: "#1a1316", accent: "#cfa870", label: "2F 長廊｜四向走廊與掛畫" },
+            room_mc: { wallL: "#36272c", wallR: "#2b1f23", floor: "#1e1619", accent: "#cfa66f", label: "女主房｜四柱床與梳妝鏡" },
+            room_charA: { wallL: "#2d2025", wallR: "#23191d", floor: "#191215", accent: "#b54954", label: "男主 1 房｜暗紅絲絨臥室" },
+            balcony: { wallL: "#1d2433", wallR: "#161c28", floor: "#1c2129", accent: "#bd505d", label: "陽台｜夜色石欄與玫瑰花架" },
+            attic_3f: { wallL: "#332922", wallR: "#271f1a", floor: "#1c1613", accent: "#c99b63", label: "3F 閣樓｜斜頂天窗與古董箱籠" },
+            castle_gate: { wallL: "#1e242e", wallR: "#171c24", floor: "#1d1c20", accent: "#d9b982", label: "城堡門外｜古堡正門與石階分岔" },
+            garden: { wallL: "#192a25", wallR: "#14221e", floor: "#16261f", accent: "#c24f5d", label: "花園｜月光玫瑰園與藥草花圃" },
+            church: { wallL: "#232530", wallR: "#1b1d26", floor: "#16171f", accent: "#d9c28a", label: "教堂｜彩繪玻璃與祈禱長椅" },
+            confessional: { wallL: "#2c211d", wallR: "#221916", floor: "#181210", accent: "#d9b171", label: "告解室｜雕花木格交易窗口" },
+            basement_entrance: { wallL: "#21252d", wallR: "#191c22", floor: "#15171c", accent: "#a8444e", label: "堡壘入口｜玫瑰紋章厚重石門" },
+            basement: { wallL: "#1b2026", wallR: "#14181d", floor: "#101418", accent: "#5c8c9c", label: "堡壘｜地下拱頂石室與保存槽" }
         };
         var p = palettes[roomId] || palettes.living_room;
-        var extraProp = "";
+        var room = GameRoom.get(roomId);
+        var nb = (room && room.neighbors) || {};
 
-        if (roomId === "living_room") {
-            extraProp =
-                '<rect x="520" y="210" width="240" height="250" rx="8" fill="#1b1414" stroke="' + p.accent + '" stroke-width="2"/>' +
-                '<ellipse cx="640" cy="400" rx="58" ry="40" fill="#a84a2a" opacity="0.55"/>' +
-                '<rect x="340" y="455" width="600" height="105" rx="18" fill="#46262a" stroke="' + p.accent + '" stroke-width="2"/>';
-        } else if (roomId === "stairs_2f") {
-            extraProp =
-                '<rect x="180" y="160" width="920" height="320" fill="none" stroke="' + p.accent + '" stroke-opacity="0.32" stroke-width="2"/>' +
-                '<rect x="460" y="340" width="360" height="18" fill="#3a2826" stroke="' + p.accent + '" stroke-width="2"/>' +
-                '<polygon points="490,358 790,358 840,535 440,535" fill="#261a19" stroke="' + p.accent + '" stroke-width="2"/>' +
-                '<line x1="470" y1="395" x2="810" y2="395" stroke="' + p.accent + '" stroke-opacity="0.55" stroke-width="2"/>' +
-                '<line x1="460" y1="435" x2="820" y2="435" stroke="' + p.accent + '" stroke-opacity="0.55" stroke-width="2"/>' +
-                '<line x1="450" y1="475" x2="830" y2="475" stroke="' + p.accent + '" stroke-opacity="0.55" stroke-width="2"/>';
-        } else if (roomId === "bathroom") {
-            extraProp =
-                '<rect x="440" y="130" width="400" height="180" rx="12" fill="#202a2e" stroke="' + p.accent + '" stroke-width="2"/>' +
-                '<path d="M360,440 Q640,470 920,440 L880,565 Q640,590 400,565 Z" fill="#dcd6cc" opacity="0.22" stroke="' + p.accent + '" stroke-width="2"/>';
-        } else if (roomId === "kitchen") {
-            extraProp =
-                '<rect x="170" y="230" width="260" height="280" rx="10" fill="#241c17" stroke="' + p.accent + '" stroke-width="2"/>' +
-                '<path d="M235,390 A65,75 0 0 1 365,390 L365,450 L235,450 Z" fill="#a84f2a" opacity="0.5" stroke="' + p.accent + '"/>' +
-                '<rect x="470" y="430" width="590" height="110" rx="6" fill="#2d231d" stroke="' + p.accent + '" stroke-width="2"/>';
-        } else if (roomId === "castle_gate") {
-            extraProp =
-                '<circle cx="980" cy="140" r="48" fill="#efe6d5" opacity="0.68"/>' +
-                '<path d="M460,535 L460,210 Q640,120 820,210 L820,535 Z" fill="#282328" stroke="' + p.accent + '" stroke-width="3"/>' +
-                '<line x1="640" y1="168" x2="640" y2="535" stroke="' + p.accent + '" stroke-opacity="0.55" stroke-width="2"/>' +
-                '<polygon points="320,535 960,535 1120,720 160,720" fill="#231f22" stroke="' + p.accent + '" stroke-opacity="0.3"/>';
-        } else if (roomId === "garden") {
-            extraProp =
-                '<circle cx="960" cy="145" r="56" fill="#efe6d5" opacity="0.72"/>' +
-                '<path d="M0,490 Q640,420 1280,490 L1280,720 L0,720 Z" fill="#172821"/>' +
-                '<circle cx="240" cy="510" r="14" fill="#bd4e5a"/><circle cx="310" cy="530" r="12" fill="#bd4e5a"/>' +
-                '<circle cx="960" cy="520" r="14" fill="#bd4e5a"/><circle cx="1025" cy="495" r="11" fill="#bd4e5a"/>';
-        } else if (roomId === "basement_entrance") {
-            extraProp =
-                '<path d="M430,535 L430,220 Q640,145 850,220 L850,535 Z" fill="#1c1f26" stroke="' + p.accent + '" stroke-width="3"/>' +
-                '<circle cx="640" cy="360" r="44" fill="none" stroke="' + p.accent + '" stroke-width="3"/>' +
-                '<circle cx="640" cy="360" r="14" fill="' + p.accent + '" opacity="0.65"/>';
-        } else if (roomId === "basement") {
-            extraProp =
-                '<rect x="220" y="160" width="140" height="330" rx="16" fill="#253b42" opacity="0.55" stroke="' + p.accent + '" stroke-width="2"/>' +
-                '<rect x="570" y="160" width="140" height="330" rx="16" fill="#253b42" opacity="0.55" stroke="' + p.accent + '" stroke-width="2"/>' +
-                '<rect x="920" y="160" width="140" height="330" rx="16" fill="#253b42" opacity="0.55" stroke="' + p.accent + '" stroke-width="2"/>';
-        } else if (roomId === "lab" || roomId === "lab_secret") {
-            extraProp =
-                '<rect x="190" y="140" width="220" height="320" fill="#1a2124" stroke="' + p.accent + '" stroke-width="2"/>' +
-                '<rect x="870" y="140" width="220" height="320" fill="#1a2124" stroke="' + p.accent + '" stroke-width="2"/>' +
-                '<rect x="440" y="425" width="400" height="120" rx="6" fill="#282f33" stroke="' + p.accent + '" stroke-width="2"/>' +
-                '<circle cx="570" cy="395" r="24" fill="' + p.accent + '" opacity="0.45"/><circle cx="670" cy="390" r="18" fill="#c95d67" opacity="0.45"/>';
-        } else if (roomId === "balcony") {
-            extraProp =
-                '<circle cx="640" cy="145" r="52" fill="#f3ebd9" opacity="0.72"/>' +
-                '<rect x="80" y="445" width="1120" height="16" fill="#3a3d47" stroke="' + p.accent + '"/>' +
-                '<rect x="120" y="461" width="1040" height="120" fill="none" stroke="#4c515e" stroke-width="4"/>';
-        } else {
-            extraProp =
-                '<rect x="200" y="150" width="180" height="290" rx="90" fill="' + p.sky + '" stroke="' + p.accent + '" stroke-width="2"/>' +
-                '<rect x="900" y="150" width="180" height="290" rx="90" fill="' + p.sky + '" stroke="' + p.accent + '" stroke-width="2"/>' +
-                '<rect x="430" y="380" width="420" height="175" rx="10" fill="#2d2024" stroke="' + p.accent + '" stroke-width="2"/>';
-        }
+        // 2:1 等角菱形牆面與地板 + 依 neighbors 動態繪製四向拱門/門檻
+        var doorNw = nb.nw ? '<path d="M360,365 L360,210 Q405,175 450,210 L450,320 Z" fill="#130f11" stroke="' + p.accent + '" stroke-width="2.5"/>' : "";
+        var doorNe = nb.ne ? '<path d="M830,320 L830,210 Q875,175 920,210 L920,365 Z" fill="#130f11" stroke="' + p.accent + '" stroke-width="2.5"/>' : "";
+        var doorSw = nb.sw ? '<polygon points="415,515 495,555 470,572 390,532" fill="#2c2224" stroke="' + p.accent + '" stroke-width="2"/>' : "";
+        var doorSe = nb.se ? '<polygon points="785,555 865,515 890,532 810,572" fill="#2c2224" stroke="' + p.accent + '" stroke-width="2"/>' : "";
 
         return (
             '<svg viewBox="0 0 1280 720" width="1280" height="720" xmlns="http://www.w3.org/2000/svg">' +
-            '<defs><linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="' + p.sky + '"/><stop offset="100%" stop-color="' + p.wall + '"/>' +
-            '</linearGradient></defs>' +
-            '<rect width="1280" height="535" fill="url(#wallGrad)"/>' +
-            '<polygon points="0,535 1280,535 1280,720 0,720" fill="#181214"/>' +
-            '<line x1="0" y1="535" x2="1280" y2="535" stroke="' + p.accent + '" stroke-opacity="0.4" stroke-width="2"/>' +
-            '<path d="M90,535 L90,115 Q90,70 135,70 L1145,70 Q1190,70 1190,115 L1190,535" fill="none" stroke="' + p.accent + '" stroke-opacity="0.22" stroke-width="2"/>' +
-            extraProp +
-            '<text x="640" y="132" text-anchor="middle" fill="' + p.accent + '" fill-opacity="0.38" font-size="16" font-family="serif">' +
+            '<rect width="1280" height="720" fill="#120e10"/>' +
+            // 左上牆面 (2:1 斜率)
+            '<polygon points="640,38 220,248 220,468 640,258" fill="' + p.wallL + '" stroke="' + p.accent + '" stroke-opacity="0.45" stroke-width="2"/>' +
+            // 右上牆面 (2:1 斜率)
+            '<polygon points="640,38 1060,248 1060,468 640,258" fill="' + p.wallR + '" stroke="' + p.accent + '" stroke-opacity="0.45" stroke-width="2"/>' +
+            // 2:1 等角地板菱形
+            '<polygon points="640,258 1060,468 640,678 220,468" fill="' + p.floor + '" stroke="' + p.accent + '" stroke-opacity="0.55" stroke-width="2.5"/>' +
+            // 地板中央輔助 2:1 紋路
+            '<polygon points="640,338 900,468 640,598 380,468" fill="none" stroke="' + p.accent + '" stroke-opacity="0.16" stroke-width="1.5"/>' +
+            doorNw + doorNe + doorSw + doorSe +
+            '<text x="640" y="96" text-anchor="middle" fill="' + p.accent + '" fill-opacity="0.55" font-size="16" font-family="serif">' +
             escapeHtml(p.label) +
             "</text></svg>"
         );
     }
 
-    // 人物向量立繪／剪影生成（灰模通用，支援 base / smile / upset 表情標註）
+    // 女主左下狀態頭像 SVG（依血量切換正常／低血疲憊）
+    function buildHeroineAvatarSVG() {
+        var blood = GameAP.getBlood();
+        var isLow = blood < GameCore.config.lowBloodThreshold;
+        var skin = isLow ? "#e2d6d4" : "#f2e1d5";
+        var mouth = isLow ? "M 42 63 Q 50 58 58 63" : "M 42 60 Q 50 66 58 60";
+        var sweat = isLow ? '<path d="M68,36 Q72,44 68,48 Q64,44 68,36 Z" fill="#8bc2db"/>' : "";
+
+        return (
+            '<svg viewBox="0 0 100 120" width="84" height="106" xmlns="http://www.w3.org/2000/svg">' +
+            '<path d="M18,118 L28,76 Q50,68 72,76 L82,118 Z" fill="#4f222a" stroke="#d9b982" stroke-width="2"/>' +
+            '<circle cx="50" cy="46" r="24" fill="' + skin + '" stroke="#2c1d20" stroke-width="2"/>' +
+            '<path d="M24,46 Q26,14 50,14 Q74,14 76,46 Q62,30 50,34 Q38,30 24,46 Z" fill="#2c1c22"/>' +
+            '<circle cx="40" cy="48" r="3" fill="#5e2a35"/><circle cx="60" cy="48" r="3" fill="#5e2a35"/>' +
+            '<path d="' + mouth + '" fill="none" stroke="#7d4448" stroke-width="2" stroke-linecap="round"/>' +
+            sweat +
+            "</svg>"
+        );
+    }
+
     function buildCharacterSVG(charId, expression, heightPx) {
         var cfg = {
             char_A: { coat: "#471e25", hair: "#1f181c", trim: "#d9b982", motif: "🌹", eyes: "#c94b58" },
@@ -177,7 +150,7 @@
         }
 
         return (
-            '<svg viewBox="0 0 200 280" style="height:' + (heightPx || 235) + 'px; width:auto;" xmlns="http://www.w3.org/2000/svg">' +
+            '<svg viewBox="0 0 200 280" style="height:' + (heightPx || 190) + 'px; width:auto;" xmlns="http://www.w3.org/2000/svg">' +
             '<ellipse cx="100" cy="264" rx="58" ry="10" fill="rgba(0,0,0,0.48)"/>' +
             '<path d="M52,258 L64,128 Q100,112 136,128 L148,258 Z" fill="' + cfg.coat + '" stroke="' + cfg.trim + '" stroke-width="2.5"/>' +
             '<path d="M84,122 L100,164 L116,122" fill="none" stroke="' + cfg.trim + '" stroke-width="2"/>' +
@@ -199,15 +172,8 @@
         var safeUrl = "img/pictures/" + encodeURIComponent(filename);
         var encodedFallback = encodeURIComponent(fallbackHtml);
         return (
-            '<img src="' +
-            safeUrl +
-            '" class="' +
-            (className || "layer-img") +
-            '" alt="' +
-            escapeHtml(filename) +
-            '" onerror="var p=this.parentNode; if(p){p.innerHTML=decodeURIComponent(\'' +
-            encodedFallback +
-            "');}\">"
+            '<img src="' + safeUrl + '" class="' + (className || "layer-img") + '" alt="' + escapeHtml(filename) +
+            '" onerror="var p=this.parentNode; if(p){p.innerHTML=decodeURIComponent(\'' + encodedFallback + "');}\">"
         );
     }
 
@@ -218,96 +184,111 @@
         }
     }
 
+    function getItemEmoji(item) {
+        if (!item) return "📦";
+        if (item.emoji) return item.emoji;
+        var map = {
+            item_daily: "🧴",
+            item_book: "📖",
+            item_potion: "⚗️",
+            item_dark_potion: "🧪",
+            item_forbidden_book: "📕",
+            item_food: "🥐",
+            item_toy: "🧸",
+            item_rose: "🌹",
+            item_cake: "🍰",
+            item_floral_tool: "✂️",
+            item_headphones: "🎧",
+            item_candy: "🍬"
+        };
+        return map[item.id] || "📦";
+    }
+
     function renderHUD() {
         var room = GameRoom.getCurrent();
-        if (el.hudTime) {
-            var range = GameTime.isFinished() ? "" : ' <span class="hud-period-range">(' + GameTime.getPeriodTimeRange() + ")</span>";
-            el.hudTime.innerHTML = escapeHtml(GameTime.getDisplayText()) + range;
+        if (room) {
+            el.hudRoomFloor.textContent = room.floor + " · " + room.floorKey;
+            el.hudRoomName.textContent = room.name;
         }
-        if (el.hudApText && el.hudApFill) {
-            var ap = GameAP.getAP();
-            var max = GameAP.getMaxAP();
-            var pct = Math.max(0, Math.min(100, (ap / max) * 100));
-            el.hudApText.textContent = "AP " + ap + " / " + max;
-            el.hudApFill.style.width = pct + "%";
-            el.hudApFill.style.background =
-                pct <= 20 ? "var(--ap-low)" : pct <= 50 ? "var(--ap-mid)" : "var(--ap-high)";
-        }
-        if (el.hudRoom && room) {
-            el.hudRoom.innerHTML =
-                '<span class="hud-floor-tag">' +
-                escapeHtml(room.floor) +
-                "</span><span>" +
-                escapeHtml(room.name) +
-                "</span>";
-        }
-        if (el.btnSleep) {
-            var inMcRoom = room && room.id === "room_mc";
-            el.btnSleep.textContent = inMcRoom ? "💤 就寢睡覺" : "🛏️ 回房睡覺";
-        }
+
+        // AP bar
+        var ap = GameAP.getAP();
+        var maxAp = GameAP.getMaxAP();
+        var apPct = Math.max(0, Math.min(100, (ap / maxAp) * 100));
+        el.hudApText.textContent = ap + " / " + maxAp;
+        el.hudApFill.style.width = apPct + "%";
+        el.hudApFill.style.background =
+            apPct <= 20 ? "var(--ap-low)" : apPct <= 50 ? "var(--ap-mid)" : "var(--ap-high)";
+
+        // Blood bar & Heroine status portrait
+        var blood = GameAP.getBlood();
+        var maxBlood = GameAP.getMaxBlood();
+        var isLow = GameAP.isLowBlood();
+        el.hudBloodText.textContent = blood + " / " + maxBlood;
+        el.hudBloodFill.style.width = Math.max(0, Math.min(100, (blood / maxBlood) * 100)) + "%";
+        el.hudBloodTrack.classList.toggle("is-alert", isLow);
+        el.mcAvatarFrame.classList.toggle("is-low-blood", isLow);
+        var statusFile = isLow ? "ui_mc_status_tired.png" : "ui_mc_status_normal.png";
+        el.mcAvatarFrame.innerHTML = renderImageOrSVG(statusFile, buildHeroineAvatarSVG(), "layer-img");
+        el.mcStatusLabel.textContent = isLow ? "⚠️ 貧血警戒（可吃糖果）" : "狀態：良好";
+        el.mcStatusLabel.style.color = isLow ? "#ff8b94" : "var(--accent-gold)";
+        el.hudGoldText.textContent = "💰 " + GameCore.getGold() + " G";
+
+        // Bottom-right Date & Time box
+        el.hudDateBar.textContent = GameTime.isFinished()
+            ? "第 30 天完結"
+            : "DAY " + String(GameTime.getDay()).padStart(2, "0") + " · " + GameTime.getWeekday();
+        el.hudTimePeriod.textContent = GameTime.isFinished() ? "結束" : GameTime.getPeriod();
+        el.hudTimeRange.textContent = GameTime.isFinished() ? "—" : GameTime.getPeriodTimeRange();
+        el.btnSleep.textContent = (room && room.id === "room_mc") ? "💤 就寢睡覺" : "🛏️ 回房睡覺";
     }
 
     function renderModeA() {
         var room = GameRoom.getCurrent();
-        if (!room) {
-            return;
-        }
+        if (!room) return;
 
-        // 1. 背景層
-        var bgSvg = buildRoomSVG(room.id);
-        el.layerBg.innerHTML = renderImageOrSVG(room.bg, bgSvg, "layer-img");
+        el.layerBg.innerHTML = renderImageOrSVG(room.bg, buildRoomSVG(room.id), "layer-img");
 
-        // 2. 光影層
         var pKey = GameTime.getPeriodKey() || "morning";
         var lightFile = GameRoom.getLightFilename(room.id);
         el.layerLight.className = "stage-layer light-" + pKey;
         if (GameCore.config.useExternalImages && lightFile) {
             el.layerLight.innerHTML =
-                '<img src="img/pictures/' +
-                encodeURIComponent(lightFile) +
-                '" class="layer-img" alt="" onerror="this.remove()">';
+                '<img src="img/pictures/' + encodeURIComponent(lightFile) + '" class="layer-img" alt="" onerror="this.remove()">';
         } else {
             el.layerLight.innerHTML = "";
         }
 
-        // 3. 前景層預留插槽
         if (GameCore.config.useExternalImages && room.fg) {
             el.layerFg.innerHTML =
-                '<img src="img/pictures/' +
-                encodeURIComponent(room.fg) +
-                '" class="layer-img" alt="" onerror="this.remove()">';
+                '<img src="img/pictures/' + encodeURIComponent(room.fg) + '" class="layer-img" alt="" onerror="this.remove()">';
         } else {
             el.layerFg.innerHTML = "";
         }
 
-        // 美術槽位除錯標籤與房間資訊
-        var slotsText = room.bg + (lightFile ? " + " + lightFile : "") + (room.fg ? " + " + room.fg : "");
+        var slotsText = room.bg + (lightFile ? " + " + lightFile : "");
         el.bgAssetBadge.innerHTML = assetTag(slotsText);
-        el.roomDescCard.innerHTML =
-            "<strong>" + escapeHtml(room.name) + "（" + escapeHtml(room.floor) + "）</strong>" +
-            "<div>" + escapeHtml(room.note) + "</div>";
 
-        // 4. 實體層（人物、可撿取道具、房間設施）
+        // Entities: Characters, Pickups, Facilities (sleep / minigame / shop)
         var charsHere = GameSchedule.getCharactersInRoom(room.id);
         var pickups = GameRoom.getAvailablePickups(room.id);
-        var hasFacility = Boolean(room.canSleep || room.minigame);
-
         var entitiesHtml = "";
+
         if (charsHere.length > 0) {
-            entitiesHtml += '<div class="room-characters-stage' + (hasFacility ? " has-facility" : "") + '">';
+            entitiesHtml += '<div class="room-characters-stage">';
             charsHere.forEach(function (ch) {
                 var aff = GameAffection.get(ch.charId);
                 var cap = GameAffection.getCap(ch.charId);
+                var loy = GameAffection.getLoyalty(ch.charId);
                 var locked = GameAffection.isStageLocked(ch.charId);
-                var charSvg = buildCharacterSVG(ch.charId, "base", 225);
-                var spriteMarkup = renderImageOrSVG(ch.sprite, charSvg, "layer-img");
+                var spriteMarkup = renderImageOrSVG(ch.sprite, buildCharacterSVG(ch.charId, "base", 185), "layer-img");
                 entitiesHtml +=
                     '<button type="button" class="char-hotspot" data-char="' + ch.charId + '">' +
                     (ch.isSpecialCG || locked ? '<span class="char-hotspot-badge">!</span>' : "") +
                     '<div class="char-sprite-frame">' + spriteMarkup + "</div>" +
                     '<div class="char-hotspot-name">' + escapeHtml(ch.name) + "</div>" +
                     '<div class="char-hotspot-act">' + escapeHtml(ch.activity) + "</div>" +
-                    '<div class="char-hotspot-aff">好感 ' + aff + " / " + cap + (locked ? " 🔒" : "") + "</div>" +
+                    '<div class="char-hotspot-aff">好感 ' + aff + "/" + cap + (locked ? "🔒" : "") + " · 忠誠 " + loy + "</div>" +
                     assetTag(ch.sprite) +
                     "</button>";
             });
@@ -319,28 +300,20 @@
             if (!item) return;
             entitiesHtml +=
                 '<button type="button" class="pickup-hotspot" style="left:' + pk.x + "%; top:" + pk.y + '%;" data-slot="' + escapeHtml(pk.slotKey) + '" data-item="' + escapeHtml(pk.itemId) + '">' +
-                "<span>✨ 拾取：" + escapeHtml(item.name) + "</span>" +
-                assetTag(item.icon) +
+                "<span>✨ " + getItemEmoji(item) + " 拾取：" + escapeHtml(item.name) + "</span>" +
                 "</button>";
         });
 
         if (room.canSleep) {
-            entitiesHtml +=
-                '<button type="button" class="btn-gold facility-hotspot" data-facility="sleep">🛏️ ' +
-                escapeHtml(room.facilityLabel) +
-                "</button>";
+            entitiesHtml += '<button type="button" class="btn-gold facility-hotspot" data-facility="sleep">🛏️ ' + escapeHtml(room.facilityLabel) + "</button>";
+        } else if (room.hasShop) {
+            entitiesHtml += '<button type="button" class="btn-gold facility-hotspot" data-facility="shop">🛒 ' + escapeHtml(room.facilityLabel) + "</button>";
         } else if (room.minigame) {
-            entitiesHtml +=
-                '<button type="button" class="btn-gold facility-hotspot" data-facility="minigame" data-game="' +
-                escapeHtml(room.minigame) +
-                '">✦ ' +
-                escapeHtml(room.facilityLabel) +
-                "</button>";
+            entitiesHtml += '<button type="button" class="btn-gold facility-hotspot" data-facility="minigame" data-game="' + escapeHtml(room.minigame) + '">✦ ' + escapeHtml(room.facilityLabel) + "</button>";
         }
 
         el.layerEntities.innerHTML = entitiesHtml;
 
-        // 綁定人物、拾取與設施事件
         el.layerEntities.querySelectorAll(".char-hotspot").forEach(function (btn) {
             btn.addEventListener("click", function () {
                 GameUI.openModeB(btn.getAttribute("data-char"));
@@ -349,11 +322,7 @@
 
         el.layerEntities.querySelectorAll(".pickup-hotspot").forEach(function (btn) {
             btn.addEventListener("click", function () {
-                var res = GameInteraction.pickupItem(
-                    room.id,
-                    btn.getAttribute("data-slot"),
-                    btn.getAttribute("data-item")
-                );
+                var res = GameInteraction.pickupItem(room.id, btn.getAttribute("data-slot"), btn.getAttribute("data-item"));
                 setToast(res.message);
                 GameUI.render();
             });
@@ -365,55 +334,44 @@
                 var kind = facBtn.getAttribute("data-facility");
                 if (kind === "sleep") {
                     GameUI.doSleep();
+                } else if (kind === "shop") {
+                    state.modal = "shop";
+                    GameUI.render();
                 } else if (kind === "minigame") {
                     GameUI.openMinigame(facBtn.getAttribute("data-game"));
                 }
             });
         }
 
-        // 5. 四向移動箭頭與客廳樓梯（上二樓選擇）
+        // 4 Isometric Diagonal Arrows (nw ↖ / ne ↗ / sw ↙ / se ↘)
         var dirs = [
-            { key: "left", cls: "nav-left", arrow: "◀" },
-            { key: "right", cls: "nav-right", arrow: "▶" },
-            { key: "up", cls: "nav-up", arrow: "▲" },
-            { key: "down", cls: "nav-down", arrow: "▼" }
+            { key: "nw", cls: "nav-nw", arrow: "↖" },
+            { key: "ne", cls: "nav-ne", arrow: "↗" },
+            { key: "sw", cls: "nav-sw", arrow: "↙" },
+            { key: "se", cls: "nav-se", arrow: "↘" }
         ];
         var arrowsHtml = "";
-        if (room.hasStairsUp) {
-            arrowsHtml +=
-                '<button type="button" class="nav-arrow nav-up btn-gold" data-action="stairs-up">' +
-                "<span>▲ " + escapeHtml(room.stairsLabel || "🪜 樓梯（上二樓）") + "</span>" +
-                "</button>";
-        }
         dirs.forEach(function (d) {
             var targetId = room.neighbors && room.neighbors[d.key];
             if (!targetId) return;
             var target = GameRoom.get(targetId);
             if (!target) return;
             var unlocked = GameRoom.isUnlocked(targetId);
-            var lockText = unlocked ? "" : " 🔒";
-            var labelText =
-                (d.key === "up" && room.upLabel) ? room.upLabel :
-                (d.key === "down" && room.downLabel) ? room.downLabel :
-                target.name;
+            var labelText = (room.dirLabels && room.dirLabels[d.key]) || target.name;
             arrowsHtml +=
                 '<button type="button" class="nav-arrow ' + d.cls + (unlocked ? "" : " is-locked") + '" data-dir="' + d.key + '">' +
-                "<span>" + d.arrow + " " + escapeHtml(labelText) + lockText + "</span>" +
+                "<span>" + d.arrow + " " + escapeHtml(labelText) + (unlocked ? "" : " 🔒") + "</span>" +
                 "</button>";
         });
         el.navContainer.innerHTML = arrowsHtml;
         el.navContainer.querySelectorAll(".nav-arrow").forEach(function (btn) {
             btn.addEventListener("click", function () {
-                if (btn.getAttribute("data-action") === "stairs-up") {
-                    state.modal = "stairs";
-                    GameUI.render();
-                    return;
-                }
                 GameUI.moveByDir(btn.getAttribute("data-dir"));
             });
         });
     }
 
+    // 04_talk.png: Right Large Portrait + Semi-transparent Bottom Dialogue
     function renderModeB() {
         if (!state.modeB) {
             el.overlayModeB.classList.add("hidden");
@@ -425,11 +383,12 @@
         var charData = GameAffection.getCharData(cid);
         var aff = GameAffection.get(cid);
         var cap = GameAffection.getCap(cid);
+        var loy = GameAffection.getLoyalty(cid);
         var locked = GameAffection.isStageLocked(cid);
         var roomId = GameRoom.getCurrentId();
 
         var portraitFile = charData.portraitPrefix + "_" + (mb.expression || "base") + ".png";
-        var portraitSvg = buildCharacterSVG(cid, mb.expression || "base", 460);
+        var portraitSvg = buildCharacterSVG(cid, mb.expression || "base", 610);
 
         var talkCount = GameAffection.getDailyCount(cid, "talk");
         var giftCount = GameAffection.getDailyCount(cid, "gift");
@@ -443,21 +402,21 @@
         var giftTrayHtml = "";
         if (mb.giftOpen) {
             if (invList.length === 0) {
-                giftTrayHtml = '<div class="gift-tray"><div>背包內目前沒有可贈送的道具，請先至各房間探索拾取。</div></div>';
+                giftTrayHtml = '<div class="gift-tray"><div>背包內目前沒有可贈送的道具。</div></div>';
             } else {
                 var btns = invList.map(function (entry) {
                     var item = GameInteraction.getItem(entry.id);
                     var isFav = GameAffection.isFavoriteItem(cid, entry.id);
                     return (
                         '<button type="button" class="gift-item-btn" data-item="' + entry.id + '">' +
-                        escapeHtml(item ? item.name : entry.id) + " ×" + entry.qty +
+                        getItemEmoji(item) + " " + escapeHtml(item ? item.name : entry.id) + " ×" + entry.qty +
                         (isFav ? " ★偏好" : "") +
                         "</button>"
                     );
                 }).join("");
                 giftTrayHtml =
                     '<div class="gift-tray">' +
-                    '<div style="font-size:13px; color:var(--accent-gold);">選擇要贈送的道具（每日總送禮限 1 次）：</div>' +
+                    '<div style="font-size:12.5px; color:var(--accent-gold);">選擇贈送道具（每日送禮限 1 次）：</div>' +
                     '<div class="gift-tray-items">' + btns + "</div>" +
                     "</div>";
             }
@@ -470,89 +429,60 @@
             var grp = sceneGroups[grpIdx];
             var posIdx = Math.min(mb.selectedPosIdx || 0, grp.positions.length - 1);
             var pos = grp.positions[posIdx];
-
             var posTabs = grp.positions.map(function (p, i) {
-                return (
-                    '<button type="button" class="pos-tab' + (i === posIdx ? " active" : "") + '" data-pos="' + i + '">' +
-                    escapeHtml(p.label) +
-                    "</button>"
-                );
+                return '<button type="button" class="pos-tab' + (i === posIdx ? " active" : "") + '" data-pos="' + i + '">' + escapeHtml(p.label) + "</button>";
             }).join("");
-
             sceneMoveHtml =
                 '<div class="scene-move-panel">' +
-                '<div style="font-size:13px; color:var(--accent-gold); font-weight:600;">專屬場所互動：' + escapeHtml(grp.title) + "（可切換位置）</div>" +
+                '<div style="font-size:12.5px; color:var(--accent-gold); font-weight:600;">專屬場所互動：' + escapeHtml(grp.title) + "</div>" +
                 '<div class="pos-tabs">' + posTabs + "</div>" +
-                '<div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">' +
-                '<div style="font-size:12px; color:var(--text-muted);">' + escapeHtml(pos.desc) + " " + assetTag(pos.asset) + "</div>" +
-                '<button type="button" class="btn-crimson" id="btn-exec-scene-move" data-grp="' + grp.groupId + '" data-pos="' + posIdx + '">執行互動 (-30 AP / +1時段)</button>' +
-                "</div>" +
-                "</div>";
+                '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:6px;">' +
+                '<div style="font-size:12px; color:var(--text-muted);">' + escapeHtml(pos.desc) + "</div>" +
+                '<button type="button" class="btn-crimson" id="btn-exec-scene-move" data-grp="' + grp.groupId + '" data-pos="' + posIdx + '">執行 (-30 AP)</button>' +
+                "</div></div>";
         }
 
         el.overlayModeB.innerHTML =
-            '<div class="modeb-portrait-panel">' +
-            '<div class="modeb-portrait-svg">' + renderImageOrSVG(portraitFile, portraitSvg, "layer-img") + "</div>" +
-            '<div class="modeb-portrait-meta">' +
-            "<span>立繪差分：" + escapeHtml(mb.expression || "base") + "</span>" +
-            assetTag(portraitFile) +
-            "</div>" +
-            "</div>" +
-            '<div class="modeb-right">' +
-            '<div class="modeb-header-card">' +
-            '<div class="modeb-char-top">' +
+            '<div class="talk-portrait-meta">' + assetTag(portraitFile) + '<button type="button" id="btn-modeb-close">返回探索</button></div>' +
+            '<div class="talk-portrait-right">' + renderImageOrSVG(portraitFile, portraitSvg, "layer-img") + "</div>" +
+            '<div class="talk-control-panel">' +
+            '<div class="talk-char-head">' +
             "<div>" +
-            '<div class="modeb-char-name">' + escapeHtml(charData.name) + " · " + escapeHtml(charData.title) + "</div>" +
-            '<div class="modeb-char-traits">個性：' + escapeHtml(charData.traits) + "｜偏好禮物：" + escapeHtml(charData.favoriteLabel) + "</div>" +
+            '<div class="talk-char-name">' + escapeHtml(charData.name + " · " + charData.title) + "</div>" +
+            '<div class="talk-char-sub">個性：' + escapeHtml(charData.traits) + "｜偏好：" + escapeHtml(charData.favoriteLabel) + "</div>" +
             "</div>" +
-            '<button type="button" id="btn-modeb-close">返回探索</button>' +
             "</div>" +
-            '<div class="aff-bar-wrap">' +
-            '<div class="aff-bar-label"><span>好感度</span><strong>' + aff + " / " + cap + "（總上限 100）</strong></div>" +
-            '<div class="aff-track"><div class="aff-fill" style="width:' + Math.min(100, aff) + '%"></div></div>' +
+            '<div class="dual-bars-grid">' +
+            '<div><div class="stat-bar-head"><span>♥ 好感度</span><span>' + aff + " / " + cap + "</span></div>" +
+            '<div class="aff-track"><div class="aff-fill" style="width:' + Math.min(100, aff) + '%"></div></div></div>' +
+            '<div><div class="stat-bar-head"><span>🩸 忠誠度（捐血值）</span><span>' + loy + " / 100</span></div>" +
+            '<div class="aff-track"><div class="loyalty-fill" style="width:' + Math.min(100, loy) + '%"></div></div></div>' +
             "</div>" +
-            (locked
-                ? '<div class="stage-lock-banner">🔒 好感度已達本階段上限 ' + cap + '！請前往對應區域完成【' + escapeHtml(charData.breakthroughName) + "】小遊戲突破至 " + GameAffection.getNextCap(cid) + "。</div>"
-                : "") +
+            (locked ? '<div class="stage-lock-banner">🔒 已達本階段上限 ' + cap + '，請完成【' + escapeHtml(charData.breakthroughName) + "】突破至 " + GameAffection.getNextCap(cid) + "。</div>" : "") +
             '<div class="daily-chips">' +
-            '<span class="daily-chip">今日聊天：' + talkCount + ' / 1</span>' +
-            '<span class="daily-chip">今日送禮：' + giftCount + ' / 1</span>' +
-            '<span class="daily-chip">今日獻血：' + bloodCount + ' / 1</span>' +
+            '<span class="daily-chip">今日聊天 ' + talkCount + '/1</span>' +
+            '<span class="daily-chip">今日送禮 ' + giftCount + '/1</span>' +
+            '<span class="daily-chip">今日獻血 ' + bloodCount + '/1</span>' +
+            '<span class="daily-chip">目前血量 ' + GameAP.getBlood() + '/100</span>' +
             "</div>" +
-            "</div>" +
-            '<div class="modeb-actions-card">' +
             '<div class="modeb-actions-grid">' +
             '<button type="button" class="action-tile" data-act="talk" ' + (talkCount >= 1 ? "disabled" : "") + ">" +
-            '<span class="action-tile-title">💬 日常聊天</span>' +
-            '<span class="action-tile-sub">-15 AP｜好感 +3~5｜不推進時段</span>' +
-            "</button>" +
+            '<span class="action-tile-title">💬 日常聊天</span><span class="action-tile-sub">-15 AP｜好感 +3~5</span></button>' +
             '<button type="button" class="action-tile" data-act="toggleGift" ' + (giftCount >= 1 ? "disabled" : "") + ">" +
-            '<span class="action-tile-title">🎁 贈送禮物</span>' +
-            '<span class="action-tile-sub">-10 AP｜普通+1~2／偏好+5~10</span>' +
-            "</button>" +
+            '<span class="action-tile-title">🎁 贈送禮物</span><span class="action-tile-sub">-10 AP｜普通+1~2／偏好+5~10</span></button>' +
             '<button type="button" class="action-tile" data-act="blood" ' + (aff < bloodReq || bloodCount >= 1 ? "disabled" : "") + ">" +
-            '<span class="action-tile-title">🩸 獻血</span>' +
-            '<span class="action-tile-sub">門檻 ' + bloodReq + "｜-20 AP｜+1 時段</span>" +
-            "</button>" +
+            '<span class="action-tile-title">🩸 獻血</span><span class="action-tile-sub">-20 AP · 血-20｜忠誠+10~15</span></button>' +
             '<button type="button" class="action-tile" data-act="intimate" ' + (aff < intReq ? "disabled" : "") + ">" +
-            '<span class="action-tile-title">✦ 親密互動</span>' +
-            '<span class="action-tile-sub">門檻 ' + intReq + "｜-30 AP｜+1 時段</span>" +
-            "</button>" +
+            '<span class="action-tile-title">✦ 親密互動</span><span class="action-tile-sub">門檻 ' + intReq + "｜-30 AP</span></button>" +
             '<button type="button" class="action-tile" data-act="intimateAdv" ' + (aff < intAdvReq ? "disabled" : "") + ">" +
-            '<span class="action-tile-title">❖ 進階親密互動</span>' +
-            '<span class="action-tile-sub">門檻 ' + intAdvReq + "｜-30 AP｜+1 時段</span>" +
-            "</button>" +
+            '<span class="action-tile-title">❖ 進階親密</span><span class="action-tile-sub">門檻 ' + intAdvReq + "｜-30 AP</span></button>" +
             "</div>" +
             giftTrayHtml +
             sceneMoveHtml +
             "</div>" +
-            '<div class="modeb-dialogue-box">' +
-            '<div class="modeb-dialogue-text">' + escapeHtml(mb.dialogue) + "</div>" +
-            '<div class="modeb-dialogue-footer">' +
-            assetTag("ui_dialogue.png") +
-            '<span style="font-size:12px; color:var(--text-muted);">目前地點：' + escapeHtml(GameRoom.getCurrent().name) + "</span>" +
-            "</div>" +
-            "</div>" +
+            '<div class="talk-dialogue-translucent">' +
+            '<div><div class="talk-speaker-tag">' + escapeHtml(charData.name) + '</div><div class="talk-dialogue-text">' + escapeHtml(mb.dialogue) + "</div></div>" +
+            '<div class="talk-dialogue-foot">' + assetTag("ui_dialogue.png / 04_talk") + "<span>地點：" + escapeHtml(GameRoom.getCurrent().name) + "</span></div>" +
             "</div>";
 
         $("btn-modeb-close").addEventListener("click", function () {
@@ -572,23 +502,18 @@
                 mb.expression = res.expression;
                 mb.dialogue = res.dialogue;
                 setToast(res.message);
-                handlePostActionTransition(res.triggeredEvent, cid);
+                handlePostActionTransition(res.triggeredEvent, cid, res.fainted);
             });
         });
 
         el.overlayModeB.querySelectorAll(".gift-item-btn").forEach(function (btn) {
             btn.addEventListener("click", function () {
-                var itemId = btn.getAttribute("data-item");
-                var res = GameInteraction.giveGift(cid, itemId);
+                var res = GameInteraction.giveGift(cid, btn.getAttribute("data-item"));
                 mb.giftOpen = false;
-                if (res.ok) {
-                    mb.expression = res.expression;
-                    mb.dialogue = res.dialogue;
-                } else {
-                    mb.expression = "upset";
-                }
+                mb.expression = res.ok ? res.expression : "upset";
+                if (res.ok) mb.dialogue = res.dialogue;
                 setToast(res.message);
-                handlePostActionTransition(res.triggeredEvent, cid);
+                handlePostActionTransition(res.triggeredEvent, cid, false);
             });
         });
 
@@ -611,12 +536,18 @@
                     mb.dialogue = "【" + res.position.label + "】" + res.position.desc;
                 }
                 setToast(res.message);
-                handlePostActionTransition(null, cid);
+                handlePostActionTransition(null, cid, false);
             });
         }
     }
 
-    function handlePostActionTransition(triggeredEvent, activeCharId) {
+    function handlePostActionTransition(triggeredEvent, activeCharId, fainted) {
+        if (fainted) {
+            state.modeB = null;
+            state.savingSummary = GameCore.state.lastSleepSummary;
+            GameUI.render();
+            return;
+        }
         if (GameTime.isFinished()) {
             state.modeB = null;
             state.screen = "ending";
@@ -628,7 +559,6 @@
             GameUI.render();
             return;
         }
-        // 若時段推進導致角色已離開目前房間（或深夜強制睡眠回 room_mc），自動結束模式 B 並提示
         if (state.modeB && activeCharId) {
             var roomId = GameRoom.getCurrentId();
             var stillHere = GameSchedule.getCharactersInRoom(roomId).some(function (c) {
@@ -639,6 +569,52 @@
             }
         }
         GameUI.render();
+    }
+
+    // 05_saving.png: 每日入睡／昏倒結算與自動存檔畫面
+    function renderSavingOverlay() {
+        if (!state.savingSummary) {
+            el.overlaySaving.classList.add("hidden");
+            return;
+        }
+        el.overlaySaving.classList.remove("hidden");
+        var s = state.savingSummary;
+        var titleMap = {
+            normal: "DAY " + String(s.dayEnded).padStart(2, "0") + " 結束 · 充足睡眠",
+            late: "DAY " + String(s.dayEnded).padStart(2, "0") + " 結束 · 深夜就寢",
+            forced: "DAY " + String(s.dayEnded).padStart(2, "0") + " 結束 · 強制睡眠",
+            faint: "DAY " + String(s.dayEnded).padStart(2, "0") + " 中斷 · 貧血昏倒"
+        };
+        var bloodDeltaStr = s.type === "faint"
+            ? "重置至 " + s.bloodAfter + " / 100"
+            : (s.bloodDelta >= 0 ? "+" + s.bloodDelta : String(s.bloodDelta)) + "（" + s.bloodAfter + " / 100）";
+
+        el.overlaySaving.innerHTML =
+            '<div class="saving-center-box">' +
+            '<h2 class="saving-title">' + escapeHtml(titleMap[s.type] || "每日結算") + "</h2>" +
+            '<p class="saving-narrative">' + escapeHtml(s.narrative) + "</p>" +
+            '<div class="saving-deltas">' +
+            '<div class="saving-pill">⚡ 隔天 AP：<strong>' + s.apRestored + " / 100</strong></div>" +
+            '<div class="saving-pill">🩸 血量變化：<strong>' + escapeHtml(bloodDeltaStr) + "</strong></div>" +
+            "</div>" +
+            '<button type="button" class="btn-gold" id="btn-saving-continue">' +
+            (s.finished ? "前往第 30 天結局結算" : "迎接 DAY " + String(s.newDay).padStart(2, "0") + " 上午") +
+            "</button>" +
+            "</div>" +
+            '<div class="saving-corner-badge">' +
+            '<div class="saving-dots">saving...</div>' +
+            '<div class="saving-sub">每日結束自動存檔完成</div>' +
+            assetTag("05_saving / sys_saving_bg.png") +
+            "</div>";
+
+        $("btn-saving-continue").addEventListener("click", function () {
+            var isDone = Boolean(s.finished || GameTime.isFinished());
+            state.savingSummary = null;
+            if (isDone) {
+                state.screen = "ending";
+            }
+            GameUI.render();
+        });
     }
 
     function renderCGEventOverlay() {
@@ -658,24 +634,17 @@
             '<rect width="1280" height="720" fill="url(#cgBg)"/>' +
             '<rect x="64" y="48" width="1152" height="540" rx="12" fill="none" stroke="#d9b982" stroke-opacity="0.45" stroke-width="2"/>' +
             '<text x="640" y="250" text-anchor="middle" fill="#d9b982" font-size="34" font-family="serif">' + escapeHtml(title) + "</text>" +
-            '<text x="640" y="310" text-anchor="middle" fill="#efe6d8" font-size="20">預留事件 CG 插槽：' + escapeHtml(file) + "（原稿 2560×1440）</text>" +
+            '<text x="640" y="310" text-anchor="middle" fill="#efe6d8" font-size="20">預留事件 CG 插槽：' + escapeHtml(file) + "</text>" +
             '<text x="640" y="365" text-anchor="middle" fill="#b5a798" font-size="16">' + escapeHtml(evt.conditionText || evt.hint || "") + "</text>" +
             "</svg>";
 
         el.overlayCG.innerHTML =
-            '<div class="cg-stage-frame">' +
-            renderImageOrSVG(file, cgSvg, "layer-img") +
-            '<div style="position:absolute; top:14px; left:16px;">' + assetTag(file) + "</div>" +
-            "</div>" +
-            '<div class="cg-dialogue-card">' +
-            "<div>" +
-            '<div style="font-family:var(--font-serif); font-size:18px; color:var(--accent-gold); margin-bottom:4px;">' +
-            escapeHtml(evt.id + " · " + title) +
-            "</div>" +
-            '<div style="font-size:14px; color:var(--text-primary); line-height:1.6;">' + escapeHtml(note) + "</div>" +
-            "</div>" +
-            '<button type="button" class="btn-gold" id="btn-close-cg">' + (evt.previewOnly ? "關閉預覽" : "收錄圖鑑並繼續") + "</button>" +
-            "</div>";
+            '<div class="cg-stage-frame">' + renderImageOrSVG(file, cgSvg, "layer-img") +
+            '<div style="position:absolute; top:14px; left:16px;">' + assetTag(file) + "</div></div>" +
+            '<div class="cg-dialogue-card"><div>' +
+            '<div style="font-family:var(--font-serif); font-size:18px; color:var(--accent-gold); margin-bottom:4px;">' + escapeHtml(evt.id + " · " + title) + "</div>" +
+            '<div style="font-size:14px; color:var(--text-primary); line-height:1.6;">' + escapeHtml(note) + "</div></div>" +
+            '<button type="button" class="btn-gold" id="btn-close-cg">' + (evt.previewOnly ? "關閉預覽" : "收錄圖鑑並繼續") + "</button></div>";
 
         $("btn-close-cg").addEventListener("click", function () {
             state.cgEvent = null;
@@ -693,38 +662,118 @@
         var title = "";
         var bodyHtml = "";
 
-        if (state.modal === "stairs") {
-            title = "🪜 古堡樓梯 — 要上二樓嗎？（移動 0 AP）";
-            var posAll = GameSchedule.getAllCurrentPositions();
-            var targets = GameRoom.getSecondFloorStairsTargets();
-            var subNotes = {
-                room_charA: "可由此前往「陽台」",
-                room_mc: "可在此就寢結束本日",
-                room_charB: "男主 2 書房與寢室",
-                lab: "可由此前往「調藥室密室 🔒」"
-            };
-            var cardsHtml = targets.map(function (rid) {
-                var r = GameRoom.get(rid);
-                var chars = posAll.filter(function (p) { return p.room === rid; });
-                var pills = chars.map(function (c) {
-                    return '<span class="map-char-pill">' + escapeHtml(c.name) + "</span>";
+        if (state.modal === "bag") {
+            // 02_bag_open.png & 02_bag_open&select.png
+            title = "🎒 bag 隨身背包（點選道具檢視，消耗品可直接使用）";
+            var list = GameCore.getInventoryList();
+            if (list.length === 0) {
+                state.selectedBagItem = null;
+                bodyHtml = '<p style="color:var(--text-muted);">背包目前為空。可在各房間拾取道具、通過小遊戲獲得糖果，或至「教堂 → 告解室」商店購買。</p>';
+            } else {
+                if (!state.selectedBagItem || GameCore.getItemCount(state.selectedBagItem) <= 0) {
+                    state.selectedBagItem = list[0].id;
+                }
+                var slotsHtml = list.map(function (entry) {
+                    var item = GameInteraction.getItem(entry.id);
+                    var selected = entry.id === state.selectedBagItem;
+                    return (
+                        '<button type="button" class="bag-slot' + (selected ? " is-selected" : "") + '" data-bag-item="' + entry.id + '">' +
+                        '<span class="bag-slot-emoji">' + getItemEmoji(item) + "</span>" +
+                        '<span class="bag-slot-name">' + escapeHtml(item ? item.name : entry.id) + "</span>" +
+                        '<span class="bag-slot-qty">×' + entry.qty + "</span>" +
+                        "</button>"
+                    );
                 }).join("");
+
+                var selItem = GameInteraction.getItem(state.selectedBagItem);
+                var useBtnHtml = (selItem && selItem.consumable)
+                    ? '<button type="button" class="btn-gold" id="btn-bag-use" data-item="' + selItem.id + '">使用（回復 +' + (selItem.bloodRestore || 0) + " 血量）</button>"
+                    : '<span style="font-size:12px; color:var(--text-muted);">（不可消耗道具：僅顯示說明，可於對話中贈送）</span>';
+
+                bodyHtml =
+                    '<div class="bag-grid">' + slotsHtml + "</div>" +
+                    '<div class="bag-detail-panel">' +
+                    '<div class="bag-detail-top">' +
+                    '<div><strong style="font-size:17px; color:var(--accent-gold);">' + getItemEmoji(selItem) + " " + escapeHtml(selItem.name) + "</strong>" +
+                    ' <span style="font-size:12px; color:var(--text-muted);">[' + escapeHtml(selItem.category) + "]</span> " + assetTag(selItem.icon) + "</div>" +
+                    useBtnHtml +
+                    "</div>" +
+                    '<div style="font-size:14px; line-height:1.6;">' + escapeHtml(selItem.desc) + "</div>" +
+                    "</div>";
+            }
+        } else if (state.modal === "boys") {
+            // 03_boys.png: 3 Medium Portraits + Affection & Loyalty Bars + Weekly Schedule tab
+            title = "♥ boys 男主狀態總覽（好感與忠誠／捐血值）";
+            var tabs =
+                '<div class="tab-strip">' +
+                '<button type="button" class="tab-btn' + (state.boysTab === "status" ? " active" : "") + '" data-btab="status">三位男主好感＆忠誠</button>' +
+                '<button type="button" class="tab-btn' + (state.boysTab === "schedule" ? " active" : "") + '" data-btab="schedule">7 日日常週表查詢</button>' +
+                "</div>";
+
+            if (state.boysTab === "status") {
+                var cards = GameAffection.getAllIds().map(function (cid) {
+                    var d = GameAffection.getCharData(cid);
+                    var aff = GameAffection.get(cid);
+                    var cap = GameAffection.getCap(cid);
+                    var loy = GameAffection.getLoyalty(cid);
+                    var locked = GameAffection.isStageLocked(cid);
+                    var posNow = GameSchedule.getAllCurrentPositions().find(function (p) { return p.charId === cid; });
+                    var midFile = d.portraitPrefix + "_mid.png";
+                    return (
+                        '<div class="boy-card">' +
+                        '<div class="boy-mid-portrait">' + renderImageOrSVG(midFile, buildCharacterSVG(cid, "base", 190), "layer-img") + "</div>" +
+                        '<strong style="font-family:var(--font-serif); font-size:17px; color:var(--accent-gold);">' + escapeHtml(d.name + " · " + d.title) + "</strong>" +
+                        '<div style="font-size:12px; color:var(--text-muted);">目前：' + escapeHtml(posNow ? posNow.roomName + "（" + posNow.activity + "）" : "—") + "</div>" +
+                        '<div class="boy-bars">' +
+                        '<div><div class="stat-bar-head"><span>♥ 好感</span><span>' + aff + " / " + cap + (locked ? " 🔒" : "") + "</span></div>" +
+                        '<div class="aff-track"><div class="aff-fill" style="width:' + Math.min(100, aff) + '%"></div></div></div>' +
+                        '<div><div class="stat-bar-head"><span>🩸 忠誠（捐血值）</span><span>' + loy + " / 100</span></div>" +
+                        '<div class="aff-track"><div class="loyalty-fill" style="width:' + Math.min(100, loy) + '%"></div></div></div>' +
+                        "</div>" +
+                        (locked ? '<div style="font-size:11.5px; color:#ffadb4;">突破任務：' + escapeHtml(d.breakthroughName) + "</div>" : "") +
+                        assetTag(midFile) +
+                        "</div>"
+                    );
+                }).join("");
+                bodyHtml = tabs + '<div class="boys-grid-3">' + cards + "</div>";
+            } else {
+                var cTabs = GameAffection.getAllIds().map(function (cid) {
+                    return '<button type="button" class="tab-btn' + (state.boysSchedChar === cid ? " active" : "") + '" data-bchar="' + cid + '">' + escapeHtml(GameAffection.getName(cid)) + "</button>";
+                }).join("");
+                var rows = GameSchedule.getWeeklyTable(state.boysSchedChar);
+                var wNow = GameTime.getWeekdayIndex();
+                var pNow = GameTime.getPeriodIndex();
+                var tbody = rows.map(function (r, wi) {
+                    var tds = r.slots.map(function (s, pi) {
+                        var isNow = wi === wNow && pi === pNow;
+                        return '<td class="' + (isNow ? "sched-cell-now" : "") + '"><div><strong>' + escapeHtml(s.roomName) + '</strong></div><div style="font-size:11.5px; color:var(--text-muted);">' + escapeHtml(s.activity) + (s.isSpecialCG ? " ★" : "") + "</div></td>";
+                    }).join("");
+                    return "<tr><td><strong>" + escapeHtml(r.weekday) + "</strong></td>" + tds + "</tr>";
+                }).join("");
+                bodyHtml = tabs + '<div class="tab-strip">' + cTabs + '</div><table class="sched-table"><thead><tr><th>星期</th><th>上午</th><th>下午</th><th>夜晚</th><th>深夜</th></tr></thead><tbody>' + tbody + "</tbody></table>";
+            }
+        } else if (state.modal === "shop") {
+            title = "🛒 教堂告解室商店（目前金幣：💰 " + GameCore.getGold() + " G）";
+            var shopCards = GameInteraction.shopCatalog.map(function (entry) {
+                var item = GameInteraction.getItem(entry.itemId);
+                var owned = GameCore.getItemCount(entry.itemId);
+                var canAfford = GameCore.getGold() >= entry.price;
                 return (
-                    '<button type="button" class="map-room-btn" data-room="' + rid + '">' +
-                    '<div style="font-weight:700; font-size:15px;">' + escapeHtml(r.name) + "</div>" +
-                    '<div style="font-size:12px; color:var(--text-muted);">' + escapeHtml(subNotes[rid] || "") + "</div>" +
-                    '<div class="map-char-pills">' + pills + "</div>" +
-                    "</button>"
+                    '<div class="info-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:8px;">' +
+                    "<div>" +
+                    '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                    '<strong style="color:var(--accent-gold);">' + getItemEmoji(item) + " " + escapeHtml(item.name) + "</strong>" +
+                    '<span style="font-size:12px; color:#e6c283;">' + entry.price + " G</span></div>" +
+                    '<div style="font-size:11.5px; color:var(--text-muted); margin:4px 0;">' + escapeHtml(entry.tag) + "｜持有：" + owned + "</div>" +
+                    '<div style="font-size:12.5px; line-height:1.45;">' + escapeHtml(item.desc) + "</div>" +
+                    "</div>" +
+                    '<button type="button" class="btn-gold btn-buy-item" data-buy="' + entry.itemId + '" ' + (canAfford ? "" : "disabled") + ">購買（" + entry.price + " G）</button>" +
+                    "</div>"
                 );
             }).join("");
-            bodyHtml =
-                '<p style="color:var(--text-muted); margin-top:0;">請選擇要前往的二樓房間，或留在客廳：</p>' +
-                '<div class="map-rooms-row" style="grid-template-columns: repeat(2, minmax(0, 1fr));">' + cardsHtml + "</div>" +
-                '<div style="margin-top:16px; text-align:right;">' +
-                '<button type="button" id="btn-stairs-stay">暫不上樓（留在一樓客廳）</button>' +
-                "</div>";
+            bodyHtml = '<p style="margin-top:0; font-size:13px; color:var(--text-muted);">通過小遊戲可獲得金幣與糖果獎勵；糖果可於背包無限次食用補血。</p><div class="grid-cards">' + shopCards + "</div>";
         } else if (state.modal === "map") {
-            title = "🗺️ 古堡 15 區域地圖（移動 0 AP）";
+            title = "🗺️ 古堡與周邊 19 區域地圖（移動 0 AP）";
             var currentId = GameRoom.getCurrentId();
             var positions = GameSchedule.getAllCurrentPositions();
             bodyHtml = GameRoom.getFloorLayout().map(function (fl) {
@@ -736,13 +785,8 @@
                         return '<span class="map-char-pill">' + escapeHtml(c.name) + "</span>";
                     }).join("");
                     return (
-                        '<button type="button" class="map-room-btn' +
-                        (rid === currentId ? " is-current" : "") +
-                        (unlocked ? "" : " is-locked") +
-                        '" data-room="' + rid + '">' +
-                        '<div style="font-weight:700; font-size:14px;">' +
-                        escapeHtml(r.name) + (rid === currentId ? "（目前）" : "") + (unlocked ? "" : " 🔒") +
-                        "</div>" +
+                        '<button type="button" class="map-room-btn' + (rid === currentId ? " is-current" : "") + (unlocked ? "" : " is-locked") + '" data-room="' + rid + '">' +
+                        '<div style="font-weight:700; font-size:13.5px;">' + escapeHtml(r.name) + (rid === currentId ? "（目前）" : "") + (unlocked ? "" : " 🔒") + "</div>" +
                         '<div class="map-char-pills">' + pills + "</div>" +
                         (!unlocked ? '<div style="font-size:11px; color:#e699a0;">' + escapeHtml(r.lock.reason) + "</div>" : "") +
                         "</button>"
@@ -750,88 +794,9 @@
                 }).join("");
                 return '<div class="map-floor-group"><div class="map-floor-title">' + escapeHtml(fl.floorName) + '</div><div class="map-rooms-row">' + cards + "</div></div>";
             }).join("");
-        } else if (state.modal === "bag") {
-            title = "🎒 隨身背包";
-            var list = GameCore.getInventoryList();
-            if (list.length === 0) {
-                bodyHtml = '<p style="color:var(--text-muted);">背包目前為空。可於城堡各房間點擊發光道具免費拾取，或透過小遊戲高分獎勵取得禮物。</p>';
-            } else {
-                bodyHtml = '<div class="grid-cards">' + list.map(function (entry) {
-                    var item = GameInteraction.getItem(entry.id);
-                    return (
-                        '<div class="info-card">' +
-                        '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
-                        '<strong style="color:var(--accent-gold);">' + escapeHtml(item.name) + "</strong>" +
-                        "<span>× " + entry.qty + "</span>" +
-                        "</div>" +
-                        '<div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">分類：' + escapeHtml(item.category) + "</div>" +
-                        '<div style="font-size:13px; line-height:1.5;">' + escapeHtml(item.desc) + "</div>" +
-                        '<div style="margin-top:8px;">' + assetTag(item.icon) + "</div>" +
-                        "</div>"
-                    );
-                }).join("") + "</div>";
-            }
-        } else if (state.modal === "notebook") {
-            title = "📖 好感度階段與 7 日日常週表";
-            var tabs =
-                '<div class="tab-strip">' +
-                '<button type="button" class="tab-btn' + (state.notebookTab === "affection" ? " active" : "") + '" data-ntab="affection">好感度＆階段突破總覽</button>' +
-                '<button type="button" class="tab-btn' + (state.notebookTab === "schedule" ? " active" : "") + '" data-ntab="schedule">7 日日常週表查詢</button>' +
-                "</div>";
-
-            if (state.notebookTab === "affection") {
-                var charCards = GameAffection.getAllIds().map(function (cid) {
-                    var d = GameAffection.getCharData(cid);
-                    var aff = GameAffection.get(cid);
-                    var cap = GameAffection.getCap(cid);
-                    var locked = GameAffection.isStageLocked(cid);
-                    var posNow = GameSchedule.getAllCurrentPositions().find(function (p) { return p.charId === cid; });
-                    var evts = GameInteraction.specialEvents.filter(function (e) { return e.charId === cid; }).map(function (e) {
-                        var done = GameCore.state.unlockedEvents.indexOf(e.id) !== -1;
-                        return '<div style="font-size:12px; margin-top:4px; color:' + (done ? "#84d3a7" : "var(--text-muted)") + ';">' +
-                            (done ? "✔ " : "○ ") + escapeHtml(e.title) + "（" + escapeHtml(e.conditionText) + "）</div>";
-                    }).join("");
-
-                    return (
-                        '<div class="info-card" style="margin-bottom:12px;">' +
-                        '<div style="display:flex; justify-content:space-between; align-items:center;">' +
-                        '<strong style="font-size:17px; color:var(--accent-gold);">' + escapeHtml(d.name + " · " + d.title) + "</strong>" +
-                        "<span>好感度 <strong>" + aff + " / " + cap + "</strong>（階段上限：" + d.stageCaps.join(" → ") + "）</span>" +
-                        "</div>" +
-                        '<div style="font-size:13px; color:var(--text-muted); margin:6px 0;">目前位置：' + escapeHtml(posNow ? posNow.roomName + "（" + posNow.activity + "）" : "—") + "｜偏好禮物：" + escapeHtml(d.favoriteLabel) + "</div>" +
-                        (locked ? '<div class="stage-lock-banner">🔒 突破任務：完成【' + escapeHtml(d.breakthroughName) + "】小遊戲</div>" : "") +
-                        '<div style="margin-top:8px;">' + evts + "</div>" +
-                        "</div>"
-                    );
-                }).join("");
-                bodyHtml = tabs + charCards;
-            } else {
-                var cTabs = GameAffection.getAllIds().map(function (cid) {
-                    return '<button type="button" class="tab-btn' + (state.notebookChar === cid ? " active" : "") + '" data-nchar="' + cid + '">' + escapeHtml(GameAffection.getName(cid)) + "</button>";
-                }).join("");
-                var rows = GameSchedule.getWeeklyTable(state.notebookChar);
-                var wNow = GameTime.getWeekdayIndex();
-                var pNow = GameTime.getPeriodIndex();
-                var tbody = rows.map(function (r, wi) {
-                    var tds = r.slots.map(function (s, pi) {
-                        var isNow = wi === wNow && pi === pNow;
-                        return '<td class="' + (isNow ? "sched-cell-now" : "") + '">' +
-                            "<div><strong>" + escapeHtml(s.roomName) + "</strong></div>" +
-                            '<div style="font-size:12px; color:var(--text-muted);">' + escapeHtml(s.activity) + (s.isSpecialCG ? " ★" : "") + "</div>" +
-                            "</td>";
-                    }).join("");
-                    return "<tr><td><strong>" + escapeHtml(r.weekday + " (" + r.weekdayCode + ")") + "</strong></td>" + tds + "</tr>";
-                }).join("");
-                bodyHtml =
-                    tabs +
-                    '<div class="tab-strip">' + cTabs + "</div>" +
-                    '<table class="sched-table"><thead><tr><th>星期</th><th>上午</th><th>下午</th><th>夜晚</th><th>深夜</th></tr></thead><tbody>' +
-                    tbody +
-                    "</tbody></table>";
-            }
         } else if (state.modal === "gallery") {
             var prog = GameGallery.getProgress();
-            title = "🖼️ CG 與場景演出圖鑑（已解鎖 " + prog.unlocked + " / " + prog.total + " · " + prog.percent + "%）";
+            title = "🖼️ 回想與 CG 圖鑑（已解鎖 " + prog.unlocked + " / " + prog.total + " · " + prog.percent + "%）";
             var filterBtns =
                 '<div class="tab-strip">' +
                 '<button type="button" class="tab-btn' + (state.galleryFilter === "all" ? " active" : "") + '" data-gfilter="all">全部插槽</button>' +
@@ -839,55 +804,39 @@
                 '<button type="button" class="tab-btn' + (state.galleryFilter === "move" ? " active" : "") + '" data-gfilter="move">互動演出槽</button>' +
                 "</div>";
             var items = GameGallery.getAll(state.galleryFilter === "all" ? null : state.galleryFilter);
-            var grid = '<div class="grid-cards">' + items.map(function (item) {
+            bodyHtml = filterBtns + '<div class="grid-cards">' + items.map(function (item) {
                 return (
                     '<div class="info-card gallery-card' + (item.unlocked ? "" : " is-locked") + '">' +
-                    '<div style="font-weight:700; color:' + (item.unlocked ? "var(--accent-gold)" : "var(--text-muted)") + ';">' +
-                    (item.unlocked ? "★ " : "🔒 ") + escapeHtml(item.title) +
-                    "</div>" +
+                    '<div style="font-weight:700; color:' + (item.unlocked ? "var(--accent-gold)" : "var(--text-muted)") + ';">' + (item.unlocked ? "★ " : "🔒 ") + escapeHtml(item.title) + "</div>" +
                     '<div style="font-size:12px; color:var(--text-muted); margin:6px 0;">' + escapeHtml(item.hint) + "</div>" +
-                    '<div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">' +
-                    assetTag(item.file) +
-                    (item.unlocked ? '<button type="button" class="btn-preview-cg" data-cg="' + item.id + '">檢視</button>' : "") +
-                    "</div></div>"
+                    '<div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">' + assetTag(item.file) +
+                    (item.unlocked ? '<button type="button" class="btn-preview-cg" data-cg="' + item.id + '">檢視</button>' : "") + "</div></div>"
                 );
             }).join("") + "</div>";
-            bodyHtml = filterBtns + grid;
         } else if (state.modal === "esc") {
             title = "⚙️ 系統選單：存檔／讀檔／設定（ESC）";
             var slots = GameSave.listSlots().map(function (s) {
                 var timeStr = (!s.empty && s.entry.savedAt) ? " · " + new Date(s.entry.savedAt).toLocaleString("zh-TW", { hour12: false }) : "";
-                var desc = s.empty
-                    ? "尚無存檔資料"
-                    : "DAY " + String(s.entry.summary.day).padStart(2, "0") + " · " + s.entry.summary.period + " · " + s.entry.summary.roomName + timeStr;
-                var affLine = s.empty
-                    ? ""
-                    : "男主1:" + s.entry.summary.affection.char_A + " / 男主2:" + s.entry.summary.affection.char_B + " / 男主3:" + s.entry.summary.affection.char_C;
+                var desc = s.empty ? "尚無存檔資料" : "DAY " + String(s.entry.summary.day).padStart(2, "0") + " · " + s.entry.summary.period + " · " + s.entry.summary.roomName + timeStr;
+                var affLine = s.empty ? "" : "男主1:" + s.entry.summary.affection.char_A + " / 男主2:" + s.entry.summary.affection.char_B + " / 男主3:" + s.entry.summary.affection.char_C;
                 return (
-                    '<div class="save-slot-row">' +
-                    "<div>" +
+                    '<div class="save-slot-row"><div>' +
                     '<div style="font-weight:700; color:var(--accent-gold);">' + escapeHtml(s.label) + "</div>" +
                     '<div style="font-size:12px; color:var(--text-primary);">' + escapeHtml(desc) + "</div>" +
                     (affLine ? '<div style="font-size:11px; color:var(--text-muted);">' + escapeHtml(affLine) + "</div>" : "") +
-                    "</div>" +
-                    '<div class="save-slot-actions">' +
+                    '</div><div class="save-slot-actions">' +
                     (s.slotKey !== "auto" && state.screen === "play" ? '<button type="button" class="btn-gold btn-save-slot" data-slot="' + s.slotKey + '">存檔</button>' : "") +
                     (!s.empty ? '<button type="button" class="btn-load-slot" data-slot="' + s.slotKey + '">讀取</button>' : "") +
                     (!s.empty ? '<button type="button" class="btn-del-slot" data-slot="' + s.slotKey + '">刪除</button>' : "") +
-                    "</div>" +
-                    "</div>"
+                    "</div></div>"
                 );
             }).join("");
-
             bodyHtml =
                 '<div class="save-slots-list">' + slots + "</div>" +
-                '<div class="info-card" style="margin-top:16px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">' +
-                '<label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" id="chk-asset-labels" ' + (GameCore.config.showAssetLabels ? "checked" : "") + "> 顯示預留美術檔名標籤（灰模除錯）</label>" +
-                '<label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" id="chk-ext-imgs" ' + (GameCore.config.useExternalImages ? "checked" : "") + "> 嘗試載入 img/pictures/ 外部 PNG 圖檔</label>" +
-                '<div style="display:flex; gap:8px;">' +
-                '<button type="button" id="btn-export-json">匯出存檔 JSON</button>' +
-                '<button type="button" id="btn-back-title">回到標題畫面</button>' +
-                "</div></div>";
+                '<div class="info-card" style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">' +
+                '<label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="chk-asset-labels" ' + (GameCore.config.showAssetLabels ? "checked" : "") + "> 顯示預留美術檔名</label>" +
+                '<label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="chk-ext-imgs" ' + (GameCore.config.useExternalImages ? "checked" : "") + "> 嘗試載入 img/pictures/ PNG</label>" +
+                '<div style="display:flex; gap:8px;"><button type="button" id="btn-export-json">匯出 JSON</button><button type="button" id="btn-back-title">回主畫面</button></div></div>';
         } else if (state.modal === "logs") {
             title = "📜 近期行動紀錄";
             var logs = (GameCore.state.logs || []).slice().reverse();
@@ -897,7 +846,7 @@
                     return '<div style="padding:6px 0; border-bottom:1px solid rgba(217,185,130,0.14); font-size:13px;">' + escapeHtml(line) + "</div>";
                 }).join("");
         } else if (state.modal === "minigame") {
-            return; // 由 openMinigame 自行控制
+            return;
         }
 
         el.modalTitle.textContent = title;
@@ -906,41 +855,53 @@
     }
 
     function bindModalEvents() {
-        el.modalBody.querySelectorAll(".map-room-btn").forEach(function (btn) {
+        el.modalBody.querySelectorAll("[data-bag-item]").forEach(function (btn) {
             btn.addEventListener("click", function () {
-                var targetId = btn.getAttribute("data-room");
-                var res = GameRoom.moveTo(targetId);
-                setToast(res.message);
-                if (res.ok) {
-                    state.modal = null;
-                    if (res.triggeredEvent) {
-                        state.cgEvent = res.triggeredEvent;
-                    }
-                }
-                GameUI.render();
+                state.selectedBagItem = btn.getAttribute("data-bag-item");
+                renderModal();
             });
         });
 
-        var btnStairsStay = $("btn-stairs-stay");
-        if (btnStairsStay) {
-            btnStairsStay.addEventListener("click", function () {
-                state.modal = null;
-                setToast("決定先留在一樓客廳。");
+        var useBtn = $("btn-bag-use");
+        if (useBtn) {
+            useBtn.addEventListener("click", function () {
+                var res = GameInteraction.useItem(useBtn.getAttribute("data-item"));
+                setToast(res.message);
                 GameUI.render();
             });
         }
 
-        el.modalBody.querySelectorAll("[data-ntab]").forEach(function (btn) {
+        el.modalBody.querySelectorAll("[data-btab]").forEach(function (btn) {
             btn.addEventListener("click", function () {
-                state.notebookTab = btn.getAttribute("data-ntab");
+                state.boysTab = btn.getAttribute("data-btab");
                 renderModal();
             });
         });
 
-        el.modalBody.querySelectorAll("[data-nchar]").forEach(function (btn) {
+        el.modalBody.querySelectorAll("[data-bchar]").forEach(function (btn) {
             btn.addEventListener("click", function () {
-                state.notebookChar = btn.getAttribute("data-nchar");
+                state.boysSchedChar = btn.getAttribute("data-bchar");
                 renderModal();
+            });
+        });
+
+        el.modalBody.querySelectorAll(".btn-buy-item").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var res = GameInteraction.buyItem(btn.getAttribute("data-buy"));
+                setToast(res.message);
+                GameUI.render();
+            });
+        });
+
+        el.modalBody.querySelectorAll(".map-room-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                var res = GameRoom.moveTo(btn.getAttribute("data-room"));
+                setToast(res.message);
+                if (res.ok) {
+                    state.modal = null;
+                    if (res.triggeredEvent) state.cgEvent = res.triggeredEvent;
+                }
+                GameUI.render();
             });
         });
 
@@ -978,6 +939,7 @@
                 if (res.ok) {
                     state.modal = null;
                     state.modeB = null;
+                    state.savingSummary = null;
                     state.screen = GameTime.isFinished() ? "ending" : "play";
                 }
                 GameUI.render();
@@ -998,7 +960,6 @@
                 GameUI.render();
             });
         }
-
         var chkExt = $("chk-ext-imgs");
         if (chkExt) {
             chkExt.addEventListener("change", function () {
@@ -1006,22 +967,19 @@
                 GameUI.render();
             });
         }
-
         var btnExport = $("btn-export-json");
         if (btnExport) {
             btnExport.addEventListener("click", function () {
-                var data = GameSave.exportJSON();
-                var blob = new Blob([data], { type: "application/json" });
+                var blob = new Blob([GameSave.exportJSON()], { type: "application/json" });
                 var url = URL.createObjectURL(blob);
                 var a = document.createElement("a");
                 a.href = url;
-                a.download = "vampire_castle_save.json";
+                a.download = "cherry_game_save_v1.1.json";
                 a.click();
                 setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
                 setToast("已匯出 JSON 存檔。");
             });
         }
-
         var btnTitle = $("btn-back-title");
         if (btnTitle) {
             btnTitle.addEventListener("click", function () {
@@ -1033,6 +991,7 @@
         }
     }
 
+    // 結合「好感度＋忠誠度」的第 30 天結局判定
     function renderEndingScreen() {
         if (state.screen !== "ending") {
             el.screenEnding.classList.add("hidden");
@@ -1044,61 +1003,61 @@
             return {
                 charId: cid,
                 name: GameAffection.getName(cid),
-                aff: GameAffection.get(cid)
+                aff: GameAffection.get(cid),
+                loy: GameAffection.getLoyalty(cid)
             };
-        }).sort(function (a, b) { return b.aff - a.aff; });
+        }).sort(function (a, b) {
+            return (b.aff + b.loy) - (a.aff + a.loy);
+        });
 
         var top = sorted[0];
         var evCount = (GameCore.state.unlockedEvents || []).length;
         var cgProg = GameGallery.getProgress();
-        var endingTitle = "結局｜平靜的三十日滿月";
-        var endingDesc = "三十天期限結束，妳整理好行李離開了古堡。（提高任一男主好感至 60 以上並觸發特殊事件可解鎖專屬路線結局）";
+        var endingTitle = "普通結局｜平靜的三十日滿月";
+        var endingDesc = "三十天期限結束，妳離開了古堡。（提高好感度至 60 以上並累積獻血忠誠度可解鎖專屬／守護真結局）";
 
-        if (sorted[0].aff >= 80 && sorted[1].aff >= 80) {
-            endingTitle = "真結局｜月影古堡的共主契約";
-            endingDesc = "多位男主皆對妳傾心且秘密揭曉，古堡迎來全新秩序。（正式結局劇本待填入）";
+        if (top.aff >= 80 && top.loy >= 60) {
+            endingTitle = "真結局／守護血契｜與「" + top.name + "」的永恆盟約";
+            endingDesc = top.name + "（好感 " + top.aff + "｜忠誠 " + top.loy + "）因長期的血契羈絆誓言守護妳，解開古堡最終真相。（正式結局劇本待填入）";
+        } else if (top.aff >= 60 && top.loy < 40) {
+            endingTitle = "低忠誠分岐｜「" + top.name + "」的失控執念";
+            endingDesc = "雖與 " + top.name + " 關係親近（好感 " + top.aff + "），但忠誠度不足（忠誠 " + top.loy + "），最終走向背叛／軟禁線。（正式結局劇本待填入）";
         } else if (top.aff >= 60) {
             endingTitle = "專屬結局｜與「" + top.name + "」的血色約定";
-            endingDesc = "三十日期滿之際，" + top.name + "（好感度 " + top.aff + "）向妳伸出邀請之手。（正式結局劇本待填入）";
+            endingDesc = "三十日期滿之際，" + top.name + "（好感 " + top.aff + "｜忠誠 " + top.loy + "）向妳發出留駐古堡的邀請。（正式結局劇本待填入）";
         }
 
         el.screenEnding.innerHTML =
-            '<div class="ending-card">' +
-            assetTag("sys_ending.png") +
-            '<h1 style="font-family:var(--font-serif); color:var(--accent-gold); margin:14px 0 8px;">' + escapeHtml(endingTitle) + "</h1>" +
+            '<div class="ending-card">' + assetTag("sys_ending.png") +
+            '<h1 style="font-family:var(--font-serif); color:var(--accent-gold); margin:12px 0 8px;">' + escapeHtml(endingTitle) + "</h1>" +
             '<p style="color:var(--text-primary); line-height:1.7;">' + escapeHtml(endingDesc) + "</p>" +
             '<div class="ending-stats">' +
-            '<div class="info-card"><strong>男主 1 好感</strong><div style="font-size:22px; color:var(--accent-gold); margin-top:4px;">' + GameAffection.get("char_A") + "</div></div>" +
-            '<div class="info-card"><strong>男主 2 好感</strong><div style="font-size:22px; color:var(--accent-gold); margin-top:4px;">' + GameAffection.get("char_B") + "</div></div>" +
-            '<div class="info-card"><strong>男主 3 好感</strong><div style="font-size:22px; color:var(--accent-gold); margin-top:4px;">' + GameAffection.get("char_C") + "</div></div>" +
-            '<div class="info-card"><strong>特殊事件</strong><div style="font-size:18px; margin-top:4px;">' + evCount + " / 9</div></div>" +
-            '<div class="info-card"><strong>CG 圖鑑</strong><div style="font-size:18px; margin-top:4px;">' + cgProg.unlocked + " / " + cgProg.total + "</div></div>" +
-            '<div class="info-card"><strong>小遊戲通關</strong><div style="font-size:18px; margin-top:4px;">' + (GameCore.state.stats.minigamesCleared || 0) + " 次</div></div>" +
+            '<div class="info-card"><strong>男主 1</strong><div>好感 ' + GameAffection.get("char_A") + " · 忠誠 " + GameAffection.getLoyalty("char_A") + "</div></div>" +
+            '<div class="info-card"><strong>男主 2</strong><div>好感 ' + GameAffection.get("char_B") + " · 忠誠 " + GameAffection.getLoyalty("char_B") + "</div></div>" +
+            '<div class="info-card"><strong>男主 3</strong><div>好感 ' + GameAffection.get("char_C") + " · 忠誠 " + GameAffection.getLoyalty("char_C") + "</div></div>" +
+            '<div class="info-card"><strong>特殊事件</strong><div>' + evCount + " / 9</div></div>" +
+            '<div class="info-card"><strong>CG 圖鑑</strong><div>' + cgProg.unlocked + " / " + cgProg.total + "</div></div>" +
+            '<div class="info-card"><strong>昏倒／糖果</strong><div>昏倒 ' + (GameCore.state.stats.faintCount || 0) + " 次 · 糖果 " + (GameCore.state.stats.candiesEaten || 0) + " 顆</div></div>" +
             "</div>" +
             '<div style="display:flex; justify-content:center; gap:12px;">' +
             '<button type="button" class="btn-gold" id="end-new-game">重新開始三十日</button>' +
-            '<button type="button" id="end-gallery">瀏覽 CG 圖鑑</button>' +
+            '<button type="button" id="end-gallery">瀏覽回想圖鑑</button>' +
             '<button type="button" id="end-load">讀取存檔</button>' +
             "</div></div>";
 
         $("end-new-game").addEventListener("click", GameUI.startNewGame);
-        $("end-gallery").addEventListener("click", function () {
-            state.modal = "gallery";
-            renderModal();
-        });
-        $("end-load").addEventListener("click", function () {
-            state.modal = "esc";
-            renderModal();
-        });
+        $("end-gallery").addEventListener("click", function () { state.modal = "gallery"; renderModal(); });
+        $("end-load").addEventListener("click", function () { state.modal = "esc"; renderModal(); });
     }
 
     GameUI.startNewGame = function () {
         GameCore.reset();
         state.modeB = null;
         state.cgEvent = null;
+        state.savingSummary = null;
         state.modal = null;
         state.screen = "play";
-        setToast("第 1 天開始：目前位於一樓「客廳」。可走「樓梯」前往二樓樓梯口、「出門」前往城堡門口，或左右探索一樓。");
+        setToast("第 1 天開始：目前位於「1F 客廳」。背包已附 1 顆糖果，點擊四向門檻或左上角開啟背包與男主狀態。");
         GameUI.render();
     };
 
@@ -1109,7 +1068,7 @@
         state.modeB = {
             charId: cid,
             expression: "base",
-            dialogue: "「" + charData.name + " 正在此處。請選擇要進行的互動。」（立繪互動模式佔位）",
+            dialogue: "「" + charData.name + " 正在此處。請選擇要進行的互動。」（立繪對話模式 04_talk）",
             giftOpen: false,
             selectedGroupIdx: 0,
             selectedPosIdx: 0
@@ -1127,46 +1086,31 @@
     };
 
     GameUI.doWaitPeriod = function () {
-        if (GameTime.isFinished()) {
-            return;
-        }
+        if (GameTime.isFinished()) return;
         var res = GameTime.nextPeriod();
         if (res === "forcedSleep") {
-            setToast("深夜結束進入強制睡眠，隔天體力恢復為 50 AP，已回到女主房間。");
+            state.savingSummary = GameCore.state.lastSleepSummary;
+            setToast("深夜結束進入強制睡眠，隔天體力恢復為 50 AP。");
         } else if (res === "finished") {
-            state.screen = "ending";
-            setToast("30 天期限已結束！");
+            state.savingSummary = GameCore.state.lastSleepSummary;
         } else {
             setToast("消磨了一段時間，目前進入「" + GameTime.getPeriod() + "」。");
             var evt = GameInteraction.checkAutoEvents(GameRoom.getCurrentId());
-            if (evt) {
-                state.cgEvent = evt;
-            }
-        }
-        if (GameTime.isFinished()) {
-            state.screen = "ending";
+            if (evt) state.cgEvent = evt;
         }
         GameUI.render();
     };
 
     GameUI.doSleep = function () {
-        if (GameTime.isFinished()) {
-            return;
-        }
+        if (GameTime.isFinished()) return;
         if (GameRoom.getCurrentId() !== "room_mc") {
             var moveRes = GameRoom.moveTo("room_mc");
-            setToast(moveRes.ok ? "已回到女主房間，再點擊一次「就寢睡覺」即可結束本日。" : moveRes.message);
+            setToast(moveRes.ok ? "已回到二樓「女主房」，再點擊一次「就寢睡覺」即可結束本日。" : moveRes.message);
             GameUI.render();
             return;
         }
-        var ok = GameAP.sleepNow();
-        if (ok) {
-            if (GameTime.isFinished()) {
-                state.screen = "ending";
-                setToast("第 30 天結束，進入結局結算！");
-            } else {
-                setToast("就寢完畢，迎來第 " + GameTime.getDay() + " 天上午（AP 恢復為 " + GameAP.getAP() + "）。");
-            }
+        if (GameAP.sleepNow()) {
+            state.savingSummary = GameCore.state.lastSleepSummary;
         }
         GameUI.render();
     };
@@ -1182,19 +1126,19 @@
         el.modalBackdrop.classList.remove("hidden");
         el.modalTitle.textContent = "✦ 突破小遊戲：" + check.config.name + "（-" + check.config.cost + " AP）";
         el.modalBody.innerHTML =
-            '<div style="display:flex; justify-content:space-between; font-size:13px; color:var(--text-muted); margin-bottom:10px;">' +
-            "<span>通關條件：" + escapeHtml(check.config.passLabel) + "｜" + escapeHtml(check.config.highScoreLabel) + "</span>" +
+            '<div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">' +
+            "<span>通關：" + escapeHtml(check.config.passLabel) + "（獎 🍬 糖果＋金幣）</span>" +
             "<span>操作：" + escapeHtml(check.config.controlsHint) + "</span>" +
-            "</div>" +
-            '<div id="mg-host-container"></div>';
+            '</div><div id="mg-host-container"></div>';
 
-        var host = $("mg-host-container");
-        GameMinigame.launch(gameId, host, function (summary) {
+        GameMinigame.launch(gameId, $("mg-host-container"), function (summary) {
             state.modal = null;
             if (summary && summary.apMessage) {
                 setToast(summary.name + "結束：" + summary.scoreSummary + "。" + summary.apMessage);
             }
-            if (GameTime.isFinished()) {
+            if (GameCore.state.lastSleepSummary && GameCore.state.lastSleepSummary.newDay === GameTime.getDay() && GameTime.getPeriodIndex() === 0 && summary && summary.apMessage.indexOf("強制睡眠") !== -1) {
+                state.savingSummary = GameCore.state.lastSleepSummary;
+            } else if (GameTime.isFinished()) {
                 state.screen = "ending";
             }
             GameUI.render();
@@ -1206,16 +1150,24 @@
             el.screenTitle.classList.remove("hidden");
             el.screenEnding.classList.add("hidden");
             el.overlayModeB.classList.add("hidden");
-            var btnCont = $("btn-title-continue");
-            if (btnCont) {
-                btnCont.disabled = !GameSave.hasAnySave();
-            }
+            el.overlaySaving.classList.add("hidden");
             renderCGEventOverlay();
             renderModal();
             return;
         }
 
         el.screenTitle.classList.add("hidden");
+
+        if (state.savingSummary) {
+            renderHUD();
+            renderModeA();
+            el.overlayModeB.classList.add("hidden");
+            renderSavingOverlay();
+            renderCGEventOverlay();
+            renderModal();
+            return;
+        }
+        el.overlaySaving.classList.add("hidden");
 
         if (GameTime.isFinished() || state.screen === "ending") {
             state.screen = "ending";
@@ -1240,36 +1192,35 @@
         el.layerLight = $("layer-light");
         el.layerEntities = $("layer-entities");
         el.layerFg = $("layer-fg");
-        el.hudTime = $("hud-time");
+        el.hudRoomFloor = $("hud-room-floor");
+        el.hudRoomName = $("hud-room-name");
         el.hudApText = $("hud-ap-text");
         el.hudApFill = $("hud-ap-fill");
-        el.hudRoom = $("hud-room");
+        el.hudBloodText = $("hud-blood-text");
+        el.hudBloodFill = $("hud-blood-fill");
+        el.hudBloodTrack = $("hud-blood-track");
+        el.mcAvatarFrame = $("mc-avatar-frame");
+        el.mcStatusLabel = $("mc-status-label");
+        el.hudGoldText = $("hud-gold-text");
+        el.hudDateBar = $("hud-date-bar");
+        el.hudTimePeriod = $("hud-time-period");
+        el.hudTimeRange = $("hud-time-range");
         el.btnSleep = $("btn-hud-sleep");
         el.bgAssetBadge = $("bg-asset-badge");
-        el.roomDescCard = $("room-desc-card");
         el.navContainer = $("nav-arrows-container");
         el.toastText = $("toast-text");
         el.screenTitle = $("screen-title");
         el.screenEnding = $("screen-ending");
         el.overlayModeB = $("overlay-mode-b");
         el.overlayCG = $("overlay-cg-event");
+        el.overlaySaving = $("overlay-saving");
         el.modalBackdrop = $("modal-backdrop");
         el.modalTitle = $("modal-title");
         el.modalBody = $("modal-body");
 
-        // 標題按鈕
+        // 00_start.png buttons
         $("btn-title-new").addEventListener("click", GameUI.startNewGame);
-        $("btn-title-continue").addEventListener("click", function () {
-            var latest = GameSave.getLatestSlotKey();
-            if (latest) {
-                var res = GameSave.load(latest);
-                if (res.ok) {
-                    state.screen = GameTime.isFinished() ? "ending" : "play";
-                    setToast(res.message);
-                    GameUI.render();
-                    return;
-                }
-            }
+        $("btn-title-load").addEventListener("click", function () {
             state.modal = "esc";
             GameUI.render();
         });
@@ -1277,46 +1228,30 @@
             state.modal = "gallery";
             GameUI.render();
         });
+        $("btn-title-exit").addEventListener("click", function () {
+            setToast("網頁版請直接關閉分頁即可結束遊戲。");
+            window.close();
+        });
 
-        // 頂部 HUD 按鈕
-        $("btn-hud-map").addEventListener("click", function () {
-            state.modal = "map";
-            GameUI.render();
-        });
-        $("btn-hud-bag").addEventListener("click", function () {
-            state.modal = "bag";
-            GameUI.render();
-        });
-        $("btn-hud-notebook").addEventListener("click", function () {
-            state.modal = "notebook";
-            GameUI.render();
-        });
-        $("btn-hud-gallery").addEventListener("click", function () {
-            state.modal = "gallery";
-            GameUI.render();
-        });
+        // 01_main.png HUD buttons
+        $("btn-hud-bag").addEventListener("click", function () { state.modal = "bag"; GameUI.render(); });
+        $("btn-hud-boys").addEventListener("click", function () { state.modal = "boys"; GameUI.render(); });
+        $("btn-hud-map").addEventListener("click", function () { state.modal = "map"; GameUI.render(); });
+        $("btn-hud-gallery").addEventListener("click", function () { state.modal = "gallery"; GameUI.render(); });
         $("btn-hud-wait").addEventListener("click", GameUI.doWaitPeriod);
         $("btn-hud-sleep").addEventListener("click", GameUI.doSleep);
-        $("btn-hud-esc").addEventListener("click", function () {
-            state.modal = "esc";
-            GameUI.render();
-        });
-        $("toast-log-btn").addEventListener("click", function () {
-            state.modal = "logs";
-            GameUI.render();
-        });
+        $("btn-hud-esc").addEventListener("click", function () { state.modal = "esc"; GameUI.render(); });
+        $("toast-log-btn").addEventListener("click", function () { state.modal = "logs"; GameUI.render(); });
         $("btn-modal-close").addEventListener("click", function () {
             GameMinigame.stopActive();
             state.modal = null;
             GameUI.render();
         });
 
-        // ESC 快捷鍵（隨時關閉視窗或開啟存讀檔選單）
         window.addEventListener("keydown", function (ev) {
-            if (ev.key !== "Escape") {
-                return;
-            }
+            if (ev.key !== "Escape") return;
             ev.preventDefault();
+            if (state.savingSummary) return;
             if (state.modal) {
                 GameMinigame.stopActive();
                 state.modal = null;
@@ -1342,5 +1277,5 @@
         document.addEventListener("DOMContentLoaded", GameUI.init);
     }
 
-    console.log("Game UI V1.0 載入成功！");
+    console.log("Game UI V1.1 載入成功！");
 })();

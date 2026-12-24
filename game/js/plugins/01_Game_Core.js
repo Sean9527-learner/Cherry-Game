@@ -1,10 +1,10 @@
 /*:
- * @plugindesc 共用核心功能 V1.0
+ * @plugindesc 共用核心功能 V1.1
  * @author Developer
  *
  * @help
- * 1. 遊戲初始化與版本管理
- * 2. 管理共用遊戲資料（相容獨立網頁版與 RPG Maker MV）
+ * 1. 遊戲初始化與版本管理（V1.1：納入 19 區地圖、女主血條、男主忠誠度與商店金幣）
+ * 2. 管理共用遊戲資料（相容獨立網頁版與 RPG Maker MV，向下相容 V1.0 存檔）
  * 3. 提供 ID 正規化、背包操作、事件監聽與記錄功能
  */
 
@@ -14,7 +14,7 @@
     var GameCore = {};
     window.GameCore = GameCore;
 
-    GameCore.version = "1.0.0";
+    GameCore.version = "1.1.0";
     // 若已載入 tools/export_design_docs.py 產出之 js/data/design_data.js，掛載供各插件查閱
     GameCore.designData = window.GameDesignData || null;
 
@@ -24,7 +24,11 @@
         height: 720,
         maxDays: 30,
         maxAP: 100,
+        maxBlood: 100,
+        lowBloodThreshold: 20,
         maxAffection: 100,
+        maxLoyalty: 100,
+        startingGold: 100,
         periods: ["上午", "下午", "夜晚", "深夜"],
         periodKeys: ["morning", "afternoon", "evening", "midnight"],
         periodTimeRanges: [
@@ -51,33 +55,35 @@
     var ROOM_ID_MAP = {
         bedroom: "room_mc",
         living_room: "living_room",
+        room_charC: "room_charC",
+        kitchen: "kitchen",
         bathroom: "bathroom",
+        stairs_2f: "stairs_2f",
+        room_charB: "room_charB",
         lab: "lab",
         lab_secret: "lab_secret",
-        kitchen: "kitchen",
+        hallway_2f: "hallway_2f",
         room_mc: "room_mc",
         room_charA: "room_charA",
-        room_charB: "room_charB",
-        room_charC: "room_charC",
         balcony: "balcony",
-        stairs_2f: "stairs_2f",
+        attic_3f: "attic_3f",
         castle_gate: "castle_gate",
         garden: "garden",
+        church: "church",
+        confessional: "confessional",
         basement_entrance: "basement_entrance",
         basement: "basement"
     };
 
-    // 角色代號正規化（相容舊版 male01~03 與企劃表 char_A~C）
     GameCore.normalizeCharId = function (id) {
         return CHAR_ID_MAP[id] || id;
     };
 
-    // 房間代號正規化（相容舊版 bedroom 與企劃表 room_mc）
     GameCore.normalizeRoomId = function (id) {
         return ROOM_ID_MAP[id] || id;
     };
 
-    function attachAffectionAliases(affectionObj) {
+    function attachCharAliases(obj) {
         var pairs = [
             ["male01", "char_A"],
             ["male02", "char_B"],
@@ -86,8 +92,8 @@
         pairs.forEach(function (pair) {
             var alias = pair[0];
             var target = pair[1];
-            if (!Object.prototype.hasOwnProperty.call(affectionObj, alias)) {
-                Object.defineProperty(affectionObj, alias, {
+            if (!Object.prototype.hasOwnProperty.call(obj, alias)) {
+                Object.defineProperty(obj, alias, {
                     enumerable: false,
                     configurable: true,
                     get: function () {
@@ -99,12 +105,17 @@
                 });
             }
         });
-        return affectionObj;
+        return obj;
     }
 
-    // 建立初始遊戲資料（第 1 天開局位於一樓客廳；第 2 天起睡醒於女主房間 room_mc）
+    // 建立初始遊戲資料（第 1 天開局位於 1F 客廳；第 2 天起睡醒於女主房 room_mc）
     GameCore.createState = function () {
-        var affection = attachAffectionAliases({
+        var affection = attachCharAliases({
+            char_A: 0,
+            char_B: 0,
+            char_C: 0
+        });
+        var loyalty = attachCharAliases({
             char_A: 0,
             char_B: 0,
             char_C: 0
@@ -114,8 +125,11 @@
             day: 1,
             period: 0,
             ap: 100,
+            blood: 100,
+            gold: GameCore.config.startingGold,
             room: "living_room",
             affection: affection,
+            loyalty: loyalty,
             affectionStage: {
                 char_A: 0,
                 char_B: 0,
@@ -129,20 +143,25 @@
                 day: 1,
                 picked: {}
             },
-            inventory: {},
+            inventory: {
+                item_candy: 1
+            },
             unlockedEvents: [],
             unlockedCG: [],
+            lastSleepSummary: null,
             stats: {
                 giftsGiven: 0,
                 minigamesCleared: 0,
                 bloodGiven: 0,
-                talksCount: 0
+                talksCount: 0,
+                candiesEaten: 0,
+                faintCount: 0
             },
             logs: []
         };
     };
 
-    // 補全存檔反序列化後可能缺少的欄位與別名
+    // 補全存檔反序列化後可能缺少的欄位與別名（向下相容 V1.0 存檔）
     GameCore.normalizeState = function (raw) {
         var base = GameCore.createState();
         if (!raw || typeof raw !== "object") {
@@ -152,12 +171,22 @@
         base.day = Number.isFinite(raw.day) ? raw.day : 1;
         base.period = Number.isFinite(raw.period) ? raw.period : 0;
         base.ap = Number.isFinite(raw.ap) ? raw.ap : 100;
+        base.blood = Number.isFinite(raw.blood)
+            ? Math.max(0, Math.min(GameCore.config.maxBlood, raw.blood))
+            : 100;
+        base.gold = Number.isFinite(raw.gold) ? Math.max(0, raw.gold) : GameCore.config.startingGold;
         base.room = GameCore.normalizeRoomId(raw.room || "living_room");
 
         if (raw.affection && typeof raw.affection === "object") {
             base.affection.char_A = Number(raw.affection.char_A ?? raw.affection.male01 ?? 0) || 0;
             base.affection.char_B = Number(raw.affection.char_B ?? raw.affection.male02 ?? 0) || 0;
             base.affection.char_C = Number(raw.affection.char_C ?? raw.affection.male03 ?? 0) || 0;
+        }
+
+        if (raw.loyalty && typeof raw.loyalty === "object") {
+            base.loyalty.char_A = Number(raw.loyalty.char_A ?? raw.loyalty.male01 ?? 0) || 0;
+            base.loyalty.char_B = Number(raw.loyalty.char_B ?? raw.loyalty.male02 ?? 0) || 0;
+            base.loyalty.char_C = Number(raw.loyalty.char_C ?? raw.loyalty.male03 ?? 0) || 0;
         }
 
         if (raw.affectionStage && typeof raw.affectionStage === "object") {
@@ -180,6 +209,7 @@
             };
         }
 
+        base.inventory = {};
         if (Array.isArray(raw.inventory)) {
             raw.inventory.forEach(function (entry) {
                 if (typeof entry === "string") {
@@ -202,6 +232,9 @@
         }
         if (Array.isArray(raw.unlockedCG)) {
             base.unlockedCG = raw.unlockedCG.slice();
+        }
+        if (raw.lastSleepSummary && typeof raw.lastSleepSummary === "object") {
+            base.lastSleepSummary = Object.assign({}, raw.lastSleepSummary);
         }
         if (raw.stats && typeof raw.stats === "object") {
             base.stats = Object.assign(base.stats, raw.stats);
@@ -249,6 +282,31 @@
                 console.error("GameCore listener error [" + eventName + "]:", err);
             }
         });
+    };
+
+    // 金幣操作工具（供告解室商店與小遊戲獎勵使用）
+    GameCore.getGold = function () {
+        return GameCore.state.gold || 0;
+    };
+
+    GameCore.addGold = function (amount) {
+        var val = Number(amount);
+        if (!Number.isFinite(val) || val <= 0) {
+            return false;
+        }
+        GameCore.state.gold = (GameCore.state.gold || 0) + Math.floor(val);
+        GameCore.emit("stateChanged", { reason: "addGold", amount: val });
+        return true;
+    };
+
+    GameCore.spendGold = function (amount) {
+        var val = Number(amount);
+        if (!Number.isFinite(val) || val < 0 || GameCore.getGold() < val) {
+            return false;
+        }
+        GameCore.state.gold -= Math.floor(val);
+        GameCore.emit("stateChanged", { reason: "spendGold", amount: val });
+        return true;
     };
 
     // 背包操作工具
@@ -312,22 +370,19 @@
         return GameCore.config.periods[GameCore.state.period];
     };
 
-    // 初始化遊戲資料
     GameCore.state = GameCore.createState();
 
-    // 重設遊戲資料
     GameCore.reset = function () {
         GameCore.state = GameCore.createState();
         GameCore.emit("stateReset", GameCore.state);
         GameCore.emit("stateChanged", { reason: "reset" });
     };
 
-    // 從反序列化資料還原狀態
     GameCore.loadState = function (rawState) {
         GameCore.state = GameCore.normalizeState(rawState);
         GameCore.emit("stateLoaded", GameCore.state);
         GameCore.emit("stateChanged", { reason: "load" });
     };
 
-    console.log("Game Core V1.0.0 載入成功！");
+    console.log("Game Core V1.1.0 載入成功！");
 })();

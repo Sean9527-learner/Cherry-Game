@@ -3,75 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>遊戲核心系統測試 V1.0</title>
+    <title>遊戲核心系統測試 V1.1</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23181315'/><text x='32' y='44' font-size='36' text-anchor='middle' fill='%23d9b982'>✦</text></svg>">
     <style>
-        body {
-            background: #1a1517;
-            color: #efe6d8;
-            font-family: sans-serif;
-            padding: 28px;
-            line-height: 1.5;
-        }
-        pre {
-            background: #261f22;
-            padding: 16px;
-            border-radius: 8px;
-            white-space: pre-wrap;
-            border: 1px solid rgba(217, 185, 130, 0.25);
-        }
-        button {
-            padding: 10px 16px;
-            margin: 4px;
-            border: 1px solid rgba(217, 185, 130, 0.35);
-            border-radius: 6px;
-            background: #33292c;
-            color: #efe6d8;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        button:hover:not(:disabled) {
-            background: #47393d;
-        }
-        button:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-        button.selected {
-            background: #8c3b46;
-            border-color: #d9b982;
-        }
-        #time {
-            font-size: 24px;
-            color: #d9b982;
-            margin: 8px 0;
-        }
-        .barBackground {
-            width: 100%;
-            max-width: 480px;
-            height: 18px;
-            background: #2d2427;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-        .bar {
-            height: 100%;
-            transition: width 0.25s;
-        }
+        body { background: #1a1517; color: #efe6d8; font-family: sans-serif; padding: 28px; line-height: 1.5; }
+        pre { background: #261f22; padding: 16px; border-radius: 8px; white-space: pre-wrap; border: 1px solid rgba(217, 185, 130, 0.25); }
+        button { padding: 9px 14px; margin: 4px; border: 1px solid rgba(217, 185, 130, 0.35); border-radius: 6px; background: #33292c; color: #efe6d8; cursor: pointer; font-size: 13.5px; }
+        button:hover:not(:disabled) { background: #47393d; }
+        button:disabled { opacity: 0.4; cursor: not-allowed; }
+        button.selected { background: #8c3b46; border-color: #d9b982; }
+        #time { font-size: 22px; color: #d9b982; margin: 8px 0; }
+        .barBackground { width: 100%; max-width: 480px; height: 16px; background: #2d2427; border-radius: 6px; overflow: hidden; margin-bottom: 6px; }
+        .bar { height: 100%; transition: width 0.25s; }
         #apBar { background: #5ea37d; }
+        #bloodBar { background: #c93b49; }
         .affectionBar { background: #b54d5a; }
+        .loyaltyBar { background: #d49b4b; }
         #message { color: #d9b982; min-height: 22px; font-weight: 600; }
-        hr { border: 0; border-top: 1px solid #44373a; margin: 20px 0; }
+        hr { border: 0; border-top: 1px solid #44373a; margin: 18px 0; }
     </style>
 </head>
 <body>
-    <h1>遊戲全系統開發測試面板 V1.0（01~11 插件）</h1>
+    <h1>遊戲全系統開發測試面板 V1.1（19 區・血條・忠誠度・糖果商店）</h1>
     <p>
         <a href="index.html" style="color:#d9b982;">→ 前往 1280×720 完整可玩灰模版 (index.html)</a>
         ｜<a href="web_play.html" style="color:#d9b982;">獨立網頁備用入口 (web_play.html)</a>
     </p>
 
-    <h2>日期、時間與房間狀態</h2>
+    <h2>日期、時間與 19 區房間狀態</h2>
     <p id="time"></p>
     <p id="roomStatus"></p>
     <button class="gameAction" onclick="nextPeriod()">消磨時間</button>
@@ -80,21 +39,31 @@
 
     <hr>
 
-    <h2>AP 體力系統</h2>
+    <h2>AP 體力、女主血條與糖果商店</h2>
     <p id="apText"></p>
     <div class="barBackground"><div id="apBar" class="bar"></div></div>
+    <p id="bloodText"></p>
+    <div class="barBackground"><div id="bloodBar" class="bar"></div></div>
+    <p id="goldCandyText"></p>
+    <button class="gameAction" onclick="eatCandy()">🍬 吃糖果 (+15 血 / 0 AP)</button>
+    <button class="gameAction" onclick="buyCandy()">🛒 告解室買糖果 (30 G)</button>
+    <button class="gameAction" onclick="testBlood(-20)">測試扣血 -20（可測貧血昏倒）</button>
+    <button class="gameAction" onclick="testBlood(20)">測試補血 +20</button>
 
     <hr>
 
-    <h2>三位男主好感度與階段鎖</h2>
+    <h2>三位男主：好感度（階段鎖）與忠誠度（捐血值）</h2>
     <p id="affectionText1"></p>
     <div class="barBackground"><div id="affectionBar1" class="bar affectionBar"></div></div>
+    <div class="barBackground"><div id="loyaltyBar1" class="bar loyaltyBar"></div></div>
     <p id="affectionText2"></p>
     <div class="barBackground"><div id="affectionBar2" class="bar affectionBar"></div></div>
+    <div class="barBackground"><div id="loyaltyBar2" class="bar loyaltyBar"></div></div>
     <p id="affectionText3"></p>
     <div class="barBackground"><div id="affectionBar3" class="bar affectionBar"></div></div>
+    <div class="barBackground"><div id="loyaltyBar3" class="bar loyaltyBar"></div></div>
 
-    <div style="margin-top:12px;">
+    <div style="margin-top:10px;">
         <button id="char_A" onclick="selectCharacter('char_A')">男主 1 (char_A)</button>
         <button id="char_B" onclick="selectCharacter('char_B')">男主 2 (char_B)</button>
         <button id="char_C" onclick="selectCharacter('char_C')">男主 3 (char_C)</button>
@@ -102,16 +71,16 @@
     <p id="selectedCharacter"></p>
     <p id="interactionStatus"></p>
 
-    <button class="gameAction" onclick="interact('talk')">聊天 -15 AP（每日限1次）</button>
-    <button class="gameAction" onclick="interact('gift')">普通禮物 -10 AP（每日送禮限1次）</button>
-    <button class="gameAction" onclick="interact('favoriteGift')">偏好禮物 -10 AP（每日送禮限1次）</button>
-    <button class="gameAction" onclick="interact('blood')">獻血 -20 AP（門檻5／每日限1次）</button>
+    <button class="gameAction" onclick="interact('talk')">聊天 -15 AP</button>
+    <button class="gameAction" onclick="interact('gift')">普通禮物 -10 AP</button>
+    <button class="gameAction" onclick="interact('favoriteGift')">偏好禮物 -10 AP</button>
+    <button class="gameAction" onclick="interact('blood')">🩸 獻血 -20 AP / -20 血 / +忠誠</button>
     <button class="gameAction" onclick="interact('intimate')">親密互動 -30 AP</button>
-    <button class="gameAction" onclick="interact('intimateAdv')">進階親密互動 -30 AP</button>
+    <button class="gameAction" onclick="interact('intimateAdv')">進階親密 -30 AP</button>
 
     <hr>
 
-    <h2>小遊戲測試（突破階段鎖）</h2>
+    <h2>小遊戲測試（突破階段鎖＋糖果與金幣）</h2>
     <button class="gameAction" onclick="clearMinigame('laundry')">測試通過衣物分類 -10 AP</button>
     <button class="gameAction" onclick="clearMinigame('cards')">測試通過花園翻牌 -10 AP</button>
     <button class="gameAction" onclick="clearMinigame('baking')">測試通過烤蛋糕 -10 AP</button>
@@ -122,7 +91,7 @@
     <p id="message">等待操作。</p>
     <button class="gameAction" onclick="recoverAP()">恢復 +20 AP</button>
     <button class="gameAction" onclick="testAffection(10)">好感度 +10</button>
-    <button class="gameAction" onclick="testAffection(-10)">好感度 -10</button>
+    <button class="gameAction" onclick="testLoyalty(15)">忠誠度 +15</button>
     <button onclick="saveTest()">快速存檔 (欄位1)</button>
     <button onclick="loadTest()">快速讀檔 (欄位1)</button>
     <button onclick="resetGame()">重設遊戲</button>
@@ -153,13 +122,12 @@
             document.getElementById("roomStatus").textContent =
                 "目前位置：" + room.name + " [" + room.id + "]（" + room.floor + "）｜在場男主：" + (charsHere.length ? charsHere.join("、") : "無");
 
-            var roomBtnsHtml = GameRoom.getAll().map(function (r) {
+            document.getElementById("roomButtons").innerHTML = GameRoom.getAll().map(function (r) {
                 var unlocked = GameRoom.isUnlocked(r.id);
                 var cls = "gameAction" + (r.id === room.id ? " selected" : "");
                 return '<button class="' + cls + '" onclick="moveRoom(\'' + r.id + '\')">' +
                     r.floorKey + " " + r.name + (unlocked ? "" : " 🔒") + "</button>";
             }).join("");
-            document.getElementById("roomButtons").innerHTML = roomBtnsHtml;
 
             document.getElementById("apText").textContent = "AP：" + GameAP.getDisplayText();
             var pct = GameAP.getAP() / GameAP.getMaxAP() * 100;
@@ -167,13 +135,21 @@
             bar.style.width = pct + "%";
             bar.style.background = pct <= 20 ? "#c45258" : pct <= 50 ? "#cfa048" : "#5ea37d";
 
+            document.getElementById("bloodText").textContent =
+                "🩸 女主血量：" + GameAP.getBloodDisplayText() + (GameAP.isLowBlood() ? " ⚠️ 低血量警戒" : "");
+            document.getElementById("bloodBar").style.width = (GameAP.getBlood() / GameAP.getMaxBlood() * 100) + "%";
+            document.getElementById("goldCandyText").textContent =
+                "💰 金幣：" + GameCore.getGold() + " G｜🍬 糖果庫存：" + GameCore.getItemCount("item_candy") + " 顆";
+
             ["char_A", "char_B", "char_C"].forEach(function (id, idx) {
                 var val = GameAffection.get(id);
                 var cap = GameAffection.getCap(id);
+                var loy = GameAffection.getLoyalty(id);
                 var locked = GameAffection.isStageLocked(id) ? " 🔒待突破" : "";
                 document.getElementById("affectionText" + (idx + 1)).textContent =
-                    GameAffection.getName(id) + "：" + val + " / " + cap + "（總上限 100）" + locked;
+                    GameAffection.getName(id) + " — 好感：" + val + " / " + cap + locked + "｜忠誠：" + loy + " / 100";
                 document.getElementById("affectionBar" + (idx + 1)).style.width = val + "%";
+                document.getElementById("loyaltyBar" + (idx + 1)).style.width = loy + "%";
                 document.getElementById(id).classList.toggle("selected", id === selectedCharacter);
             });
 
@@ -189,9 +165,7 @@
                 "親密(門檻" + intReq + ") " + (aff >= intReq ? "已解鎖" : "未解鎖") + "｜" +
                 "進階親密(門檻" + advReq + ") " + (aff >= advReq ? "已解鎖" : "未解鎖");
 
-            document.querySelectorAll(".gameAction").forEach(function (btn) {
-                btn.disabled = GameTime.isFinished();
-            });
+            document.querySelectorAll(".gameAction").forEach(function (btn) { btn.disabled = GameTime.isFinished(); });
             document.getElementById("result").textContent = JSON.stringify(GameCore.state, null, 2);
         }
 
@@ -205,25 +179,35 @@
         }
         function goToSleep() {
             if (GameAP.sleepNow()) {
-                showMessage(GameTime.isFinished() ? "遊戲期限已結束。" : "休息完畢，AP：" + GameAP.getAP());
+                var s = GameCore.state.lastSleepSummary;
+                showMessage(s ? s.narrative + "（AP " + s.apRestored + "｜血量 " + s.bloodAfter + "）" : "休息完畢。");
             } else {
-                showMessage("請先移動到女主房間 (room_mc)。");
+                showMessage("請先移動到女主房 (room_mc)。");
             }
             updateDisplay();
         }
         function moveRoom(id) { showMessage(GameRoom.moveTo(id).message); updateDisplay(); }
+        function eatCandy() { showMessage(GameInteraction.useItem("item_candy").message); updateDisplay(); }
+        function buyCandy() { showMessage(GameInteraction.buyItem("item_candy").message); updateDisplay(); }
+        function testBlood(delta) {
+            if (delta < 0) {
+                var r = GameAP.spendBlood(-delta);
+                showMessage(r.fainted ? "⚠️ 血量歸零觸發貧血昏倒！強制回房跳至隔天（AP 40 / 血量 30）。" : "血量扣除 " + (-delta) + "，目前 " + GameAP.getBloodDisplayText());
+            } else {
+                var g = GameAP.recoverBlood(delta);
+                showMessage("血量回復 +" + g + "，目前 " + GameAP.getBloodDisplayText());
+            }
+            updateDisplay();
+        }
         function clearMinigame(id) {
             var metrics = id === "laundry" ? { correct: 9, total: 10 } : id === "cards" ? { matchedPairs: 6, timeLeft: 12 } : { hits: 3, perfects: 2, score: 275 };
             var res = GameMinigame.complete(id, metrics);
-            showMessage(res.ok ? res.name + "：" + res.scoreSummary + "。" + res.apMessage : res.message);
+            showMessage(res.ok ? res.name + "：" + res.scoreSummary + "（🍬+1 / 💰+" + res.goldAwarded + "G）。" + res.apMessage : res.message);
             updateDisplay();
         }
         function recoverAP() { showMessage(GameAP.recover(20) ? "體力恢復 +20。" : "目前無法恢復體力。"); updateDisplay(); }
-        function testAffection(amount) {
-            var delta = GameAffection.add(selectedCharacter, amount);
-            showMessage(delta !== false ? "好感度測試完成，實際變化：" + delta : "無法調整。");
-            updateDisplay();
-        }
+        function testAffection(amount) { showMessage("好感度變化：" + GameAffection.add(selectedCharacter, amount)); updateDisplay(); }
+        function testLoyalty(amount) { showMessage("忠誠度變化：" + GameAffection.addLoyalty(selectedCharacter, amount)); updateDisplay(); }
         function saveTest() { showMessage(GameSave.save("1").message); }
         function loadTest() { showMessage(GameSave.load("1").message); updateDisplay(); }
         function resetGame() { GameCore.reset(); selectedCharacter = "char_A"; showMessage("遊戲已重設。"); updateDisplay(); }

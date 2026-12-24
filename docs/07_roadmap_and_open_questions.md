@@ -9,25 +9,25 @@
 ### Phase 1（P1 基礎）— 專案底座與核心系統對齊
 - [x] **對齊代號與數值**：已完成 V1.0 代號統一（`char_A~C`、`room_mc`）與 8 項差異對齊（見 [`docs/06_code_architecture.md`](06_code_architecture.md)）。
 - [ ] **初始化 RPG Maker MV 基底**：將 RPG Maker MV 核心檔案匯入 `game/`（保留 `game/web_play.html` 獨立網頁備份入口），設定 `Community_Basic` 解析度為 `1280 × 720`。
-- [x] **實作 `05_Game_Room.js`（V1.0 15 區）**：已完成基礎區域移動與秘密據點門禁；待於 V1.1 擴充至最新 **19 區**（新增 `hallway_2f`、`attic_3f`、`church`、`confessional`）。
+- [x] **實作 `05_Game_Room.js`（V1.1 19 區）**：已完成 19 區 2:1 等角四向切換（含 `hallway_2f`、`attic_3f`、`church`、`confessional`）與秘密據點門禁。
 - [x] **實作 `06_Game_Schedule.js`**：已支援 7 天 × 4 時段週表與同室多角色查詢。
-- [ ] **美術 P1 灰模驗證**：10 張基礎背景 + 4 張基礎站姿 + 14 項基礎 UI（V1.0 已具備程式向量灰模，待替換正式圖檔）。
+- [ ] **美術 P1 灰模驗證**：10 張基礎背景 + 4 張基礎站姿 + 14 項基礎 UI（V1.1 已具備程式向量灰模，待替換正式圖檔）。
 
 ### Phase 2（P2 玩法）— 完整 30 天可玩循環（Vertical Slice）
-- [x] **實作 `07_Game_Interaction.js`**：已完成 11 項道具、拾取／送禮、9 大事件 CG（`evt_*`）與多位置動作（`move_*`）。
-- [x] **實作 `08_Game_UI.js`**：已建立五層渲染結構、`1280×720` 模式 A/B 與彈窗（待依 [`docs/08_ui_layout_and_blood_system_spec.md`](08_ui_layout_and_blood_system_spec.md) 改版 UI 構圖）。
-- [x] **實作 `09_Game_Minigame.js`**：已完成衣物分類、花園翻牌、廚房烤蛋糕與階段鎖突破連動。
-- [ ] **V1.1 新系統實作**：實作女主血條（`blood`）、貧血昏倒強制跳日＋AP 懲罰、男主忠誠度（`loyalty`）、糖果補血道具與告解室商店。
+- [x] **實作 `07_Game_Interaction.js`**：已完成 12 項道具（含糖果）、背包補血、告解室商店、拾取／送禮、9 大事件 CG（`evt_*`）與多位置動作（`move_*`）。
+- [x] **實作 `08_Game_UI.js`**：已依 [`docs/08_ui_layout_and_blood_system_spec.md`](08_ui_layout_and_blood_system_spec.md) 完成 `00_start`～`05_saving` 全部七組構圖改版。
+- [x] **實作 `09_Game_Minigame.js`**：已完成衣物分類、花園翻牌、廚房烤蛋糕、階段鎖突破與糖果／金幣獎勵連動。
+- [x] **V1.1 新系統實作**：已完成女主血條（`blood`）、低血量警戒／貧血昏倒強制跳日＋AP 懲罰、男主忠誠度（`loyalty`）、糖果補血道具與告解室商店。
 - [ ] **美術 P2 玩法素材**：8 項前景遮擋、18 張日常人物姿勢、9 張對話立繪（含表情）、11+1 種道具（含糖果）、9 組小遊戲素材與 V1.1 新增 UI。
 
 ### Phase 3（P3 完整）— CG、光影氛圍與存檔圖鑑
 - [x] **實作 `10_Game_Gallery.js`**：已註冊 32 個圖鑑插槽並支援 `localStorage` 跨存檔保存。
-- [x] **實作 `11_Game_Save.js`**：已實作 `ESC` 隨時存讀檔（自動＋6 手動槽）與 MV `DataManager` 橋接；待補 `05_saving` 每日入睡結算過場畫面。
+- [x] **實作 `11_Game_Save.js`**：已實作 `ESC` 隨時存讀檔（自動＋6 手動槽）、MV `DataManager` 橋接與 `05_saving` 每日入睡結算過場畫面。
 - [ ] **美術 P3 完整素材**：30 張時段光影圖層、9 張事件全螢幕 CG、標題／封面／結局畫面與擴充 7 張新場景背景。
 
 ### Phase 4（P4 擴充與打磨）— MOVE 演出與結局完善
 - [ ] 依劇本確認 `ART-126` ～ `ART-148`（23 項 `move_*` 演出預留）哪些共用既有場景、哪些需新增專屬差分。
-- [ ] 補齊第 30 天結束後之多結局判定（結合**好感度與忠誠度**判斷真／守護／普通／背叛結局）與全系統平衡性測試。
+- [x] 補齊第 30 天結束後之多結局判定（已於 V1.1 結合**好感度與忠誠度**判斷真／守護／普通／背叛結局；數值平衡與正式文案仍可依測試微調）。
 
 ---
 

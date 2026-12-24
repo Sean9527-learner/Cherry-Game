@@ -116,9 +116,16 @@
         }
 
         var breakthrough = { unlocked: false };
+        var candyAwarded = 0;
+        var goldAwarded = 0;
         if (passed) {
             GameCore.state.stats.minigamesCleared = (GameCore.state.stats.minigamesCleared || 0) + 1;
             breakthrough = GameAffection.tryBreakthrough(gameId);
+            candyAwarded = 1;
+            goldAwarded = highScore ? 60 : 35;
+            GameCore.addItem("item_candy", candyAwarded);
+            GameCore.addGold(goldAwarded);
+            GameCore.addLog("小遊戲通關獎勵：獲得「糖果」× 1 與 " + goldAwarded + " G。");
         }
 
         var rewardItemId = null;
@@ -138,6 +145,8 @@
             highScore: highScore,
             scoreSummary: scoreSummary,
             breakthrough: breakthrough,
+            candyAwarded: candyAwarded,
+            goldAwarded: goldAwarded,
             rewardItemId: rewardItemId,
             rewardItemName: rewardItemId ? cfg.rewardItemName : null,
             apMessage: apMessage
@@ -149,8 +158,12 @@
             ? "已突破 " + summary.breakthrough.name + " 好感上限：" + summary.breakthrough.oldCap + " → " + summary.breakthrough.newCap + "！"
             : (summary.passed ? "突破挑戰成功（目標角色目前未受階段鎖限制或已達對應階段）" : "未達通關標準，下次再接再厲");
 
+        var passLootText = summary.passed
+            ? "通關獎勵：🍬 糖果 × " + summary.candyAwarded + "、💰 " + summary.goldAwarded + " G"
+            : "（通關可獲得 🍬 糖果 × 1 與金幣獎勵）";
+
         var rewardText = summary.rewardItemName
-            ? "高分獎勵：獲得「" + summary.rewardItemName + "」× 1"
+            ? "高分額外獎勵：獲得「" + summary.rewardItemName + "」× 1"
             : "（達成高分門檻可額外獲得「" + cfg.rewardItemName + "」）";
 
         containerEl.innerHTML =
@@ -160,6 +173,7 @@
             '<p class="mg-score-line">' + summary.scoreSummary + '</p>' +
             '<div class="mg-result-box ' + (summary.passed ? 'is-pass' : 'is-fail') + '">' +
             '<div>' + btText + '</div>' +
+            '<div>' + passLootText + '</div>' +
             '<div>' + rewardText + '</div>' +
             '<div class="mg-ap-note">' + summary.apMessage + '</div>' +
             '</div>' +

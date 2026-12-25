@@ -1,71 +1,102 @@
-# 03｜城堡 19 大區域動線與探索道具配置
+# 03｜城堡 18 大區域動線與探索道具配置
 
-> 來源：`design/source/遊戲企劃表.xlsx`（分頁《城堡區域》）＋ 最新版 [`design/reference/ui_wireframes/map.png`](../design/reference/ui_wireframes/map.png) 動線擴充（V1.1 企劃定案）  
-> 結構化資料：[`design/data/rooms.json`](../design/data/rooms.json)（V1.0 基礎 12 區）｜UI 與尺寸總表：[`docs/08_ui_layout_and_blood_system_spec.md`](08_ui_layout_and_blood_system_spec.md)  
-> 對應插件：[`05_Game_Room.js`](../game/js/plugins/05_Game_Room.js)（目前實作 V1.0 為 15 區，待同步擴充至 19 區）
-
----
-
-## 1. 區域總表（共 19 個區域：原企劃 12 區 ＋ 7 動線與外出擴充區）
-
-所有區域與樓層之間移動均消耗 **`0 AP`**、**不推進時段**。  
-場景採 **2:1 等角菱形房間**，對應 4 個斜向出入口（`↖ 左上`、`↗ 右上`、`↙ 左下`、`↘ 右下`）。  
-**初始位置**：第 1 天開局位於一樓 **`1F 客廳 (living_room)`**；第 2 天起於 **`女主房 (room_mc)`** 睡醒。
-
-| 樓層／分區 | 區域代號（程式用） | 區域名稱 | 方向連線（`↖` / `↗` / `↙` / `↘`） | 可撿取道具／功能／門禁 |
-| :---: | :--- | :--- | :--- | :--- |
-| **1F** | `living_room` | 1F 客廳 | `↖` 2F 樓梯口、`↗` 廚房、`↙` 男主 3 房、`↘` 城堡門外 | **第 1 天初始位置**；生活用品、耳機 |
-| **1F** | `room_charC` | 男主 3 房 | `↗` 1F 客廳 | 玩具、食物 |
-| **1F** | `kitchen` | 廚房 | `↙` 1F 客廳、`↖` 廁所／浴室 | 食物；烤蛋糕小遊戲據點（高分獎勵蛋糕／糖果） |
-| **1F** | `bathroom` | 廁所／浴室 | `↘` 廚房 | 生活用品；泡澡／洗手事件、衣物分類點 |
-| **2F** | `stairs_2f` | 2F 樓梯口 | `↘` 1F 客廳、`↖` 2F 長廊、`↗` 男主 2 房、`↙` 調藥室 | 二樓中央樞紐（預留 `bg_2f_stairs.png`） |
-| **2F** | `room_charB` | 男主 2 房 | `↙` 2F 樓梯口 | 書 |
-| **2F** | `lab` | 調藥室 | `↗` 2F 樓梯口、`↖` 密室 | 藥水、書 |
-| **2F** | `lab_secret` | 密室 | `↘` 調藥室 | 黑暗藥水、禁書；🔒 **男主 2 好感 ≥ 70** |
-| **2F** | `hallway_2f` | 2F 長廊 | `↘` 2F 樓梯口、`↖` 男主 1 房、`↙` 女主房、`↗` 3F 閣樓 | 新增二樓樞紐（預留 `bg_2f_hallway.png`） |
-| **2F** | `room_mc` | 女主房 | `↗` 2F 長廊 | **主動睡覺（結算隔天 AP 與血量）**；第 2 天起睡醒落點 |
-| **2F** | `room_charA` | 男主 1 房 | `↘` 2F 長廊、`↖` 陽台 | 生活用品、耳機；衣物分類小遊戲點 |
-| **2F** | `balcony` | 陽台 | `↘` 男主 1 房 | 賞月／澆玫瑰事件 |
-| **3F** | `attic_3f` | 3F 閣樓 | `↙` 2F 長廊 | 新增探索區域（預留 `bg_3f_attic.png`） |
-| **戶外** | `castle_gate` | 城堡門外 | `↖` 1F 客廳、`↗` 堡壘入口、`↙` 花園 | 戶外動線樞紐（預留 `bg_castle_gate.png`） |
-| **戶外** | `garden` | 花園 | `↗` 城堡門外、`↖` 教堂 | 玫瑰花、花藝用品；花園翻牌小遊戲點 |
-| **外出** | `church` | 教堂 | `↘` 花園、`↙` 告解室 | 新增外出區域（預留 `bg_church.png`） |
-| **外出** | `confessional` | 告解室 | `↗` 教堂 | **商店系統**（預留 `bg_confessional.png`）：購買糖果與各類道具 |
-| **地下** | `basement_entrance` | 堡壘入口 | `↙` 城堡門外、`↗` 堡壘 | 地下入口樞紐（預留 `bg_basement_entrance.png`） |
-| **地下** | `basement` | 堡壘 | `↙` 堡壘入口 | 藥水、書；🔒 **男主 1 好感 ≥ 60** |
+> 來源：`design/source/遊戲企劃表.xlsx`（分頁《區域&道具》、《目前需要調整》）＋ 最新版 [`design/ui_wireframes&map/map.png`](../design/ui_wireframes%26map/map.png)  
+> 結構化資料：[`design/data/rooms.json`](../design/data/rooms.json)｜UI 與尺寸總表：[`docs/08_ui_layout_and_blood_system_spec.md`](08_ui_layout_and_blood_system_spec.md)  
+> 對應插件：[`05_Game_Room.js`](../game/js/plugins/05_Game_Room.js)（目前實作 V1.1 為 19 區，待同步刪除 `basement_entrance` 並將 `basement` 改接於 `church` `↖`）
 
 ---
 
-## 2. 城堡動線拓撲圖（19 區域）
+## 1. 區域總表（共 18 個區域）
+
+- **移動規則**：所有區域與樓層之間移動均消耗 **`0 AP`**、**不推進時段**。
+- **場景視角**：採 **2:1 等角菱形房間**，對應 4 個斜向出入口（`↖ 左上`、`↗ 右上`、`↙ 左下`、`↘ 右下`）。
+- **起始位置**：第 1 天開局位於 **`客廳 (living_room)`**；第 2 天起於 **`女主房間 (room_mc)`** 睡醒。
+- **地圖異動（對齊最新版 `map.png`）**：已**刪除「堡壘入口 (`basement_entrance`)」**，並將 **`地下堡壘 (basement)`** 改接至 **`教堂 (church)` 的 `↖` 方向**。
+
+> [!NOTE]
+> 企劃表《區域&道具》中使用 `2f_stairs`、`2f_hallway`、`3f_attic` 作為程式代號（與圖檔 `bg_2f_stairs` 等一致）；目前 V1.1 插件內使用 `stairs_2f`、`hallway_2f`、`attic_3f`，後續同步程式碼時需留意別名對齊。
+
+| 樓層 | 區域代號（程式用） | 區域名稱 | 圖檔 | 方向連線（`↖` / `↗` / `↙` / `↘`） | 小遊戲 | 可撿取道具 |
+| :---: | :--- | :--- | :--- | :--- | :--- | :--- |
+| **一樓** | `kitchen` | 廚房 | `bg_kitchen` | `↙` 客廳、`↖` 浴室 | 廚房烤蛋糕（點擊烤箱） | 驅鬼藥草（點擊牆上的藥草） |
+| **一樓** | `living_room` | 客廳 | `bg_living_room` | `↖` 2F 樓梯口、`↗` 廚房、`↙` 男主 3 房間、`↘` 城堡門口 | — | — |
+| **一樓** | `bathroom` | 浴室 | `bg_bathroom` | `↘` 廚房 | — | 菜瓜布（點擊洗手台櫃子） |
+| **一樓** | `room_charC` | 男主 3 房間 | `bg_room_charC` | `↗` 客廳 | — | — |
+| **二樓** | `2f_stairs`（舊：`stairs_2f`） | 2F 樓梯口 | `bg_2f_stairs` | `↘` 客廳、`↖` 2F 長廊、`↗` 男主 2 房間、`↙` 調藥室 | — | — |
+| **二樓** | `room_charB` | 男主 2 房間 | `bg_room_charB` | `↙` 2F 樓梯口 | — | 食譜（點擊特定書本） |
+| **二樓** | `lab` | 調藥室 | `bg_lab` | `↗` 2F 樓梯口、`↖` 調藥室密室 | — | — |
+| **二樓** | `lab_secret` | 調藥室密室 | `bg_lab_secret` | `↘` 調藥室 | — | — |
+| **二樓** | `2f_hallway`（舊：`hallway_2f`） | 2F 長廊 | `bg_2f_hallway` | `↘` 2F 樓梯口、`↖` 男主 1 房間、`↙` 女主房間、`↗` 3F 閣樓 | — | — |
+| **二樓** | `room_mc` | 女主房間 | `bg_room_mc` | `↗` 2F 長廊 | — | — |
+| **二樓** | `room_charA` | 男主 1 房間 | `bg_room_charA` | `↘` 2F 長廊、`↖` 陽台 | — | — |
+| **二樓** | `balcony` | 陽台 | `bg_balcony` | `↘` 男主 1 房間 | — | 死掉的蝴蝶（點擊特定花朵） |
+| **三樓** | `3f_attic`（舊：`attic_3f`） | 3F 閣樓 | `bg_3f_attic` | `↙` 2F 長廊 | 閣樓觀星（點擊望遠鏡） | 鑰匙（點擊寶箱） |
+| **戶外** | `castle_gate` | 城堡門口 | `bg_castle_gate` | `↖` 客廳、`↙` 花園 | — | — |
+| **戶外** | `garden` | 花園 | `bg_garden` | `↗` 城堡門口、`↖` 教堂 | 花園賞花（點擊噴水池） | — |
+| **戶外** | `church` | 教堂 | `bg_church` | `↘` 花園、`↙` 告密室、`↖` 地下堡壘 | — | 十字架項鍊（點擊講台） |
+| **戶外** | `confessional` | 告密室（告解室） | `bg_confessional` | `↗` 教堂 | — | — |
+| **戶外** | `basement` | 地下堡壘 | `bg_basement` | `↘` 教堂 | — | 黏呼呼的液體（點擊木箱） |
+
+---
+
+## 2. 場景互動提示、功能與道具消耗規則
+
+以下完整對應企劃表《區域&道具》之「點擊提示（不可撿取）」、「備註（功能）」與「成功消耗道具的說明」：
+
+| 區域名稱 | 區域代號 | 點擊道具有提示（不可撿取） | 備註（房間功能／道具互動） | 成功消耗道具的說明 |
+| :--- | :--- | :--- | :--- | :--- |
+| **廚房** | `kitchen` | （點擊鍋子）「讓我想想做什麼料理好呢。」 | 在此房間消耗**食譜**，可得到消耗品**牛排** | 「吃點補血料理吧。」 |
+| **客廳** | `living_room` | — | 女主角首日起始點 | — |
+| **2F 樓梯口** | `2f_stairs` | （點擊水晶球）「十字架能驗證您的身分。」 | 在此房間使用道具**十字架**（非消耗品），可得到資訊 | — |
+| **調藥室** | `lab` | （點擊桌上的書）「缺少素材：驅鬼草、死蝴蝶、綠色液體。」 | 在此房間消耗齊三種道具，密室出現**觸手史萊姆** | 「密室裡好像出現了什麼...」 |
+| **調藥室密室** | `lab_secret` | — | 觸手史萊姆出現後，在此房間使用道具**長劍**（非消耗品）可以激怒牠，解鎖新的小動畫 | 「糟糕！它好像生氣了…」 |
+| **2F 長廊** | `2f_hallway` | （點擊盔甲）「陳年盔甲，非常的髒。」 | 在此房間消耗**菜瓜布**，可得到一把**長劍** | 「這是給我的嗎？好重」 |
+| **女主房間** | `room_mc` | — | **睡覺**（結算隔天 AP）& 女主角起床起始點（首日除外） | — |
+| **教堂** | `church` | （點擊講台）「復活…需要神聖的飲品」 | 在此房間消耗**聖水**，當月 **15 日～30 日**可以解鎖**角色 D** | 「血月日那天，將迎來祂的復活...」 |
+| **告密室（告解室）** | `confessional` | — | **商店**（點擊告解台購買禮物、補血／補 AP 消耗品與解謎道具） | — |
+| **地下堡壘** | `basement` | （點擊木箱）「似乎上鎖了。」 | 在此房間消耗**鑰匙**，可打開寶箱得到**聖水** | 「這水是拿來喝的嗎？」 |
+
+### 探索解謎連動總覽
+
+1. **補血料理線**：`男主 2 房間`（特定書本）撿取 **食譜** → `廚房`（鍋子）消耗食譜 → 獲得消耗品 **牛排**。
+2. **長劍與密室史萊姆線**：
+   - `浴室`（洗手台櫃子）撿取 **菜瓜布** → `2F 長廊`（盔甲）消耗菜瓜布 → 獲得非消耗品 **長劍**。
+   - 收集 3 種素材：`廚房`（牆上藥草）**驅鬼藥草** ＋ `陽台`（特定花朵）**死掉的蝴蝶** ＋ `地下堡壘`（木箱）**黏呼呼的液體** → `調藥室`（桌上書）消耗齊三種素材 → `調藥室密室` 出現 **觸手史萊姆**。
+   - `調藥室密室` 使用非消耗品 **長劍** 激怒觸手史萊姆 → 解鎖新小動畫。
+3. **十字架驗證身分線**：`教堂`（講台）撿取 **十字架項鍊** → `2F 樓梯口`（水晶球）使用非消耗品 **十字架** → 獲得資訊。
+4. **聖水與角色 D 解鎖線**：`3F 閣樓`（寶箱）撿取 **鑰匙** → `地下堡壘`（木箱）消耗鑰匙打開寶箱 → 獲得 **聖水** → `教堂`（講台）消耗聖水 → 當月 **15 日～30 日** 解鎖 **角色 D**。
+
+---
+
+## 3. 城堡動線拓撲圖（18 區域）
 
 ```mermaid
 flowchart TB
     %% 3F
-    attic_3f["3F 閣樓 (attic_3f)"]
+    attic_3f["3F 閣樓 (3f_attic) ★觀星小遊戲"]
 
     %% 2F
     balcony["陽台 (balcony)"]
-    room_charA["男主 1 房 (room_charA)"]
-    room_mc["女主房 (room_mc) — 睡覺點"]
-    hallway_2f["2F 長廊 (hallway_2f)"]
-    room_charB["男主 2 房 (room_charB)"]
-    stairs_2f["2F 樓梯口 (stairs_2f)"]
+    room_charA["男主 1 房間 (room_charA)"]
+    room_mc["女主房間 (room_mc) — 睡覺點"]
+    hallway_2f["2F 長廊 (2f_hallway)"]
+    room_charB["男主 2 房間 (room_charB)"]
+    stairs_2f["2F 樓梯口 (2f_stairs)"]
     lab["調藥室 (lab)"]
-    lab_secret["密室 (lab_secret) 🔒男主2好感≥70"]
+    lab_secret["調藥室密室 (lab_secret)"]
 
     %% 1F
-    bathroom["廁所／浴室 (bathroom)"]
-    kitchen["廚房 (kitchen)"]
-    living_room["1F 客廳 (living_room) ★初始位置"]
-    room_charC["男主 3 房 (room_charC)"]
+    bathroom["浴室 (bathroom)"]
+    kitchen["廚房 (kitchen) ★烤蛋糕小遊戲"]
+    living_room["客廳 (living_room) ★首日起始點"]
+    room_charC["男主 3 房間 (room_charC)"]
 
-    %% 戶外與地下
-    castle_gate["城堡門外 (castle_gate)"]
-    basement_entrance["堡壘入口 (basement_entrance)"]
-    basement["堡壘 (basement) 🔒男主1好感≥60"]
-    garden["花園 (garden)"]
+    %% 戶外
+    castle_gate["城堡門口 (castle_gate)"]
+    garden["花園 (garden) ★賞花小遊戲"]
     church["教堂 (church)"]
-    confessional["告解室／商店 (confessional)"]
+    confessional["告密室／商店 (confessional)"]
+    basement["地下堡壘 (basement)"]
 
     %% 1F 連線
     living_room <-- "↙ / ↗" --> room_charC
@@ -75,7 +106,7 @@ flowchart TB
     %% 1F <-> 2F <-> 3F
     living_room <-- "↖上樓 / ↘下樓" --> stairs_2f
     stairs_2f <-- "↙ / ↗" --> lab
-    lab -. "↖好感≥70" .-> lab_secret
+    lab <-- "↖ / ↘" --> lab_secret
     stairs_2f <-- "↗ / ↙" --> room_charB
     stairs_2f <-- "↖ / ↘" --> hallway_2f
     hallway_2f <-- "↖ / ↘" --> room_charA
@@ -83,11 +114,10 @@ flowchart TB
     room_charA <-- "↖ / ↘" --> balcony
     hallway_2f <-- "↗ / ↙" --> attic_3f
 
-    %% 1F <-> 戶外與地下
+    %% 1F <-> 戶外
     living_room <-- "↘出門 / ↖進門" --> castle_gate
-    castle_gate <-- "↗ / ↙" --> basement_entrance
-    basement_entrance -. "↗好感≥60" .-> basement
     castle_gate <-- "↙ / ↗" --> garden
     garden <-- "↖ / ↘" --> church
     church <-- "↙ / ↗" --> confessional
+    church <-- "↖ / ↘" --> basement
 ```

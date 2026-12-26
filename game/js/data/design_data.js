@@ -6,128 +6,238 @@
     "use strict";
     window.GameDesignData = {
   "rooms": {
-    "source_sheet": "城堡區域",
-    "total_rooms": 12,
+    "source_sheet": "區域&道具",
+    "total_rooms": 18,
     "rooms": [
+      {
+        "id": "kitchen",
+        "name": "廚房",
+        "floor": "一樓",
+        "bg_file": "bg_kitchen",
+        "minigame": "廚房烤蛋糕（點擊烤箱）",
+        "move_ap_cost": 0,
+        "pickups": [
+          "驅鬼藥草（點擊牆上的藥草）"
+        ],
+        "inspect_hint": "（點擊鍋子）「讓我想想做什麼料理好呢。」",
+        "notes": "在此房間消耗食譜，可得到消耗品牛排",
+        "consume_text": "「吃點補血料理吧。」"
+      },
       {
         "id": "living_room",
         "name": "客廳",
         "floor": "一樓",
+        "bg_file": "bg_living_room",
+        "minigame": null,
         "move_ap_cost": 0,
-        "loot_categories": [
-          "生活用品"
-        ],
-        "notes": ""
+        "pickups": [],
+        "inspect_hint": null,
+        "notes": "女主角首日起始點",
+        "consume_text": null
       },
       {
         "id": "bathroom",
         "name": "浴室",
         "floor": "一樓",
+        "bg_file": "bg_bathroom",
+        "minigame": null,
         "move_ap_cost": 0,
-        "loot_categories": [
-          "生活用品"
+        "pickups": [
+          "菜瓜布（點擊洗手台櫃子）"
         ],
-        "notes": ""
-      },
-      {
-        "id": "lab",
-        "name": "調藥室",
-        "floor": "二樓",
-        "move_ap_cost": 0,
-        "loot_categories": [
-          "藥水",
-          "書"
-        ],
-        "notes": ""
-      },
-      {
-        "id": "lab_secret",
-        "name": "調藥室密室",
-        "floor": "二樓",
-        "move_ap_cost": 0,
-        "loot_categories": [
-          "黑暗藥水",
-          "禁書"
-        ],
-        "notes": "男主 2 秘密據點"
-      },
-      {
-        "id": "kitchen",
-        "name": "廚房",
-        "floor": "一樓",
-        "move_ap_cost": 0,
-        "loot_categories": [
-          "食物"
-        ],
-        "notes": ""
-      },
-      {
-        "id": "room_mc",
-        "name": "女主房間",
-        "floor": "二樓",
-        "move_ap_cost": 0,
-        "loot_categories": [],
-        "notes": "睡覺（結算隔天 AP）"
-      },
-      {
-        "id": "room_charA",
-        "name": "男主 1 房間",
-        "floor": "二樓",
-        "move_ap_cost": 0,
-        "loot_categories": [
-          "生活用品"
-        ],
-        "notes": ""
-      },
-      {
-        "id": "room_charB",
-        "name": "男主 2 房間",
-        "floor": "二樓",
-        "move_ap_cost": 0,
-        "loot_categories": [
-          "書"
-        ],
-        "notes": ""
+        "inspect_hint": null,
+        "notes": "",
+        "consume_text": null
       },
       {
         "id": "room_charC",
         "name": "男主 3 房間",
         "floor": "一樓",
+        "bg_file": "bg_room_charC",
+        "minigame": null,
         "move_ap_cost": 0,
-        "loot_categories": [
-          "玩具",
-          "食物"
+        "pickups": [],
+        "inspect_hint": null,
+        "notes": "",
+        "consume_text": null
+      },
+      {
+        "id": "2f_stairs",
+        "name": "2F 樓梯口",
+        "floor": "二樓",
+        "bg_file": "bg_2f_stairs",
+        "minigame": null,
+        "move_ap_cost": 0,
+        "pickups": [],
+        "inspect_hint": "（點擊水晶球）「十字架能驗證您的身分。」",
+        "notes": "在此房間使用道具十字架(非消耗品)，可得到資訊",
+        "consume_text": null
+      },
+      {
+        "id": "room_charB",
+        "name": "男主 2 房間",
+        "floor": "二樓",
+        "bg_file": "bg_room_charB",
+        "minigame": null,
+        "move_ap_cost": 0,
+        "pickups": [
+          "食譜（點擊特定書本）"
         ],
-        "notes": ""
+        "inspect_hint": null,
+        "notes": "",
+        "consume_text": null
+      },
+      {
+        "id": "lab",
+        "name": "調藥室",
+        "floor": "二樓",
+        "bg_file": "bg_lab",
+        "minigame": null,
+        "move_ap_cost": 0,
+        "pickups": [],
+        "inspect_hint": "（點擊桌上的書）「缺少素材：驅鬼藥草、死蝴蝶、綠色液體。」",
+        "notes": "在此房間消耗齊三種道具，密室出現觸手史萊姆",
+        "consume_text": "「密室裡好像出現了什麼...」"
+      },
+      {
+        "id": "lab_secret",
+        "name": "調藥室密室",
+        "floor": "二樓",
+        "bg_file": "bg_lab_secret",
+        "minigame": null,
+        "move_ap_cost": 0,
+        "pickups": [],
+        "inspect_hint": null,
+        "notes": "觸手史萊姆出現後，使用非消耗品長劍可激怒牠解鎖小動畫並化為「人形史萊姆（角色 E）」；僅於上午／下午／夜晚獨自現身（不影響主線）",
+        "consume_text": "「糟糕！它好像生氣了…」"
+      },
+      {
+        "id": "2f_hallway",
+        "name": "2F 長廊",
+        "floor": "二樓",
+        "bg_file": "bg_2f_hallway",
+        "minigame": null,
+        "move_ap_cost": 0,
+        "pickups": [],
+        "inspect_hint": "（點擊盔甲）「陳年盔甲，非常的髒。」",
+        "notes": "在此房間消耗菜瓜布，可得到一把長劍",
+        "consume_text": "「這是給我的嗎？好重」"
+      },
+      {
+        "id": "room_mc",
+        "name": "女主房間",
+        "floor": "二樓",
+        "bg_file": "bg_room_mc",
+        "minigame": null,
+        "move_ap_cost": 0,
+        "pickups": [],
+        "inspect_hint": null,
+        "notes": "睡覺（結算隔天 AP）& 女主角起床起始點（首日除外）",
+        "consume_text": null
+      },
+      {
+        "id": "room_charA",
+        "name": "男主 1 房間",
+        "floor": "二樓",
+        "bg_file": "bg_room_charA",
+        "minigame": null,
+        "move_ap_cost": 0,
+        "pickups": [],
+        "inspect_hint": null,
+        "notes": "",
+        "consume_text": null
       },
       {
         "id": "balcony",
         "name": "陽台",
         "floor": "二樓",
+        "bg_file": "bg_balcony",
+        "minigame": null,
         "move_ap_cost": 0,
-        "loot_categories": [],
-        "notes": ""
+        "pickups": [
+          "死掉的蝴蝶（點擊特定花朵）"
+        ],
+        "inspect_hint": null,
+        "notes": "",
+        "consume_text": null
+      },
+      {
+        "id": "3f_attic",
+        "name": "3F 閣樓",
+        "floor": "三樓",
+        "bg_file": "bg_3f_attic",
+        "minigame": "閣樓觀星（點擊望遠鏡）",
+        "move_ap_cost": 0,
+        "pickups": [
+          "鑰匙（點擊寶箱）"
+        ],
+        "inspect_hint": null,
+        "notes": "",
+        "consume_text": null
+      },
+      {
+        "id": "castle_gate",
+        "name": "城堡門口",
+        "floor": "戶外",
+        "bg_file": "bg_castle_gate",
+        "minigame": null,
+        "move_ap_cost": 0,
+        "pickups": [],
+        "inspect_hint": null,
+        "notes": "",
+        "consume_text": null
       },
       {
         "id": "garden",
         "name": "花園",
         "floor": "戶外",
+        "bg_file": "bg_garden",
+        "minigame": "花園賞花（點擊噴水池）",
         "move_ap_cost": 0,
-        "loot_categories": [
-          "花"
+        "pickups": [],
+        "inspect_hint": null,
+        "notes": "",
+        "consume_text": null
+      },
+      {
+        "id": "church",
+        "name": "教堂",
+        "floor": "戶外",
+        "bg_file": "bg_church",
+        "minigame": null,
+        "move_ap_cost": 0,
+        "pickups": [
+          "十字架項鍊（點擊講台）"
         ],
-        "notes": ""
+        "inspect_hint": "（點擊講台）「復活…需要神聖的飲品」",
+        "notes": "在此房間消耗聖水，當月15日~30日可以解鎖角色D",
+        "consume_text": "「血月日那天，將迎來祂的復活...」"
+      },
+      {
+        "id": "confessional",
+        "name": "告解室",
+        "floor": "戶外",
+        "bg_file": "bg_confessional",
+        "minigame": null,
+        "move_ap_cost": 0,
+        "pickups": [],
+        "inspect_hint": null,
+        "notes": "商店",
+        "consume_text": null
       },
       {
         "id": "basement",
         "name": "地下堡壘",
-        "floor": "戶外地下",
+        "floor": "戶外",
+        "bg_file": "bg_basement",
+        "minigame": null,
         "move_ap_cost": 0,
-        "loot_categories": [
-          "藥水",
-          "書"
+        "pickups": [
+          "黏呼呼的液體（點擊木箱）"
         ],
-        "notes": "男主 1 秘密據點"
+        "inspect_hint": "（點擊木箱）「似乎上鎖了。」",
+        "notes": "在此房間消耗鑰匙，可打開寶箱得到聖水",
+        "consume_text": "「這水是拿來喝的嗎？」"
       }
     ]
   },
@@ -140,15 +250,15 @@
         "label": "男主 1",
         "profile": "男主 1：慵懶、強大、喜歡玫瑰花",
         "favorite_gifts": [
-          "花藝用品",
-          "耳機"
+          "園藝用品",
+          "玫瑰花"
         ],
         "stage_locks": [
           20,
           40,
           60
         ],
-        "breakthrough_mechanic": "卡階段鎖必須幫忙整理衣服（分類遊戲-男生衣物/女生衣物）高分可以得到書本作為獎勵",
+        "breakthrough_mechanic": "卡階段鎖必須點選花園噴水池小遊戲並過關",
         "secret_unlock_rule": "好感未達 60 無法進入地下堡壘（福馬林遺體秘密）"
       },
       {
@@ -157,15 +267,15 @@
         "label": "男主 2",
         "profile": "男主 2：知識型冷酷、熱情時瘋狂執著",
         "favorite_gifts": [
-          "書",
-          "藥水"
+          "實驗量杯",
+          "情書"
         ],
         "stage_locks": [
           30,
           50,
           70
         ],
-        "breakthrough_mechanic": "卡階段鎖必須去花園找素材（時間內翻牌遊戲）高分可以得到玫瑰花作為獎勵",
+        "breakthrough_mechanic": "卡階段鎖必須點選閣樓望遠鏡小遊戲並過關",
         "secret_unlock_rule": "好感未達 70 無法進入調藥室密室（裡面有禁書/監禁道具/黑暗藥水）"
       },
       {
@@ -174,15 +284,15 @@
         "label": "男主 3",
         "profile": "男主 3：弟弟型嘴甜愛撒嬌、忌妒心強",
         "favorite_gifts": [
-          "食物",
-          "玩具"
+          "綠鈕扣（兔娃娃眼睛）",
+          "愛心餅乾"
         ],
         "stage_locks": [
           10,
           30,
           50
         ],
-        "breakthrough_mechanic": "卡階段鎖必須去廚房烤蛋糕（烤箱-時間控制在範圍內按ENTER）高分可以得到蛋糕作為獎勵",
+        "breakthrough_mechanic": "卡階段鎖必須點選廚房烤箱做小遊戲並過關",
         "secret_unlock_rule": "好感未達 50 不會觸發講出秘密（其實家裡的娃娃都有監視器）"
       }
     ],
@@ -190,55 +300,55 @@
       {
         "character": "男主 1",
         "cap_before": 20,
-        "breakthrough_minigame": "衣物分類",
+        "breakthrough_minigame": "花園賞花",
         "cap_after": 40
       },
       {
         "character": "男主 1",
         "cap_before": 40,
-        "breakthrough_minigame": "衣物分類",
+        "breakthrough_minigame": "花園賞花",
         "cap_after": 60
       },
       {
         "character": "男主 1",
         "cap_before": 60,
-        "breakthrough_minigame": "衣物分類",
+        "breakthrough_minigame": "花園賞花",
         "cap_after": 100
       },
       {
         "character": "男主 2",
         "cap_before": 30,
-        "breakthrough_minigame": "花園翻牌",
+        "breakthrough_minigame": "閣樓觀星",
         "cap_after": 50
       },
       {
         "character": "男主 2",
         "cap_before": 50,
-        "breakthrough_minigame": "花園翻牌",
+        "breakthrough_minigame": "閣樓觀星",
         "cap_after": 70
       },
       {
         "character": "男主 2",
         "cap_before": 70,
-        "breakthrough_minigame": "花園翻牌",
+        "breakthrough_minigame": "閣樓觀星",
         "cap_after": 100
       },
       {
         "character": "男主 3",
         "cap_before": 10,
-        "breakthrough_minigame": "烤蛋糕",
+        "breakthrough_minigame": "廚房烤蛋糕",
         "cap_after": 30
       },
       {
         "character": "男主 3",
         "cap_before": 30,
-        "breakthrough_minigame": "烤蛋糕",
+        "breakthrough_minigame": "廚房烤蛋糕",
         "cap_after": 50
       },
       {
         "character": "男主 3",
         "cap_before": 50,
-        "breakthrough_minigame": "烤蛋糕",
+        "breakthrough_minigame": "廚房烤蛋糕",
         "cap_after": 100
       }
     ]
@@ -251,7 +361,7 @@
         "name": "陽台澆玫瑰花",
         "character": "男主 1",
         "location": "陽台",
-        "schedule_window": null,
+        "schedule_window": "夜晚／一五六、深夜／三日",
         "affection_required": 20,
         "description": null,
         "one_time_priority": true
@@ -261,7 +371,7 @@
         "name": "花園偶遇",
         "character": "男主 1",
         "location": "花園",
-        "schedule_window": null,
+        "schedule_window": "夜晚／三四日、深夜／一四",
         "affection_required": 40,
         "description": null,
         "one_time_priority": true
@@ -271,7 +381,7 @@
         "name": "地下堡壘的秘密",
         "character": "男主 1",
         "location": "地下堡壘",
-        "schedule_window": null,
+        "schedule_window": "上午／二、下午／二、深夜／二五六",
         "affection_required": 60,
         "description": "撞見許多獻血女性遺體浸泡於福馬林之真相事件",
         "one_time_priority": true
@@ -281,7 +391,7 @@
         "name": "吸血鬼也喝咖啡",
         "character": "男主 2",
         "location": "廚房",
-        "schedule_window": null,
+        "schedule_window": "上午／一～五、夜晚／二",
         "affection_required": 30,
         "description": null,
         "one_time_priority": true
@@ -291,7 +401,7 @@
         "name": "科學家的潔癖",
         "character": "男主 2",
         "location": "浴室",
-        "schedule_window": null,
+        "schedule_window": "下午／三六",
         "affection_required": 50,
         "description": null,
         "one_time_priority": true
@@ -301,7 +411,7 @@
         "name": "調藥室密室",
         "character": "男主 2",
         "location": "調藥室密室",
-        "schedule_window": null,
+        "schedule_window": "每天深夜",
         "affection_required": 70,
         "description": null,
         "one_time_priority": true
@@ -311,7 +421,7 @@
         "name": "孤單弟弟",
         "character": "男主 3",
         "location": "男主 3 房間",
-        "schedule_window": null,
+        "schedule_window": "上午／一～四、日",
         "affection_required": 10,
         "description": null,
         "one_time_priority": true
@@ -321,7 +431,7 @@
         "name": "兔娃娃的忌妒",
         "character": "男主 3",
         "location": "男主 3 房間",
-        "schedule_window": null,
+        "schedule_window": "每天深夜",
         "affection_required": 30,
         "description": "吃醋",
         "one_time_priority": true
@@ -331,7 +441,7 @@
         "name": "家裡的秘密",
         "character": "男主 3",
         "location": "浴室",
-        "schedule_window": null,
+        "schedule_window": "週六上午",
         "affection_required": 50,
         "description": "好感度夠高後說出家裡的秘密",
         "one_time_priority": true
@@ -423,7 +533,7 @@
         "name": "吸血鬼也喝咖啡",
         "character": "男主 2",
         "location": "廚房",
-        "schedule_window": null,
+        "schedule_window": "上午／一～五、夜晚／二",
         "affection_required": 30,
         "description": "廚房檯面上",
         "repeatable": true
@@ -433,7 +543,7 @@
         "name": "科學家的潔癖1",
         "character": "男主 2",
         "location": "浴室",
-        "schedule_window": null,
+        "schedule_window": "下午／三六",
         "affection_required": 50,
         "description": "馬桶",
         "repeatable": true
@@ -443,7 +553,7 @@
         "name": "科學家的潔癖2",
         "character": "男主 2",
         "location": "浴室",
-        "schedule_window": null,
+        "schedule_window": "下午／三六",
         "affection_required": 50,
         "description": "浴缸裡檢查",
         "repeatable": true
@@ -453,7 +563,7 @@
         "name": "科學家的密室1",
         "character": "男主 2",
         "location": "調藥室密室",
-        "schedule_window": null,
+        "schedule_window": "每天深夜",
         "affection_required": 70,
         "description": "趴在研究桌，打翻的藥水",
         "repeatable": true
@@ -463,7 +573,7 @@
         "name": "科學家的密室2",
         "character": "男主 2",
         "location": "調藥室密室",
-        "schedule_window": null,
+        "schedule_window": "每天深夜",
         "affection_required": 70,
         "description": "觸手怪物",
         "repeatable": true
@@ -503,7 +613,7 @@
         "name": "兔子抱抱",
         "character": "男主 3",
         "location": "男主 3 房間",
-        "schedule_window": null,
+        "schedule_window": "上午／一～四、日",
         "affection_required": 10,
         "description": null,
         "repeatable": true
@@ -571,2333 +681,3631 @@
     ]
   },
   "schedules": {
-    "source_sheet": "日常週表",
+    "source_sheet": "行程表-角色A/B/C/D/E",
     "cycle_days": 7,
     "slots": [
       {
-        "weekday": "Mon",
+        "weekday": "一",
         "period": "上午",
-        "period_label": "上午 (08:00-12:00)",
+        "period_label": "上午(08:00-12:00)",
         "char_A": {
           "location": "男主 1 房間",
-          "activity": "睡覺",
-          "has_special_cg_flag": false,
-          "raw": "男主 1 房間（睡覺）"
+          "activity": "站_聽音樂",
+          "position": "窗邊",
+          "sprite": "a_stand_headphones.png",
+          "note": null,
+          "period_label": "上午(08:00-12:00)"
         },
         "char_B": {
           "location": "廚房",
-          "activity": "煮咖啡",
-          "has_special_cg_flag": false,
-          "raw": "廚房（煮咖啡）"
+          "activity": "站_泡咖啡",
+          "position": "流理台",
+          "sprite": "b_coffee.png",
+          "note": "可觸發 evt_B_01 / move_B_01",
+          "period_label": "上午(08:00-12:00)"
         },
         "char_C": {
           "location": "男主 3 房間",
-          "activity": "抱娃娃賴床",
-          "has_special_cg_flag": false,
-          "raw": "男主 3 房間（抱娃娃賴床）"
+          "activity": "坐_兔娃娃對話(正)",
+          "position": "地毯",
+          "sprite": "c_sit_bunny_back.png",
+          "note": "可觸發 evt_C_01 / move_C_01",
+          "period_label": "上午(08:00-12:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形站姿（歪頭好奇）",
+          "position": "密室中央",
+          "sprite": "e_slime_stand.png",
+          "note": "需先解鎖角色 E（調藥室三素材＋密室使用長劍）；可觸發線性對話／餵食彩蛋",
+          "period_label": "上午(08:00-12:00)"
+        }
       },
       {
-        "weekday": "Mon",
+        "weekday": "一",
         "period": "下午",
-        "period_label": "下午 (13:00-18:00)",
+        "period_label": "下午(13:00-18:00)",
         "char_A": {
           "location": "浴室",
-          "activity": "戴耳機泡澡",
-          "has_special_cg_flag": false,
-          "raw": "浴室（戴耳機泡澡）"
+          "activity": "坐_泡澡(背)",
+          "position": "浴缸",
+          "sprite": "a_bath.png",
+          "note": null,
+          "period_label": "下午(13:00-18:00)"
         },
         "char_B": {
           "location": "調藥室",
-          "activity": "調配藥水",
-          "has_special_cg_flag": false,
-          "raw": "調藥室（調配藥水）"
+          "activity": "站_調藥水",
+          "position": "實驗桌",
+          "sprite": "b_potion.png",
+          "note": null,
+          "period_label": "下午(13:00-18:00)"
         },
         "char_C": {
           "location": "客廳",
-          "activity": "跟兔娃娃說話",
-          "has_special_cg_flag": false,
-          "raw": "客廳（跟兔娃娃說話）"
+          "activity": "坐_兔娃娃對話(背)",
+          "position": "地毯",
+          "sprite": "c_sit_bunny_front.png",
+          "note": null,
+          "period_label": "下午(13:00-18:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形坐姿（抱膝發呆）",
+          "position": "研究桌旁",
+          "sprite": "e_slime_sit.png",
+          "note": "需先解鎖角色 E；可觸發線性對話／餵食彩蛋",
+          "period_label": "下午(13:00-18:00)"
+        }
       },
       {
-        "weekday": "Mon",
+        "weekday": "一",
         "period": "夜晚",
-        "period_label": "夜晚 (19:00-22:59)",
+        "period_label": "夜晚(19:00-22:59)",
         "char_A": {
           "location": "陽台",
-          "activity": "澆玫瑰花",
-          "has_special_cg_flag": true,
-          "raw": "陽台（澆玫瑰花）特CG"
+          "activity": "站_澆花",
+          "position": "花叢旁",
+          "sprite": "a_water_roses.png",
+          "note": "可觸發 evt_A_01 / move_A_01",
+          "period_label": "夜晚(19:00-22:59)"
         },
         "char_B": {
           "location": "調藥室",
-          "activity": "整理筆記／看書",
-          "has_special_cg_flag": false,
-          "raw": "調藥室（整理筆記／看書）"
+          "activity": "站_看書",
+          "position": "書櫃旁",
+          "sprite": "b_read.png",
+          "note": null,
+          "period_label": "夜晚(19:00-22:59)"
         },
         "char_C": {
           "location": "客廳",
-          "activity": "跟兔娃娃說話",
-          "has_special_cg_flag": false,
-          "raw": "客廳（跟兔娃娃說話）"
+          "activity": "站_抱兔娃娃(正)",
+          "position": "客廳中",
+          "sprite": "c_stand_bunny_back.png",
+          "note": null,
+          "period_label": "夜晚(19:00-22:59)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形站姿（靠近門口張望）",
+          "position": "密室門邊",
+          "sprite": "e_slime_stand.png",
+          "note": "需先解鎖角色 E；夜晚等待女主來找牠，可觸發線性對話／餵食彩蛋",
+          "period_label": "夜晚(19:00-22:59)"
+        }
       },
       {
-        "weekday": "Mon",
+        "weekday": "一",
         "period": "深夜",
-        "period_label": "深夜 (23:00-01:00)",
+        "period_label": "深夜(23:00-01:00)",
         "char_A": {
           "location": "花園",
-          "activity": "賞花",
-          "has_special_cg_flag": false,
-          "raw": "花園（賞花）"
+          "activity": "站_澆花",
+          "position": "玫瑰園",
+          "sprite": "a_water_roses.png",
+          "note": "可觸發 move_A_02",
+          "period_label": "深夜(23:00-01:00)"
         },
         "char_B": {
           "location": "調藥室密室",
-          "activity": "深夜研究",
-          "has_special_cg_flag": false,
-          "raw": "調藥室密室（深夜研究）"
+          "activity": "坐_看稻草人",
+          "position": "密室內",
+          "sprite": "b_doll.png",
+          "note": "好感≥70 可觸發 evt_B_03 / move_B_03",
+          "period_label": "深夜(23:00-01:00)"
         },
         "char_C": {
           "location": "男主 3 房間",
-          "activity": "忌妒",
-          "has_special_cg_flag": true,
-          "raw": "男主 3 房間（忌妒）特CG"
+          "activity": "躺_睡覺",
+          "position": "床",
+          "sprite": "c_sleep.png",
+          "note": "可觸發 evt_C_02 / move_C_02",
+          "period_label": "深夜(23:00-01:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室（偽裝）",
+          "activity": "縮回史萊姆團偽裝",
+          "position": "陰暗角落",
+          "sprite": "e_slime_blob.png",
+          "note": "深夜男主 B 在密室，躲回角落偽裝成普通史萊姆（不觸發人形互動）",
+          "period_label": "深夜(23:00-01:00)"
+        }
       },
       {
-        "weekday": "Tue",
+        "weekday": "二",
         "period": "上午",
-        "period_label": "上午 (08:00-12:00)",
+        "period_label": "上午(08:00-12:00)",
         "char_A": {
           "location": "地下堡壘",
-          "activity": "欣賞遺體",
-          "has_special_cg_flag": true,
-          "raw": "地下堡壘（欣賞遺體）特CG"
+          "activity": "站_手插口袋(背)",
+          "position": "堡壘內",
+          "sprite": "a_stand_back.png",
+          "note": "好感≥60 可觸發 evt_A_03 / move_A_03",
+          "period_label": "上午(08:00-12:00)"
         },
         "char_B": {
           "location": "廚房",
-          "activity": "煮咖啡",
-          "has_special_cg_flag": false,
-          "raw": "廚房（煮咖啡）"
+          "activity": "站_泡咖啡",
+          "position": "流理台",
+          "sprite": "b_coffee.png",
+          "note": "可觸發 evt_B_01 / move_B_01",
+          "period_label": "上午(08:00-12:00)"
         },
         "char_C": {
-          "location": "客廳",
-          "activity": "抱娃娃躺地上",
-          "has_special_cg_flag": false,
-          "raw": "客廳（抱娃娃躺地上）"
+          "location": "男主 3 房間",
+          "activity": "站_抱兔娃娃(正)",
+          "position": "房間中",
+          "sprite": "c_stand_bunny_back.png",
+          "note": "可觸發 evt_C_01 / move_C_01",
+          "period_label": "上午(08:00-12:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形站姿（歪頭好奇）",
+          "position": "密室中央",
+          "sprite": "e_slime_stand.png",
+          "note": "需先解鎖角色 E（調藥室三素材＋密室使用長劍）；可觸發線性對話／餵食彩蛋",
+          "period_label": "上午(08:00-12:00)"
+        }
       },
       {
-        "weekday": "Tue",
+        "weekday": "二",
         "period": "下午",
-        "period_label": "下午 (13:00-18:00)",
+        "period_label": "下午(13:00-18:00)",
         "char_A": {
           "location": "地下堡壘",
-          "activity": "欣賞遺體",
-          "has_special_cg_flag": true,
-          "raw": "地下堡壘（欣賞遺體）特CG"
+          "activity": "站_手插口袋(背)",
+          "position": "堡壘內",
+          "sprite": "a_stand_back.png",
+          "note": "好感≥60 可觸發 evt_A_03 / move_A_03",
+          "period_label": "下午(13:00-18:00)"
         },
         "char_B": {
           "location": "調藥室",
-          "activity": "調配藥水",
-          "has_special_cg_flag": false,
-          "raw": "調藥室（調配藥水）"
+          "activity": "站_調藥水",
+          "position": "實驗桌",
+          "sprite": "b_potion.png",
+          "note": null,
+          "period_label": "下午(13:00-18:00)"
         },
         "char_C": {
-          "location": "男主 3 房間",
-          "activity": "抱兔娃娃",
-          "has_special_cg_flag": false,
-          "raw": "男主 3 房間（抱兔娃娃）"
+          "location": "客廳",
+          "activity": "坐_兔娃娃對話(正)",
+          "position": "地毯",
+          "sprite": "c_sit_bunny_back.png",
+          "note": null,
+          "period_label": "下午(13:00-18:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "浴室",
+          "activity": "浴缸邊玩水（半融化）",
+          "position": "浴缸旁",
+          "sprite": "e_slime_water.png",
+          "note": "【彩蛋偶遇】喜歡潮濕環境，趁沒人時跑來浴室玩水（與 A/B/C 零撞期）",
+          "period_label": "下午(13:00-18:00)"
+        }
       },
       {
-        "weekday": "Tue",
+        "weekday": "二",
         "period": "夜晚",
-        "period_label": "夜晚 (19:00-22:59)",
+        "period_label": "夜晚(19:00-22:59)",
         "char_A": {
           "location": "客廳",
-          "activity": "躺沙發聽音樂",
-          "has_special_cg_flag": false,
-          "raw": "客廳（躺沙發聽音樂）"
+          "activity": "躺_沙發",
+          "position": "沙發",
+          "sprite": "a_sofa.png",
+          "note": null,
+          "period_label": "夜晚(19:00-22:59)"
         },
         "char_B": {
           "location": "廚房",
-          "activity": "煮咖啡",
-          "has_special_cg_flag": true,
-          "raw": "廚房（煮咖啡）特CG"
+          "activity": "站_泡咖啡",
+          "position": "流理台",
+          "sprite": "b_coffee.png",
+          "note": "可觸發 evt_B_01 / move_B_01",
+          "period_label": "夜晚(19:00-22:59)"
         },
         "char_C": {
           "location": "客廳",
-          "activity": "跟兔娃娃說話",
-          "has_special_cg_flag": false,
-          "raw": "客廳（跟兔娃娃說話）"
+          "activity": "坐_兔娃娃對話(背)",
+          "position": "地毯",
+          "sprite": "c_sit_bunny_front.png",
+          "note": null,
+          "period_label": "夜晚(19:00-22:59)"
         },
-        "note": "週二晚上大家都在一樓"
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形站姿（靠近門口張望）",
+          "position": "密室門邊",
+          "sprite": "e_slime_stand.png",
+          "note": "需先解鎖角色 E；夜晚等待女主來找牠，可觸發線性對話／餵食彩蛋",
+          "period_label": "夜晚(19:00-22:59)"
+        }
       },
       {
-        "weekday": "Tue",
+        "weekday": "二",
         "period": "深夜",
-        "period_label": "深夜 (23:00-01:00)",
+        "period_label": "深夜(23:00-01:00)",
         "char_A": {
           "location": "地下堡壘",
-          "activity": "欣賞遺體",
-          "has_special_cg_flag": true,
-          "raw": "地下堡壘（欣賞遺體）特CG"
+          "activity": "站_手插口袋(背)",
+          "position": "堡壘內",
+          "sprite": "a_stand_back.png",
+          "note": "好感≥60 可觸發 evt_A_03 / move_A_03",
+          "period_label": "深夜(23:00-01:00)"
         },
         "char_B": {
           "location": "調藥室密室",
-          "activity": "深夜研究",
-          "has_special_cg_flag": false,
-          "raw": "調藥室密室（深夜研究）"
+          "activity": "坐_看稻草人",
+          "position": "密室內",
+          "sprite": "b_doll.png",
+          "note": "好感≥70 可觸發 evt_B_03 / move_B_03",
+          "period_label": "深夜(23:00-01:00)"
         },
         "char_C": {
           "location": "男主 3 房間",
-          "activity": "忌妒",
-          "has_special_cg_flag": true,
-          "raw": "男主 3 房間（忌妒）特CG"
+          "activity": "躺_睡覺",
+          "position": "床",
+          "sprite": "c_sleep.png",
+          "note": "可觸發 evt_C_02 / move_C_02",
+          "period_label": "深夜(23:00-01:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室（偽裝）",
+          "activity": "縮回史萊姆團偽裝",
+          "position": "陰暗角落",
+          "sprite": "e_slime_blob.png",
+          "note": "深夜男主 B 在密室，躲回角落偽裝成普通史萊姆（不觸發人形互動）",
+          "period_label": "深夜(23:00-01:00)"
+        }
       },
       {
-        "weekday": "Wed",
+        "weekday": "三",
         "period": "上午",
-        "period_label": "上午 (08:00-12:00)",
+        "period_label": "上午(08:00-12:00)",
         "char_A": {
           "location": "男主 1 房間",
-          "activity": "睡覺",
-          "has_special_cg_flag": false,
-          "raw": "男主 1 房間（睡覺）"
+          "activity": "躺_睡覺",
+          "position": "床",
+          "sprite": "a_sleep.png",
+          "note": null,
+          "period_label": "上午(08:00-12:00)"
         },
         "char_B": {
           "location": "廚房",
-          "activity": "煮咖啡",
-          "has_special_cg_flag": false,
-          "raw": "廚房（煮咖啡）"
+          "activity": "站_泡咖啡",
+          "position": "流理台",
+          "sprite": "b_coffee.png",
+          "note": "可觸發 evt_B_01 / move_B_01",
+          "period_label": "上午(08:00-12:00)"
         },
         "char_C": {
           "location": "男主 3 房間",
-          "activity": "抱娃娃賴床",
-          "has_special_cg_flag": false,
-          "raw": "男主 3 房間（抱娃娃賴床）"
+          "activity": "坐_兔娃娃對話(正)",
+          "position": "地毯",
+          "sprite": "c_sit_bunny_back.png",
+          "note": "可觸發 evt_C_01 / move_C_01",
+          "period_label": "上午(08:00-12:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形站姿（歪頭好奇）",
+          "position": "密室中央",
+          "sprite": "e_slime_stand.png",
+          "note": "需先解鎖角色 E（調藥室三素材＋密室使用長劍）；可觸發線性對話／餵食彩蛋",
+          "period_label": "上午(08:00-12:00)"
+        }
       },
       {
-        "weekday": "Wed",
+        "weekday": "三",
         "period": "下午",
-        "period_label": "下午 (13:00-18:00)",
+        "period_label": "下午(13:00-18:00)",
         "char_A": {
-          "location": "浴室",
-          "activity": "戴耳機泡澡",
-          "has_special_cg_flag": false,
-          "raw": "浴室（戴耳機泡澡）"
+          "location": "客廳",
+          "activity": "躺_沙發",
+          "position": "沙發",
+          "sprite": "a_sofa.png",
+          "note": "避開與角色 B 浴室撞期",
+          "period_label": "下午(13:00-18:00)"
         },
         "char_B": {
           "location": "浴室",
-          "activity": "瘋狂洗手",
-          "has_special_cg_flag": true,
-          "raw": "浴室（瘋狂洗手）特CG"
+          "activity": "站_手插口袋",
+          "position": "洗手台旁",
+          "sprite": "b_idle.png",
+          "note": "可觸發 evt_B_02 / move_B_02",
+          "period_label": "下午(13:00-18:00)"
         },
         "char_C": {
           "location": "客廳",
-          "activity": "跟兔娃娃說話",
-          "has_special_cg_flag": false,
-          "raw": "客廳（跟兔娃娃說話）"
+          "activity": "站_抱兔娃娃(背)",
+          "position": "客廳中",
+          "sprite": "c_stand_bunny_front.png",
+          "note": null,
+          "period_label": "下午(13:00-18:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形坐姿（抱膝發呆）",
+          "position": "研究桌旁",
+          "sprite": "e_slime_sit.png",
+          "note": "需先解鎖角色 E；可觸發線性對話／餵食彩蛋",
+          "period_label": "下午(13:00-18:00)"
+        }
       },
       {
-        "weekday": "Wed",
+        "weekday": "三",
         "period": "夜晚",
-        "period_label": "夜晚 (19:00-22:59)",
+        "period_label": "夜晚(19:00-22:59)",
         "char_A": {
           "location": "花園",
-          "activity": "賞花",
-          "has_special_cg_flag": false,
-          "raw": "花園（賞花）"
+          "activity": "站_澆花",
+          "position": "玫瑰園",
+          "sprite": "a_water_roses.png",
+          "note": "可觸發 evt_A_02 / move_A_02",
+          "period_label": "夜晚(19:00-22:59)"
         },
         "char_B": {
           "location": "調藥室",
-          "activity": "整理筆記／看書",
-          "has_special_cg_flag": false,
-          "raw": "調藥室（整理筆記／看書）"
+          "activity": "站_調藥水",
+          "position": "實驗桌",
+          "sprite": "b_potion.png",
+          "note": null,
+          "period_label": "夜晚(19:00-22:59)"
         },
         "char_C": {
           "location": "客廳",
-          "activity": "跟兔娃娃說話",
-          "has_special_cg_flag": false,
-          "raw": "客廳（跟兔娃娃說話）"
+          "activity": "站_抱兔娃娃(正)",
+          "position": "客廳中",
+          "sprite": "c_stand_bunny_back.png",
+          "note": null,
+          "period_label": "夜晚(19:00-22:59)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形站姿（靠近門口張望）",
+          "position": "密室門邊",
+          "sprite": "e_slime_stand.png",
+          "note": "需先解鎖角色 E；夜晚等待女主來找牠，可觸發線性對話／餵食彩蛋",
+          "period_label": "夜晚(19:00-22:59)"
+        }
       },
       {
-        "weekday": "Wed",
+        "weekday": "三",
         "period": "深夜",
-        "period_label": "深夜 (23:00-01:00)",
+        "period_label": "深夜(23:00-01:00)",
         "char_A": {
           "location": "陽台",
-          "activity": "看月亮",
-          "has_special_cg_flag": false,
-          "raw": "陽台（看月亮）"
+          "activity": "站_澆花",
+          "position": "花叢旁",
+          "sprite": "a_water_roses.png",
+          "note": "可觸發 evt_A_01 / move_A_01",
+          "period_label": "深夜(23:00-01:00)"
         },
         "char_B": {
           "location": "調藥室密室",
-          "activity": "深夜研究",
-          "has_special_cg_flag": false,
-          "raw": "調藥室密室（深夜研究）"
+          "activity": "坐_看稻草人",
+          "position": "密室內",
+          "sprite": "b_doll.png",
+          "note": "好感≥70 可觸發 evt_B_03 / move_B_03",
+          "period_label": "深夜(23:00-01:00)"
         },
         "char_C": {
           "location": "男主 3 房間",
-          "activity": "忌妒",
-          "has_special_cg_flag": true,
-          "raw": "男主 3 房間（忌妒）特CG"
+          "activity": "躺_睡覺",
+          "position": "床",
+          "sprite": "c_sleep.png",
+          "note": "可觸發 evt_C_02 / move_C_02",
+          "period_label": "深夜(23:00-01:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室",
+          "activity": "好奇觀察藥水瓶",
+          "position": "實驗桌旁",
+          "sprite": "e_slime_sit.png",
+          "note": "【彩蛋偶遇】男主 B 在密室時，偷偷溜出密室看桌上的藥水瓶",
+          "period_label": "深夜(23:00-01:00)"
+        }
       },
       {
-        "weekday": "Thu",
+        "weekday": "四",
         "period": "上午",
-        "period_label": "上午 (08:00-12:00)",
+        "period_label": "上午(08:00-12:00)",
         "char_A": {
           "location": "男主 1 房間",
-          "activity": "睡覺",
-          "has_special_cg_flag": false,
-          "raw": "男主 1 房間（睡覺）"
+          "activity": "站_聽音樂",
+          "position": "窗邊",
+          "sprite": "a_stand_headphones.png",
+          "note": null,
+          "period_label": "上午(08:00-12:00)"
         },
         "char_B": {
           "location": "廚房",
-          "activity": "煮咖啡",
-          "has_special_cg_flag": false,
-          "raw": "廚房（煮咖啡）"
+          "activity": "站_泡咖啡",
+          "position": "流理台",
+          "sprite": "b_coffee.png",
+          "note": "可觸發 evt_B_01 / move_B_01",
+          "period_label": "上午(08:00-12:00)"
         },
         "char_C": {
           "location": "男主 3 房間",
-          "activity": "抱娃娃賴床",
-          "has_special_cg_flag": false,
-          "raw": "男主 3 房間（抱娃娃賴床）"
+          "activity": "坐_兔娃娃對話(背)",
+          "position": "地毯",
+          "sprite": "c_sit_bunny_front.png",
+          "note": "可觸發 evt_C_01 / move_C_01",
+          "period_label": "上午(08:00-12:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形站姿（歪頭好奇）",
+          "position": "密室中央",
+          "sprite": "e_slime_stand.png",
+          "note": "需先解鎖角色 E（調藥室三素材＋密室使用長劍）；可觸發線性對話／餵食彩蛋",
+          "period_label": "上午(08:00-12:00)"
+        }
       },
       {
-        "weekday": "Thu",
+        "weekday": "四",
         "period": "下午",
-        "period_label": "下午 (13:00-18:00)",
+        "period_label": "下午(13:00-18:00)",
         "char_A": {
           "location": "浴室",
-          "activity": "戴耳機泡澡",
-          "has_special_cg_flag": false,
-          "raw": "浴室（戴耳機泡澡）"
+          "activity": "坐_泡澡(背)",
+          "position": "浴缸",
+          "sprite": "a_bath.png",
+          "note": null,
+          "period_label": "下午(13:00-18:00)"
         },
         "char_B": {
           "location": "調藥室",
-          "activity": "調配藥水",
-          "has_special_cg_flag": false,
-          "raw": "調藥室（調配藥水）"
+          "activity": "站_調藥水",
+          "position": "實驗桌",
+          "sprite": "b_potion.png",
+          "note": null,
+          "period_label": "下午(13:00-18:00)"
         },
         "char_C": {
           "location": "男主 3 房間",
-          "activity": "抱兔娃娃",
-          "has_special_cg_flag": false,
-          "raw": "男主 3 房間（抱兔娃娃）"
+          "activity": "站_抱兔娃娃(正)",
+          "position": "房間中",
+          "sprite": "c_stand_bunny_back.png",
+          "note": null,
+          "period_label": "下午(13:00-18:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形坐姿（抱膝發呆）",
+          "position": "研究桌旁",
+          "sprite": "e_slime_sit.png",
+          "note": "需先解鎖角色 E；可觸發線性對話／餵食彩蛋",
+          "period_label": "下午(13:00-18:00)"
+        }
       },
       {
-        "weekday": "Thu",
+        "weekday": "四",
         "period": "夜晚",
-        "period_label": "夜晚 (19:00-22:59)",
+        "period_label": "夜晚(19:00-22:59)",
         "char_A": {
           "location": "花園",
-          "activity": "賞花",
-          "has_special_cg_flag": false,
-          "raw": "花園（賞花）"
+          "activity": "站_澆花",
+          "position": "玫瑰園",
+          "sprite": "a_water_roses.png",
+          "note": "可觸發 evt_A_02 / move_A_02",
+          "period_label": "夜晚(19:00-22:59)"
         },
         "char_B": {
           "location": "調藥室",
-          "activity": "整理筆記／看書",
-          "has_special_cg_flag": false,
-          "raw": "調藥室（整理筆記／看書）"
+          "activity": "站_看書",
+          "position": "書櫃旁",
+          "sprite": "b_read.png",
+          "note": null,
+          "period_label": "夜晚(19:00-22:59)"
         },
         "char_C": {
           "location": "客廳",
-          "activity": "跟兔娃娃說話",
-          "has_special_cg_flag": false,
-          "raw": "客廳（跟兔娃娃說話）"
+          "activity": "坐_兔娃娃對話(正)",
+          "position": "地毯",
+          "sprite": "c_sit_bunny_back.png",
+          "note": null,
+          "period_label": "夜晚(19:00-22:59)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形站姿（靠近門口張望）",
+          "position": "密室門邊",
+          "sprite": "e_slime_stand.png",
+          "note": "需先解鎖角色 E；夜晚等待女主來找牠，可觸發線性對話／餵食彩蛋",
+          "period_label": "夜晚(19:00-22:59)"
+        }
       },
       {
-        "weekday": "Thu",
+        "weekday": "四",
         "period": "深夜",
-        "period_label": "深夜 (23:00-01:00)",
+        "period_label": "深夜(23:00-01:00)",
         "char_A": {
           "location": "花園",
-          "activity": "賞花",
-          "has_special_cg_flag": false,
-          "raw": "花園（賞花）"
+          "activity": "站_澆花",
+          "position": "玫瑰園",
+          "sprite": "a_water_roses.png",
+          "note": "可觸發 evt_A_02 / move_A_02",
+          "period_label": "深夜(23:00-01:00)"
         },
         "char_B": {
           "location": "調藥室密室",
-          "activity": "深夜研究",
-          "has_special_cg_flag": false,
-          "raw": "調藥室密室（深夜研究）"
+          "activity": "坐_看稻草人",
+          "position": "密室內",
+          "sprite": "b_doll.png",
+          "note": "好感≥70 可觸發 evt_B_03 / move_B_03",
+          "period_label": "深夜(23:00-01:00)"
         },
         "char_C": {
           "location": "男主 3 房間",
-          "activity": "忌妒",
-          "has_special_cg_flag": true,
-          "raw": "男主 3 房間（忌妒）特CG"
+          "activity": "躺_睡覺",
+          "position": "床",
+          "sprite": "c_sleep.png",
+          "note": "可觸發 evt_C_02 / move_C_02",
+          "period_label": "深夜(23:00-01:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室（偽裝）",
+          "activity": "縮回史萊姆團偽裝",
+          "position": "陰暗角落",
+          "sprite": "e_slime_blob.png",
+          "note": "深夜男主 B 在密室，躲回角落偽裝成普通史萊姆（不觸發人形互動）",
+          "period_label": "深夜(23:00-01:00)"
+        }
       },
       {
-        "weekday": "Fri",
+        "weekday": "五",
         "period": "上午",
-        "period_label": "上午 (08:00-12:00)",
+        "period_label": "上午(08:00-12:00)",
         "char_A": {
           "location": "男主 1 房間",
-          "activity": "睡覺",
-          "has_special_cg_flag": false,
-          "raw": "男主 1 房間（睡覺）"
+          "activity": "躺_睡覺",
+          "position": "床",
+          "sprite": "a_sleep.png",
+          "note": null,
+          "period_label": "上午(08:00-12:00)"
         },
         "char_B": {
           "location": "廚房",
-          "activity": "煮咖啡",
-          "has_special_cg_flag": false,
-          "raw": "廚房（煮咖啡）"
+          "activity": "站_泡咖啡",
+          "position": "流理台",
+          "sprite": "b_coffee.png",
+          "note": "可觸發 evt_B_01 / move_B_01",
+          "period_label": "上午(08:00-12:00)"
         },
         "char_C": {
           "location": "客廳",
-          "activity": "抱娃娃躺地上",
-          "has_special_cg_flag": false,
-          "raw": "客廳（抱娃娃躺地上）"
+          "activity": "站_抱兔娃娃(正)",
+          "position": "客廳中",
+          "sprite": "c_stand_bunny_back.png",
+          "note": null,
+          "period_label": "上午(08:00-12:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "浴室",
+          "activity": "浴缸邊玩水（半融化）",
+          "position": "浴缸旁",
+          "sprite": "e_slime_water.png",
+          "note": "【彩蛋偶遇】喜歡潮濕環境，趁沒人時跑來浴室玩水（與 A/B/C 零撞期）",
+          "period_label": "上午(08:00-12:00)"
+        }
       },
       {
-        "weekday": "Fri",
+        "weekday": "五",
         "period": "下午",
-        "period_label": "下午 (13:00-18:00)",
+        "period_label": "下午(13:00-18:00)",
         "char_A": {
           "location": "浴室",
-          "activity": "戴耳機泡澡",
-          "has_special_cg_flag": false,
-          "raw": "浴室（戴耳機泡澡）"
+          "activity": "坐_泡澡(背)",
+          "position": "浴缸",
+          "sprite": "a_bath.png",
+          "note": null,
+          "period_label": "下午(13:00-18:00)"
         },
         "char_B": {
           "location": "調藥室",
-          "activity": "調配藥水",
-          "has_special_cg_flag": false,
-          "raw": "調藥室（調配藥水）"
+          "activity": "站_調藥水",
+          "position": "實驗桌",
+          "sprite": "b_potion.png",
+          "note": null,
+          "period_label": "下午(13:00-18:00)"
         },
         "char_C": {
           "location": "客廳",
-          "activity": "跟兔娃娃說話",
-          "has_special_cg_flag": false,
-          "raw": "客廳（跟兔娃娃說話）"
+          "activity": "坐_兔娃娃對話(正)",
+          "position": "地毯",
+          "sprite": "c_sit_bunny_back.png",
+          "note": null,
+          "period_label": "下午(13:00-18:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形坐姿（抱膝發呆）",
+          "position": "研究桌旁",
+          "sprite": "e_slime_sit.png",
+          "note": "需先解鎖角色 E；可觸發線性對話／餵食彩蛋",
+          "period_label": "下午(13:00-18:00)"
+        }
       },
       {
-        "weekday": "Fri",
+        "weekday": "五",
         "period": "夜晚",
-        "period_label": "夜晚 (19:00-22:59)",
+        "period_label": "夜晚(19:00-22:59)",
         "char_A": {
           "location": "陽台",
-          "activity": "澆玫瑰花",
-          "has_special_cg_flag": true,
-          "raw": "陽台（澆玫瑰花）特CG"
+          "activity": "站_澆花",
+          "position": "花叢旁",
+          "sprite": "a_water_roses.png",
+          "note": "可觸發 evt_A_01 / move_A_01",
+          "period_label": "夜晚(19:00-22:59)"
         },
         "char_B": {
           "location": "調藥室",
-          "activity": "整理筆記／看書",
-          "has_special_cg_flag": false,
-          "raw": "調藥室（整理筆記／看書）"
+          "activity": "站_調藥水",
+          "position": "實驗桌",
+          "sprite": "b_potion.png",
+          "note": null,
+          "period_label": "夜晚(19:00-22:59)"
         },
         "char_C": {
           "location": "廚房",
-          "activity": "跟兔娃娃說話",
-          "has_special_cg_flag": false,
-          "raw": "廚房（跟兔娃娃說話）"
+          "activity": "站_抱兔娃娃(背)",
+          "position": "餐桌旁",
+          "sprite": "c_stand_bunny_front.png",
+          "note": null,
+          "period_label": "夜晚(19:00-22:59)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形站姿（靠近門口張望）",
+          "position": "密室門邊",
+          "sprite": "e_slime_stand.png",
+          "note": "需先解鎖角色 E；夜晚等待女主來找牠，可觸發線性對話／餵食彩蛋",
+          "period_label": "夜晚(19:00-22:59)"
+        }
       },
       {
-        "weekday": "Fri",
+        "weekday": "五",
         "period": "深夜",
-        "period_label": "深夜 (23:00-01:00)",
+        "period_label": "深夜(23:00-01:00)",
         "char_A": {
           "location": "地下堡壘",
-          "activity": "欣賞遺體",
-          "has_special_cg_flag": true,
-          "raw": "地下堡壘（欣賞遺體）特CG"
+          "activity": "站_手插口袋(背)",
+          "position": "堡壘內",
+          "sprite": "a_stand_back.png",
+          "note": "好感≥60 可觸發 evt_A_03 / move_A_03",
+          "period_label": "深夜(23:00-01:00)"
         },
         "char_B": {
           "location": "調藥室密室",
-          "activity": "深夜研究",
-          "has_special_cg_flag": false,
-          "raw": "調藥室密室（深夜研究）"
+          "activity": "坐_看稻草人",
+          "position": "密室內",
+          "sprite": "b_doll.png",
+          "note": "好感≥70 可觸發 evt_B_03 / move_B_03",
+          "period_label": "深夜(23:00-01:00)"
         },
         "char_C": {
           "location": "男主 3 房間",
-          "activity": "忌妒",
-          "has_special_cg_flag": true,
-          "raw": "男主 3 房間（忌妒）特CG"
+          "activity": "躺_睡覺",
+          "position": "床",
+          "sprite": "c_sleep.png",
+          "note": "可觸發 evt_C_02 / move_C_02",
+          "period_label": "深夜(23:00-01:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室（偽裝）",
+          "activity": "縮回史萊姆團偽裝",
+          "position": "陰暗角落",
+          "sprite": "e_slime_blob.png",
+          "note": "深夜男主 B 在密室，躲回角落偽裝成普通史萊姆（不觸發人形互動）",
+          "period_label": "深夜(23:00-01:00)"
+        }
       },
       {
-        "weekday": "Sat",
+        "weekday": "六",
         "period": "上午",
-        "period_label": "上午 (08:00-12:00)",
+        "period_label": "上午(08:00-12:00)",
         "char_A": {
           "location": "男主 1 房間",
-          "activity": "睡覺",
-          "has_special_cg_flag": false,
-          "raw": "男主 1 房間（睡覺）"
+          "activity": "站_聽音樂",
+          "position": "窗邊",
+          "sprite": "a_stand_headphones.png",
+          "note": null,
+          "period_label": "上午(08:00-12:00)"
         },
         "char_B": {
-          "location": "調藥室密室",
-          "activity": "深夜研究",
-          "has_special_cg_flag": false,
-          "raw": "調藥室密室（深夜研究）"
+          "location": "男主 2 房間",
+          "activity": "坐_看書",
+          "position": "書桌",
+          "sprite": "b_seat.png",
+          "note": "週末上午回房看書",
+          "period_label": "上午(08:00-12:00)"
         },
         "char_C": {
           "location": "浴室",
-          "activity": "在上廁所",
-          "has_special_cg_flag": true,
-          "raw": "浴室（在上廁所）特CG"
+          "activity": "坐_馬桶",
+          "position": "馬桶",
+          "sprite": "c_toilet.png",
+          "note": "可觸發 evt_C_03 / move_C_03",
+          "period_label": "上午(08:00-12:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形站姿（歪頭好奇）",
+          "position": "密室中央",
+          "sprite": "e_slime_stand.png",
+          "note": "需先解鎖角色 E（調藥室三素材＋密室使用長劍）；可觸發線性對話／餵食彩蛋",
+          "period_label": "上午(08:00-12:00)"
+        }
       },
       {
-        "weekday": "Sat",
+        "weekday": "六",
         "period": "下午",
-        "period_label": "下午 (13:00-18:00)",
+        "period_label": "下午(13:00-18:00)",
         "char_A": {
-          "location": "浴室",
-          "activity": "戴耳機泡澡",
-          "has_special_cg_flag": false,
-          "raw": "浴室（戴耳機泡澡）"
+          "location": "男主 1 房間",
+          "activity": "坐_低頭",
+          "position": "床緣",
+          "sprite": "a_sit_front.png",
+          "note": "避開與角色 B 浴室撞期",
+          "period_label": "下午(13:00-18:00)"
         },
         "char_B": {
           "location": "浴室",
-          "activity": "瘋狂洗手",
-          "has_special_cg_flag": true,
-          "raw": "浴室（瘋狂洗手）特CG"
+          "activity": "站_手插口袋",
+          "position": "洗手台旁",
+          "sprite": "b_idle.png",
+          "note": "可觸發 evt_B_02 / move_B_02",
+          "period_label": "下午(13:00-18:00)"
         },
         "char_C": {
           "location": "客廳",
-          "activity": "跟兔娃娃說話",
-          "has_special_cg_flag": false,
-          "raw": "客廳（跟兔娃娃說話）"
+          "activity": "坐_兔娃娃對話(正)",
+          "position": "地毯",
+          "sprite": "c_sit_bunny_back.png",
+          "note": null,
+          "period_label": "下午(13:00-18:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形坐姿（抱膝發呆）",
+          "position": "研究桌旁",
+          "sprite": "e_slime_sit.png",
+          "note": "需先解鎖角色 E；可觸發線性對話／餵食彩蛋",
+          "period_label": "下午(13:00-18:00)"
+        }
       },
       {
-        "weekday": "Sat",
+        "weekday": "六",
         "period": "夜晚",
-        "period_label": "夜晚 (19:00-22:59)",
+        "period_label": "夜晚(19:00-22:59)",
         "char_A": {
           "location": "陽台",
-          "activity": "澆玫瑰花",
-          "has_special_cg_flag": true,
-          "raw": "陽台（澆玫瑰花）特CG"
+          "activity": "站_澆花",
+          "position": "花叢旁",
+          "sprite": "a_water_roses.png",
+          "note": "可觸發 evt_A_01 / move_A_01",
+          "period_label": "夜晚(19:00-22:59)"
         },
         "char_B": {
           "location": "調藥室",
-          "activity": "整理筆記／看書",
-          "has_special_cg_flag": false,
-          "raw": "調藥室（整理筆記／看書）"
+          "activity": "站_看書",
+          "position": "書櫃旁",
+          "sprite": "b_read.png",
+          "note": null,
+          "period_label": "夜晚(19:00-22:59)"
         },
         "char_C": {
           "location": "廚房",
-          "activity": "跟兔娃娃說話",
-          "has_special_cg_flag": false,
-          "raw": "廚房（跟兔娃娃說話）"
+          "activity": "站_抱兔娃娃(正)",
+          "position": "餐桌旁",
+          "sprite": "c_stand_bunny_back.png",
+          "note": null,
+          "period_label": "夜晚(19:00-22:59)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形站姿（靠近門口張望）",
+          "position": "密室門邊",
+          "sprite": "e_slime_stand.png",
+          "note": "需先解鎖角色 E；夜晚等待女主來找牠，可觸發線性對話／餵食彩蛋",
+          "period_label": "夜晚(19:00-22:59)"
+        }
       },
       {
-        "weekday": "Sat",
+        "weekday": "六",
         "period": "深夜",
-        "period_label": "深夜 (23:00-01:00)",
+        "period_label": "深夜(23:00-01:00)",
         "char_A": {
           "location": "地下堡壘",
-          "activity": "欣賞遺體",
-          "has_special_cg_flag": true,
-          "raw": "地下堡壘（欣賞遺體）特CG"
+          "activity": "站_手插口袋(背)",
+          "position": "堡壘內",
+          "sprite": "a_stand_back.png",
+          "note": "好感≥60 可觸發 evt_A_03 / move_A_03",
+          "period_label": "深夜(23:00-01:00)"
         },
         "char_B": {
           "location": "調藥室密室",
-          "activity": "深夜研究",
-          "has_special_cg_flag": false,
-          "raw": "調藥室密室（深夜研究）"
+          "activity": "坐_看稻草人",
+          "position": "密室內",
+          "sprite": "b_doll.png",
+          "note": "好感≥70 可觸發 evt_B_03 / move_B_03",
+          "period_label": "深夜(23:00-01:00)"
         },
         "char_C": {
           "location": "男主 3 房間",
-          "activity": "忌妒",
-          "has_special_cg_flag": true,
-          "raw": "男主 3 房間（忌妒）特CG"
+          "activity": "躺_睡覺",
+          "position": "床",
+          "sprite": "c_sleep.png",
+          "note": "可觸發 evt_C_02 / move_C_02",
+          "period_label": "深夜(23:00-01:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室",
+          "activity": "好奇觀察藥水瓶",
+          "position": "實驗桌旁",
+          "sprite": "e_slime_sit.png",
+          "note": "【彩蛋偶遇】男主 B 在密室時，偷偷溜出密室看桌上的藥水瓶",
+          "period_label": "深夜(23:00-01:00)"
+        }
       },
       {
-        "weekday": "Sun",
+        "weekday": "日",
         "period": "上午",
-        "period_label": "上午 (08:00-12:00)",
+        "period_label": "上午(08:00-12:00)",
         "char_A": {
           "location": "男主 1 房間",
-          "activity": "睡覺",
-          "has_special_cg_flag": false,
-          "raw": "男主 1 房間（睡覺）"
+          "activity": "躺_睡覺",
+          "position": "床",
+          "sprite": "a_sleep.png",
+          "note": null,
+          "period_label": "上午(08:00-12:00)"
         },
         "char_B": {
-          "location": "調藥室密室",
-          "activity": "深夜研究",
-          "has_special_cg_flag": false,
-          "raw": "調藥室密室（深夜研究）"
+          "location": "男主 2 房間",
+          "activity": "站_看書",
+          "position": "書櫃旁",
+          "sprite": "b_read.png",
+          "note": "週末上午回房看書",
+          "period_label": "上午(08:00-12:00)"
         },
         "char_C": {
           "location": "男主 3 房間",
-          "activity": "抱娃娃賴床",
-          "has_special_cg_flag": false,
-          "raw": "男主 3 房間（抱娃娃賴床）"
+          "activity": "坐_兔娃娃對話(正)",
+          "position": "地毯",
+          "sprite": "c_sit_bunny_back.png",
+          "note": "可觸發 evt_C_01 / move_C_01",
+          "period_label": "上午(08:00-12:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形站姿（歪頭好奇）",
+          "position": "密室中央",
+          "sprite": "e_slime_stand.png",
+          "note": "需先解鎖角色 E（調藥室三素材＋密室使用長劍）；可觸發線性對話／餵食彩蛋",
+          "period_label": "上午(08:00-12:00)"
+        }
       },
       {
-        "weekday": "Sun",
+        "weekday": "日",
         "period": "下午",
-        "period_label": "下午 (13:00-18:00)",
+        "period_label": "下午(13:00-18:00)",
         "char_A": {
           "location": "浴室",
-          "activity": "戴耳機泡澡",
-          "has_special_cg_flag": false,
-          "raw": "浴室（戴耳機泡澡）"
+          "activity": "坐_泡澡(背)",
+          "position": "浴缸",
+          "sprite": "a_bath.png",
+          "note": null,
+          "period_label": "下午(13:00-18:00)"
         },
         "char_B": {
           "location": "調藥室",
-          "activity": "調配藥水",
-          "has_special_cg_flag": false,
-          "raw": "調藥室（調配藥水）"
+          "activity": "站_調藥水",
+          "position": "實驗桌",
+          "sprite": "b_potion.png",
+          "note": null,
+          "period_label": "下午(13:00-18:00)"
         },
         "char_C": {
           "location": "客廳",
-          "activity": "跟兔娃娃說話",
-          "has_special_cg_flag": false,
-          "raw": "客廳（跟兔娃娃說話）"
+          "activity": "坐_兔娃娃對話(背)",
+          "position": "地毯",
+          "sprite": "c_sit_bunny_front.png",
+          "note": null,
+          "period_label": "下午(13:00-18:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形坐姿（抱膝發呆）",
+          "position": "研究桌旁",
+          "sprite": "e_slime_sit.png",
+          "note": "需先解鎖角色 E；可觸發線性對話／餵食彩蛋",
+          "period_label": "下午(13:00-18:00)"
+        }
       },
       {
-        "weekday": "Sun",
+        "weekday": "日",
         "period": "夜晚",
-        "period_label": "夜晚 (19:00-22:59)",
+        "period_label": "夜晚(19:00-22:59)",
         "char_A": {
           "location": "花園",
-          "activity": "賞花",
-          "has_special_cg_flag": false,
-          "raw": "花園（賞花）"
+          "activity": "站_澆花",
+          "position": "玫瑰園",
+          "sprite": "a_water_roses.png",
+          "note": "可觸發 evt_A_02 / move_A_02",
+          "period_label": "夜晚(19:00-22:59)"
         },
         "char_B": {
           "location": "調藥室",
-          "activity": "整理筆記／看書",
-          "has_special_cg_flag": false,
-          "raw": "調藥室（整理筆記／看書）"
+          "activity": "坐_看書",
+          "position": "桌旁",
+          "sprite": "b_seat.png",
+          "note": null,
+          "period_label": "夜晚(19:00-22:59)"
         },
         "char_C": {
           "location": "客廳",
-          "activity": "跟兔娃娃說話",
-          "has_special_cg_flag": false,
-          "raw": "客廳（跟兔娃娃說話）"
+          "activity": "站_抱兔娃娃(正)",
+          "position": "客廳中",
+          "sprite": "c_stand_bunny_back.png",
+          "note": null,
+          "period_label": "夜晚(19:00-22:59)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室",
+          "activity": "人形站姿（靠近門口張望）",
+          "position": "密室門邊",
+          "sprite": "e_slime_stand.png",
+          "note": "需先解鎖角色 E；夜晚等待女主來找牠，可觸發線性對話／餵食彩蛋",
+          "period_label": "夜晚(19:00-22:59)"
+        }
       },
       {
-        "weekday": "Sun",
+        "weekday": "日",
         "period": "深夜",
-        "period_label": "深夜 (23:00-01:00)",
+        "period_label": "深夜(23:00-01:00)",
         "char_A": {
           "location": "陽台",
-          "activity": "看月亮",
-          "has_special_cg_flag": false,
-          "raw": "陽台（看月亮）"
+          "activity": "站_澆花",
+          "position": "花叢旁",
+          "sprite": "a_water_roses.png",
+          "note": "可觸發 evt_A_01 / move_A_01",
+          "period_label": "深夜(23:00-01:00)"
         },
         "char_B": {
           "location": "調藥室密室",
-          "activity": "深夜研究",
-          "has_special_cg_flag": false,
-          "raw": "調藥室密室（深夜研究）"
+          "activity": "坐_看稻草人",
+          "position": "密室內",
+          "sprite": "b_doll.png",
+          "note": "好感≥70 可觸發 evt_B_03 / move_B_03",
+          "period_label": "深夜(23:00-01:00)"
         },
         "char_C": {
           "location": "男主 3 房間",
-          "activity": "忌妒",
-          "has_special_cg_flag": true,
-          "raw": "男主 3 房間（忌妒）特CG"
+          "activity": "躺_睡覺",
+          "position": "床",
+          "sprite": "c_sleep.png",
+          "note": "可觸發 evt_C_02 / move_C_02",
+          "period_label": "深夜(23:00-01:00)"
         },
-        "note": null
+        "char_E": {
+          "location": "調藥室密室（偽裝）",
+          "activity": "縮回史萊姆團偽裝",
+          "position": "陰暗角落",
+          "sprite": "e_slime_blob.png",
+          "note": "深夜男主 B 在密室，躲回角落偽裝成普通史萊姆（不觸發人形互動）",
+          "period_label": "深夜(23:00-01:00)"
+        }
       }
     ]
   },
   "art_manifest": {
-    "source_sheet": "美術清單",
-    "total_slots": 148,
+    "source_sheet": "美術清單(場景)",
+    "total_slots": 213,
     "summary_by_category": {
-      "BG 背景": 10,
-      "LIGHT 光影": 30,
+      "BG 背景": 18,
+      "LIGHT 光影": 28,
       "FG 前景": 8,
-      "SPRITE 日常人物": 22,
-      "PORTRAIT 對話立繪": 9,
-      "ITEM 道具": 11,
-      "CG 事件": 9,
+      "小型立繪": 29,
+      "大型立繪": 11,
+      "ITEM 道具": 24,
+      "CG 事件": 11,
       "MINI 小遊戲": 9,
-      "UI 介面": 14,
-      "SYSTEM 系統": 3,
-      "MOVE 演出預留": 23
+      "UI 介面": 44,
+      "SYSTEM 系統": 2,
+      "END 結局": 5,
+      "MOVE 小動畫": 24
     },
     "summary_by_phase": {
-      "P1 基礎": 28,
-      "P3 完整": 42,
-      "P2 玩法": 55,
-      "P4 待確認": 23
+      "P1 基礎": 45,
+      "P3 完整": 51,
+      "P2 玩法": 93,
+      "P4 擴充": 24
+    },
+    "summary_by_status": {
+      "待上色": 18,
+      "待繪製": 160,
+      "已完成": 35
     },
     "assets": [
       {
         "id": "ART-001",
         "category": "BG 背景",
-        "name": "客廳＋浴室",
-        "filename": "bg_1f_living_bath.png",
+        "name": "客廳",
+        "description": "living_room",
+        "filename": "bg_living_room.png",
         "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
         "phase": "P1 基礎",
-        "status": "待繪製",
-        "basis": "城堡區域；美術清單",
-        "notes": "living_room / bathroom；固定背景，不畫人物及可拾取物"
+        "notes": "開燈｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-002",
         "category": "LIGHT 光影",
-        "name": "客廳＋浴室・下午",
-        "filename": "light_1f_living_bath_afternoon.png",
+        "name": "客廳・下午",
+        "description": "living_room_afternoon",
+        "filename": "light_living_room_afternoon.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "開燈 & 窗戶照進夕陽光"
       },
       {
         "id": "ART-003",
         "category": "LIGHT 光影",
-        "name": "客廳＋浴室・夜晚",
-        "filename": "light_1f_living_bath_evening.png",
+        "name": "客廳・夜晚/深夜",
+        "description": "living_room_night",
+        "filename": "light_living_room_night.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "開燈 & 窗戶外漆黑"
       },
       {
         "id": "ART-004",
-        "category": "LIGHT 光影",
-        "name": "客廳＋浴室・深夜",
-        "filename": "light_1f_living_bath_midnight.png",
-        "spec": "2560×1440 透明",
-        "phase": "P3 完整",
-        "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "category": "BG 背景",
+        "name": "廚房",
+        "description": "kitchen",
+        "filename": "bg_kitchen.png",
+        "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
+        "phase": "P1 基礎",
+        "notes": "開燈｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-005",
-        "category": "BG 背景",
-        "name": "廚房",
-        "filename": "bg_1f_kitchen.png",
-        "spec": "2560×1440",
-        "phase": "P1 基礎",
+        "category": "LIGHT 光影",
+        "name": "廚房・下午",
+        "description": "kitchen_afternoon",
+        "filename": "light_kitchen_afternoon.png",
+        "spec": "2560×1440 透明",
         "status": "待繪製",
-        "basis": "城堡區域；美術清單",
-        "notes": "kitchen；固定背景，不畫人物及可拾取物"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "開燈 & 窗戶照進夕陽光"
       },
       {
         "id": "ART-006",
         "category": "LIGHT 光影",
-        "name": "廚房・下午",
-        "filename": "light_1f_kitchen_afternoon.png",
+        "name": "廚房・夜晚/深夜",
+        "description": "kitchen_night",
+        "filename": "light_kitchen_night.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "開燈 & 窗戶外漆黑"
       },
       {
         "id": "ART-007",
-        "category": "LIGHT 光影",
-        "name": "廚房・夜晚",
-        "filename": "light_1f_kitchen_evening.png",
-        "spec": "2560×1440 透明",
-        "phase": "P3 完整",
-        "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "category": "BG 背景",
+        "name": "浴室",
+        "description": "bathroom",
+        "filename": "bg_bathroom.png",
+        "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
+        "phase": "P1 基礎",
+        "notes": "開燈｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-008",
         "category": "LIGHT 光影",
-        "name": "廚房・深夜",
-        "filename": "light_1f_kitchen_midnight.png",
+        "name": "浴室・下午",
+        "description": "bathroom_afternoon",
+        "filename": "light_bathroom_afternoon.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "開燈 & 窗戶照進夕陽光"
       },
       {
         "id": "ART-009",
-        "category": "BG 背景",
-        "name": "男主3房間",
-        "filename": "bg_1f_char_c.png",
-        "spec": "2560×1440",
-        "phase": "P1 基礎",
+        "category": "LIGHT 光影",
+        "name": "浴室・夜晚/深夜",
+        "description": "bathroom_night",
+        "filename": "light_bathroom_night.png",
+        "spec": "2560×1440 透明",
         "status": "待繪製",
-        "basis": "城堡區域；美術清單",
-        "notes": "room_charC；固定背景，不畫人物及可拾取物"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "開燈 & 窗戶外漆黑"
       },
       {
         "id": "ART-010",
-        "category": "LIGHT 光影",
-        "name": "男主3房間・下午",
-        "filename": "light_1f_char_c_afternoon.png",
-        "spec": "2560×1440 透明",
-        "phase": "P3 完整",
-        "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "category": "BG 背景",
+        "name": "男主 3 房間",
+        "description": "room_charC",
+        "filename": "bg_room_charC.png",
+        "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
+        "phase": "P1 基礎",
+        "notes": "開燈｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-011",
-        "category": "LIGHT 光影",
-        "name": "男主3房間・夜晚",
-        "filename": "light_1f_char_c_evening.png",
-        "spec": "2560×1440 透明",
-        "phase": "P3 完整",
-        "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "category": "BG 背景",
+        "name": "2F 樓梯口",
+        "description": "2f_stairs",
+        "filename": "bg_2f_stairs.png",
+        "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
+        "phase": "P1 基礎",
+        "notes": "開燈｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-012",
-        "category": "LIGHT 光影",
-        "name": "男主3房間・深夜",
-        "filename": "light_1f_char_c_midnight.png",
-        "spec": "2560×1440 透明",
-        "phase": "P3 完整",
-        "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "category": "BG 背景",
+        "name": "男主 2 房間",
+        "description": "room_charB",
+        "filename": "bg_room_charB.png",
+        "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
+        "phase": "P1 基礎",
+        "notes": "開燈｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-013",
-        "category": "BG 背景",
-        "name": "女主房間",
-        "filename": "bg_2f_mc.png",
-        "spec": "2560×1440",
-        "phase": "P1 基礎",
+        "category": "LIGHT 光影",
+        "name": "男主 2 房間・下午",
+        "description": "room_charB_afternoon",
+        "filename": "light_room_charB_afternoon.png",
+        "spec": "2560×1440 透明",
         "status": "待繪製",
-        "basis": "城堡區域；美術清單",
-        "notes": "room_mc；固定背景，不畫人物及可拾取物"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "開燈 & 窗戶照進夕陽光"
       },
       {
         "id": "ART-014",
         "category": "LIGHT 光影",
-        "name": "女主房間・下午",
-        "filename": "light_2f_mc_afternoon.png",
+        "name": "男主 2 房間・夜晚/深夜",
+        "description": "room_charB_night",
+        "filename": "light_room_charB_night.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "開燈 & 窗戶外漆黑"
       },
       {
         "id": "ART-015",
-        "category": "LIGHT 光影",
-        "name": "女主房間・夜晚",
-        "filename": "light_2f_mc_evening.png",
-        "spec": "2560×1440 透明",
-        "phase": "P3 完整",
-        "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "category": "BG 背景",
+        "name": "調藥室",
+        "description": "lab",
+        "filename": "bg_lab.png",
+        "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
+        "phase": "P1 基礎",
+        "notes": "開燈｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-016",
-        "category": "LIGHT 光影",
-        "name": "女主房間・深夜",
-        "filename": "light_2f_mc_midnight.png",
-        "spec": "2560×1440 透明",
-        "phase": "P3 完整",
-        "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "category": "BG 背景",
+        "name": "調藥室密室",
+        "description": "lab_secret",
+        "filename": "bg_lab_secret.png",
+        "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
+        "phase": "P1 基礎",
+        "notes": "本來就稍微昏暗｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-017",
-        "category": "BG 背景",
-        "name": "男主1房間＋陽台",
-        "filename": "bg_2f_char_a_balcony.png",
-        "spec": "2560×1440",
-        "phase": "P1 基礎",
+        "category": "LIGHT 光影",
+        "name": "調藥室密室・下午",
+        "description": "lab_secret_afternoon",
+        "filename": "light_lab_secret_afternoon.png",
+        "spec": "2560×1440 透明",
         "status": "待繪製",
-        "basis": "城堡區域；美術清單",
-        "notes": "room_charA / balcony；固定背景，不畫人物及可拾取物"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "本來就稍微昏暗 & 窗戶照進夕陽光"
       },
       {
         "id": "ART-018",
         "category": "LIGHT 光影",
-        "name": "男主1房間＋陽台・下午",
-        "filename": "light_2f_char_a_balcony_afternoon.png",
+        "name": "調藥室密室・夜晚/深夜",
+        "description": "lab_secret_night",
+        "filename": "light_lab_secret_night.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "本來就稍微昏暗 & 窗戶外漆黑"
       },
       {
         "id": "ART-019",
-        "category": "LIGHT 光影",
-        "name": "男主1房間＋陽台・夜晚",
-        "filename": "light_2f_char_a_balcony_evening.png",
-        "spec": "2560×1440 透明",
-        "phase": "P3 完整",
-        "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "category": "BG 背景",
+        "name": "2F 長廊",
+        "description": "2f_hallway",
+        "filename": "bg_2f_hallway.png",
+        "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
+        "phase": "P1 基礎",
+        "notes": "開燈｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-020",
         "category": "LIGHT 光影",
-        "name": "男主1房間＋陽台・深夜",
-        "filename": "light_2f_char_a_balcony_midnight.png",
+        "name": "2F 長廊・下午",
+        "description": "2f_hallway_afternoon",
+        "filename": "light_2f_hallway_afternoon.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "開燈 & 窗戶照進夕陽光"
       },
       {
         "id": "ART-021",
-        "category": "BG 背景",
-        "name": "男主2房間",
-        "filename": "bg_2f_char_b.png",
-        "spec": "2560×1440",
-        "phase": "P1 基礎",
+        "category": "LIGHT 光影",
+        "name": "2F 長廊・夜晚/深夜",
+        "description": "2f_hallway_night",
+        "filename": "light_2f_hallway_night.png",
+        "spec": "2560×1440 透明",
         "status": "待繪製",
-        "basis": "城堡區域；美術清單",
-        "notes": "room_charB；固定背景，不畫人物及可拾取物"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "開燈 & 窗戶外漆黑"
       },
       {
         "id": "ART-022",
-        "category": "LIGHT 光影",
-        "name": "男主2房間・下午",
-        "filename": "light_2f_char_b_afternoon.png",
-        "spec": "2560×1440 透明",
-        "phase": "P3 完整",
-        "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "category": "BG 背景",
+        "name": "女主房間",
+        "description": "room_mc",
+        "filename": "bg_room_mc.png",
+        "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
+        "phase": "P1 基礎",
+        "notes": "開燈｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-023",
         "category": "LIGHT 光影",
-        "name": "男主2房間・夜晚",
-        "filename": "light_2f_char_b_evening.png",
+        "name": "女主房間・下午",
+        "description": "room_mc_afternoon",
+        "filename": "light_room_mc_afternoon.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "開燈 & 窗戶照進夕陽光"
       },
       {
         "id": "ART-024",
         "category": "LIGHT 光影",
-        "name": "男主2房間・深夜",
-        "filename": "light_2f_char_b_midnight.png",
+        "name": "女主房間・夜晚/深夜",
+        "description": "room_mc_night",
+        "filename": "light_room_mc_night.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "開燈 & 窗戶外漆黑"
       },
       {
         "id": "ART-025",
         "category": "BG 背景",
-        "name": "調藥室",
-        "filename": "bg_2f_lab.png",
+        "name": "男主 1 房間",
+        "description": "room_charA",
+        "filename": "bg_room_charA.png",
         "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
         "phase": "P1 基礎",
-        "status": "待繪製",
-        "basis": "城堡區域；美術清單",
-        "notes": "lab；固定背景，不畫人物及可拾取物"
+        "notes": "開燈｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-026",
         "category": "LIGHT 光影",
-        "name": "調藥室・下午",
-        "filename": "light_2f_lab_afternoon.png",
+        "name": "男主 1 房間・下午",
+        "description": "room_charA_afternoon",
+        "filename": "light_room_charA_afternoon.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "開燈 & 窗戶照進夕陽光"
       },
       {
         "id": "ART-027",
         "category": "LIGHT 光影",
-        "name": "調藥室・夜晚",
-        "filename": "light_2f_lab_evening.png",
+        "name": "男主 1 房間・夜晚/深夜",
+        "description": "room_charA_night",
+        "filename": "light_room_charA_night.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "開燈 & 窗戶外漆黑"
       },
       {
         "id": "ART-028",
-        "category": "LIGHT 光影",
-        "name": "調藥室・深夜",
-        "filename": "light_2f_lab_midnight.png",
-        "spec": "2560×1440 透明",
-        "phase": "P3 完整",
-        "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "category": "BG 背景",
+        "name": "陽台",
+        "description": "balcony",
+        "filename": "bg_balcony.png",
+        "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
+        "phase": "P1 基礎",
+        "notes": "日光｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-029",
-        "category": "BG 背景",
-        "name": "調藥室密室",
-        "filename": "bg_2f_lab_secret.png",
-        "spec": "2560×1440",
-        "phase": "P1 基礎",
+        "category": "LIGHT 光影",
+        "name": "陽台・下午",
+        "description": "balcony_afternoon",
+        "filename": "light_balcony_afternoon.png",
+        "spec": "2560×1440 透明",
         "status": "待繪製",
-        "basis": "城堡區域；美術清單",
-        "notes": "lab_secret；固定背景，不畫人物及可拾取物"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "夕陽光"
       },
       {
         "id": "ART-030",
         "category": "LIGHT 光影",
-        "name": "調藥室密室・下午",
-        "filename": "light_2f_lab_secret_afternoon.png",
+        "name": "陽台・夜晚/深夜",
+        "description": "balcony_night",
+        "filename": "light_balcony_night.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "夜景"
       },
       {
         "id": "ART-031",
-        "category": "LIGHT 光影",
-        "name": "調藥室密室・夜晚",
-        "filename": "light_2f_lab_secret_evening.png",
-        "spec": "2560×1440 透明",
-        "phase": "P3 完整",
-        "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "category": "BG 背景",
+        "name": "3F 閣樓",
+        "description": "3f_attic",
+        "filename": "bg_3f_attic.png",
+        "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
+        "phase": "P1 基礎",
+        "notes": "本來就稍微昏暗｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-032",
         "category": "LIGHT 光影",
-        "name": "調藥室密室・深夜",
-        "filename": "light_2f_lab_secret_midnight.png",
+        "name": "3F 閣樓・下午",
+        "description": "3f_attic_afternoon",
+        "filename": "light_3f_attic_afternoon.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "本來就稍微昏暗 & 窗戶照進夕陽光"
       },
       {
         "id": "ART-033",
-        "category": "BG 背景",
-        "name": "花園",
-        "filename": "bg_garden.png",
-        "spec": "2560×1440",
-        "phase": "P1 基礎",
+        "category": "LIGHT 光影",
+        "name": "3F 閣樓・夜晚/深夜",
+        "description": "3f_attic_night",
+        "filename": "light_3f_attic_night.png",
+        "spec": "2560×1440 透明",
         "status": "待繪製",
-        "basis": "城堡區域；美術清單",
-        "notes": "garden；固定背景，不畫人物及可拾取物"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "本來就稍微昏暗 & 窗戶外漆黑"
       },
       {
         "id": "ART-034",
-        "category": "LIGHT 光影",
-        "name": "花園・下午",
-        "filename": "light_garden_afternoon.png",
-        "spec": "2560×1440 透明",
-        "phase": "P3 完整",
-        "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "category": "BG 背景",
+        "name": "城堡門口",
+        "description": "castle_gate",
+        "filename": "bg_castle_gate.png",
+        "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
+        "phase": "P1 基礎",
+        "notes": "日光｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-035",
         "category": "LIGHT 光影",
-        "name": "花園・夜晚",
-        "filename": "light_garden_evening.png",
+        "name": "城堡門口・下午",
+        "description": "castle_gate_afternoon",
+        "filename": "light_castle_gate_afternoon.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "夕陽光"
       },
       {
         "id": "ART-036",
         "category": "LIGHT 光影",
-        "name": "花園・深夜",
-        "filename": "light_garden_midnight.png",
+        "name": "城堡門口・夜晚/深夜",
+        "description": "castle_gate_night",
+        "filename": "light_castle_gate_night.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "夜景"
       },
       {
         "id": "ART-037",
         "category": "BG 背景",
-        "name": "地下堡壘",
-        "filename": "bg_basement.png",
+        "name": "花園",
+        "description": "garden",
+        "filename": "bg_garden.png",
         "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
         "phase": "P1 基礎",
-        "status": "待繪製",
-        "basis": "城堡區域；美術清單",
-        "notes": "basement；固定背景，不畫人物及可拾取物"
+        "notes": "日光｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-038",
         "category": "LIGHT 光影",
-        "name": "地下堡壘・下午",
-        "filename": "light_basement_afternoon.png",
+        "name": "花園・下午",
+        "description": "garden_afternoon",
+        "filename": "light_garden_afternoon.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "夕陽光"
       },
       {
         "id": "ART-039",
         "category": "LIGHT 光影",
-        "name": "地下堡壘・夜晚",
-        "filename": "light_basement_evening.png",
+        "name": "花園・夜晚/深夜",
+        "description": "garden_night",
+        "filename": "light_garden_night.png",
         "spec": "2560×1440 透明",
-        "phase": "P3 完整",
         "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "夜景"
       },
       {
         "id": "ART-040",
-        "category": "LIGHT 光影",
-        "name": "地下堡壘・深夜",
-        "filename": "light_basement_midnight.png",
-        "spec": "2560×1440 透明",
-        "phase": "P3 完整",
-        "status": "待繪製",
-        "basis": "切換時段；建議",
-        "notes": "上午用基礎背景；密閉區域可共用或省略，先確認效果"
+        "category": "BG 背景",
+        "name": "教堂",
+        "description": "church",
+        "filename": "bg_church.png",
+        "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
+        "phase": "P1 基礎",
+        "notes": "開燈｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-041",
-        "category": "FG 前景",
-        "name": "浴缸前沿",
-        "filename": "fg_bath_tub.png",
-        "spec": "依背景裁切；透明",
-        "phase": "P2 玩法",
+        "category": "LIGHT 光影",
+        "name": "教堂・下午",
+        "description": "church_afternoon",
+        "filename": "light_church_afternoon.png",
+        "spec": "2560×1440 透明",
         "status": "待繪製",
-        "basis": "日常週表；建議",
-        "notes": "與背景同座標對齊；僅在人物需遮擋時製作"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "開燈 & 窗戶照進夕陽光"
       },
       {
         "id": "ART-042",
-        "category": "FG 前景",
-        "name": "客廳沙發前沿",
-        "filename": "fg_living_sofa.png",
-        "spec": "依背景裁切；透明",
-        "phase": "P2 玩法",
+        "category": "LIGHT 光影",
+        "name": "教堂・夜晚/深夜",
+        "description": "church_night",
+        "filename": "light_church_night.png",
+        "spec": "2560×1440 透明",
         "status": "待繪製",
-        "basis": "日常週表；建議",
-        "notes": "與背景同座標對齊；僅在人物需遮擋時製作"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "開燈 & 窗戶外漆黑"
       },
       {
         "id": "ART-043",
-        "category": "FG 前景",
-        "name": "男主1床沿",
-        "filename": "fg_char_a_bed.png",
-        "spec": "依背景裁切；透明",
-        "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "日常週表；建議",
-        "notes": "與背景同座標對齊；僅在人物需遮擋時製作"
+        "category": "BG 背景",
+        "name": "告解室",
+        "description": "confessional",
+        "filename": "bg_confessional.png",
+        "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
+        "phase": "P1 基礎",
+        "notes": "本來就稍微昏暗｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-044",
-        "category": "FG 前景",
-        "name": "男主3床沿",
-        "filename": "fg_char_c_bed.png",
-        "spec": "依背景裁切；透明",
-        "phase": "P2 玩法",
+        "category": "LIGHT 光影",
+        "name": "告解室・下午",
+        "description": "confessional_afternoon",
+        "filename": "light_confessional_afternoon.png",
+        "spec": "2560×1440 透明",
         "status": "待繪製",
-        "basis": "日常週表；建議",
-        "notes": "與背景同座標對齊；僅在人物需遮擋時製作"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "本來就稍微昏暗 & 窗戶照進夕陽光"
       },
       {
         "id": "ART-045",
-        "category": "FG 前景",
-        "name": "廚房檯面",
-        "filename": "fg_kitchen_counter.png",
-        "spec": "依背景裁切；透明",
-        "phase": "P2 玩法",
+        "category": "LIGHT 光影",
+        "name": "告解室・夜晚/深夜",
+        "description": "confessional_night",
+        "filename": "light_confessional_night.png",
+        "spec": "2560×1440 透明",
         "status": "待繪製",
-        "basis": "日常週表；建議",
-        "notes": "與背景同座標對齊；僅在人物需遮擋時製作"
+        "basis": "區域+時段",
+        "phase": "P3 完整",
+        "notes": "本來就稍微昏暗 & 窗戶外漆黑"
       },
       {
         "id": "ART-046",
-        "category": "FG 前景",
-        "name": "調藥室桌沿",
-        "filename": "fg_lab_table.png",
-        "spec": "依背景裁切；透明",
-        "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "日常週表；建議",
-        "notes": "與背景同座標對齊；僅在人物需遮擋時製作"
+        "category": "BG 背景",
+        "name": "地下堡壘",
+        "description": "basement",
+        "filename": "bg_basement.png",
+        "spec": "2560×1440",
+        "status": "待上色",
+        "basis": "區域",
+        "phase": "P1 基礎",
+        "notes": "開燈｜線稿與倍率已完成於 art/room(color pending)/"
       },
       {
         "id": "ART-047",
         "category": "FG 前景",
-        "name": "密室研究桌",
-        "filename": "fg_secret_table.png",
-        "spec": "依背景裁切；透明",
-        "phase": "P2 玩法",
+        "name": "浴缸前沿",
+        "description": "bathroom",
+        "filename": "fg_bath_tub.png",
+        "spec": "依背景裁切 透明",
         "status": "待繪製",
-        "basis": "日常週表；建議",
-        "notes": "與背景同座標對齊；僅在人物需遮擋時製作"
+        "basis": "區域+人物遮擋",
+        "phase": "P2 玩法",
+        "notes": "與背景同座標對齊；僅在人物需被家具遮擋時製作"
       },
       {
         "id": "ART-048",
         "category": "FG 前景",
-        "name": "陽台欄杆",
-        "filename": "fg_balcony_rail.png",
-        "spec": "依背景裁切；透明",
-        "phase": "P2 玩法",
+        "name": "客廳沙發前沿",
+        "description": "living_room",
+        "filename": "fg_living_sofa.png",
+        "spec": "依背景裁切 透明",
         "status": "待繪製",
-        "basis": "日常週表；建議",
-        "notes": "與背景同座標對齊；僅在人物需遮擋時製作"
+        "basis": "區域+人物遮擋",
+        "phase": "P2 玩法",
+        "notes": "與背景同座標對齊；僅在人物需被家具遮擋時製作"
       },
       {
         "id": "ART-049",
-        "category": "SPRITE 日常人物",
-        "name": "男主1・睡覺",
-        "filename": "spr_char_a_sleep.png",
-        "spec": "比例測試後定；透明",
-        "phase": "P2 玩法",
+        "category": "FG 前景",
+        "name": "男主 1 床沿",
+        "description": "room_charA",
+        "filename": "fg_char_a_bed.png",
+        "spec": "依背景裁切 透明",
         "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "basis": "區域+人物遮擋",
+        "phase": "P2 玩法",
+        "notes": "與背景同座標對齊；僅在人物需被家具遮擋時製作"
       },
       {
         "id": "ART-050",
-        "category": "SPRITE 日常人物",
-        "name": "男主1・戴耳機泡澡",
-        "filename": "spr_char_a_bath.png",
-        "spec": "比例測試後定；透明",
-        "phase": "P2 玩法",
+        "category": "FG 前景",
+        "name": "男主 3 床沿",
+        "description": "room_charC",
+        "filename": "fg_char_c_bed.png",
+        "spec": "依背景裁切 透明",
         "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "basis": "區域+人物遮擋",
+        "phase": "P2 玩法",
+        "notes": "與背景同座標對齊；僅在人物需被家具遮擋時製作"
       },
       {
         "id": "ART-051",
-        "category": "SPRITE 日常人物",
-        "name": "男主1・澆玫瑰花",
-        "filename": "spr_char_a_water_roses.png",
-        "spec": "比例測試後定；透明",
-        "phase": "P2 玩法",
+        "category": "FG 前景",
+        "name": "廚房檯面",
+        "description": "kitchen",
+        "filename": "fg_kitchen_counter.png",
+        "spec": "依背景裁切 透明",
         "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "basis": "區域+人物遮擋",
+        "phase": "P2 玩法",
+        "notes": "與背景同座標對齊；僅在人物需被家具遮擋時製作"
       },
       {
         "id": "ART-052",
-        "category": "SPRITE 日常人物",
-        "name": "男主1・賞花",
-        "filename": "spr_char_a_flowers.png",
-        "spec": "比例測試後定；透明",
-        "phase": "P2 玩法",
+        "category": "FG 前景",
+        "name": "調藥室桌沿",
+        "description": "lab",
+        "filename": "fg_lab_table.png",
+        "spec": "依背景裁切 透明",
         "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "basis": "區域+人物遮擋",
+        "phase": "P2 玩法",
+        "notes": "與背景同座標對齊；僅在人物需被家具遮擋時製作"
       },
       {
         "id": "ART-053",
-        "category": "SPRITE 日常人物",
-        "name": "男主1・欣賞遺體",
-        "filename": "spr_char_a_observe.png",
-        "spec": "比例測試後定；透明",
-        "phase": "P2 玩法",
+        "category": "FG 前景",
+        "name": "密室研究桌",
+        "description": "lab_secret",
+        "filename": "fg_secret_table.png",
+        "spec": "依背景裁切 透明",
         "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "basis": "區域+人物遮擋",
+        "phase": "P2 玩法",
+        "notes": "與背景同座標對齊；僅在人物需被家具遮擋時製作"
       },
       {
         "id": "ART-054",
-        "category": "SPRITE 日常人物",
-        "name": "男主1・躺沙發聽音樂",
-        "filename": "spr_char_a_sofa_music.png",
-        "spec": "比例測試後定；透明",
-        "phase": "P2 玩法",
+        "category": "FG 前景",
+        "name": "陽台欄杆",
+        "description": "balcony",
+        "filename": "fg_balcony_rail.png",
+        "spec": "依背景裁切 透明",
         "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "basis": "區域+人物遮擋",
+        "phase": "P2 玩法",
+        "notes": "與背景同座標對齊；僅在人物需被家具遮擋時製作"
       },
       {
         "id": "ART-055",
-        "category": "SPRITE 日常人物",
-        "name": "男主1・看月亮",
-        "filename": "spr_char_a_moon.png",
-        "spec": "比例測試後定；透明",
+        "category": "小型立繪",
+        "name": "角色A_坐_泡澡(背)",
+        "description": "a_bath",
+        "filename": "a_bath.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "notes": "靜態｜art/character_a/"
       },
       {
         "id": "ART-056",
-        "category": "SPRITE 日常人物",
-        "name": "男主2・煮咖啡",
-        "filename": "spr_char_b_coffee.png",
-        "spec": "比例測試後定；透明",
+        "category": "小型立繪",
+        "name": "角色A_坐_低頭",
+        "description": "a_sit_front",
+        "filename": "a_sit_front.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "notes": "靜態｜art/character_a/"
       },
       {
         "id": "ART-057",
-        "category": "SPRITE 日常人物",
-        "name": "男主2・調配藥水",
-        "filename": "spr_char_b_mix.png",
-        "spec": "比例測試後定；透明",
+        "category": "小型立繪",
+        "name": "角色A_躺_睡覺",
+        "description": "a_sleep",
+        "filename": "a_sleep.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "notes": "靜態｜art/character_a/"
       },
       {
         "id": "ART-058",
-        "category": "SPRITE 日常人物",
-        "name": "男主2・整理筆記／看書",
-        "filename": "spr_char_b_read.png",
-        "spec": "比例測試後定；透明",
+        "category": "小型立繪",
+        "name": "角色A_躺_沙發",
+        "description": "a_sofa",
+        "filename": "a_sofa.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "notes": "靜態｜art/character_a/"
       },
       {
         "id": "ART-059",
-        "category": "SPRITE 日常人物",
-        "name": "男主2・深夜研究",
-        "filename": "spr_char_b_research.png",
-        "spec": "比例測試後定；透明",
+        "category": "小型立繪",
+        "name": "角色A_站_手插口袋(背)",
+        "description": "a_stand_back",
+        "filename": "a_stand_back.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "notes": "靜態｜art/character_a/"
       },
       {
         "id": "ART-060",
-        "category": "SPRITE 日常人物",
-        "name": "男主2・洗手",
-        "filename": "spr_char_b_wash.png",
-        "spec": "比例測試後定；透明",
+        "category": "小型立繪",
+        "name": "角色A_站_聽音樂",
+        "description": "a_stand_headphones",
+        "filename": "a_stand_headphones.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "notes": "靜態｜art/character_a/"
       },
       {
         "id": "ART-061",
-        "category": "SPRITE 日常人物",
-        "name": "男主3・抱娃娃賴床",
-        "filename": "spr_char_c_sleep.png",
-        "spec": "比例測試後定；透明",
+        "category": "小型立繪",
+        "name": "角色A_站_澆花",
+        "description": "a_water_roses",
+        "filename": "a_water_roses.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "notes": "靜態｜art/character_a/"
       },
       {
         "id": "ART-062",
-        "category": "SPRITE 日常人物",
-        "name": "男主3・跟兔娃娃說話",
-        "filename": "spr_char_c_talk_doll.png",
-        "spec": "比例測試後定；透明",
+        "category": "小型立繪",
+        "name": "角色B_站_泡咖啡",
+        "description": "b_coffee",
+        "filename": "b_coffee.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "notes": "靜態｜art/character_b/"
       },
       {
         "id": "ART-063",
-        "category": "SPRITE 日常人物",
-        "name": "男主3・抱娃娃躺地上",
-        "filename": "spr_char_c_lie_doll.png",
-        "spec": "比例測試後定；透明",
+        "category": "小型立繪",
+        "name": "角色B_坐_看稻草人",
+        "description": "b_doll",
+        "filename": "b_doll.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "notes": "靜態｜art/character_b/"
       },
       {
         "id": "ART-064",
-        "category": "SPRITE 日常人物",
-        "name": "男主3・抱兔娃娃",
-        "filename": "spr_char_c_hold_doll.png",
-        "spec": "比例測試後定；透明",
+        "category": "小型立繪",
+        "name": "角色B_站_手插口袋",
+        "description": "b_idle",
+        "filename": "b_idle.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "notes": "靜態｜art/character_b/"
       },
       {
         "id": "ART-065",
-        "category": "SPRITE 日常人物",
-        "name": "男主3・忌妒",
-        "filename": "spr_char_c_jealous.png",
-        "spec": "比例測試後定；透明",
+        "category": "小型立繪",
+        "name": "角色B_站_調藥水",
+        "description": "b_potion",
+        "filename": "b_potion.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "notes": "靜態｜art/character_b/"
       },
       {
         "id": "ART-066",
-        "category": "SPRITE 日常人物",
-        "name": "男主3・在上廁所",
-        "filename": "spr_char_c_toilet.png",
-        "spec": "比例測試後定；透明",
+        "category": "小型立繪",
+        "name": "角色B_站_看書",
+        "description": "b_read",
+        "filename": "b_read.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "日常週表",
-        "notes": "固定姿勢；不需行走動畫；同姿勢可跨房間共用"
+        "notes": "靜態｜art/character_b/"
       },
       {
         "id": "ART-067",
-        "category": "SPRITE 日常人物",
-        "name": "女主・站姿",
-        "filename": "spr_char_mc_idle.png",
-        "spec": "比例測試後定；透明",
-        "phase": "P1 基礎",
-        "status": "待繪製",
-        "basis": "建議",
-        "notes": "先用此姿勢確認人物尺寸及點擊區"
+        "category": "小型立繪",
+        "name": "角色B_坐_看書",
+        "description": "b_seat",
+        "filename": "b_seat.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
+        "phase": "P2 玩法",
+        "notes": "靜態｜art/character_b/"
       },
       {
         "id": "ART-068",
-        "category": "SPRITE 日常人物",
-        "name": "男主1・站姿",
-        "filename": "spr_char_a_idle.png",
-        "spec": "比例測試後定；透明",
-        "phase": "P1 基礎",
-        "status": "待繪製",
-        "basis": "建議",
-        "notes": "先用此姿勢確認人物尺寸及點擊區"
+        "category": "小型立繪",
+        "name": "角色C_坐_兔娃娃對話(正)",
+        "description": "c_sit_bunny_back",
+        "filename": "c_sit_bunny_back.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
+        "phase": "P2 玩法",
+        "notes": "靜態｜art/character_c/"
       },
       {
         "id": "ART-069",
-        "category": "SPRITE 日常人物",
-        "name": "男主2・站姿",
-        "filename": "spr_char_b_idle.png",
-        "spec": "比例測試後定；透明",
-        "phase": "P1 基礎",
-        "status": "待繪製",
-        "basis": "建議",
-        "notes": "先用此姿勢確認人物尺寸及點擊區"
+        "category": "小型立繪",
+        "name": "角色C_坐_兔娃娃對話(背)",
+        "description": "c_sit_bunny_front",
+        "filename": "c_sit_bunny_front.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
+        "phase": "P2 玩法",
+        "notes": "靜態｜art/character_c/"
       },
       {
         "id": "ART-070",
-        "category": "SPRITE 日常人物",
-        "name": "男主3・站姿",
-        "filename": "spr_char_c_idle.png",
-        "spec": "比例測試後定；透明",
-        "phase": "P1 基礎",
-        "status": "待繪製",
-        "basis": "建議",
-        "notes": "先用此姿勢確認人物尺寸及點擊區"
+        "category": "小型立繪",
+        "name": "角色C_躺_睡覺",
+        "description": "c_sleep",
+        "filename": "c_sleep.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
+        "phase": "P2 玩法",
+        "notes": "靜態｜art/character_c/"
       },
       {
         "id": "ART-071",
-        "category": "PORTRAIT 對話立繪",
-        "name": "男主1・基本立繪",
-        "filename": "portrait_char_a_base.png",
-        "spec": "高度2048起；同畫布透明",
+        "category": "小型立繪",
+        "name": "角色C_站_抱兔娃娃(正)",
+        "description": "c_stand_bunny_back",
+        "filename": "c_stand_bunny_back.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "美術清單；差分暫定",
-        "notes": "三個既有default插槽改為可辨識名稱；表情可改獨立圖層"
+        "notes": "靜態｜art/character_c/"
       },
       {
         "id": "ART-072",
-        "category": "PORTRAIT 對話立繪",
-        "name": "男主1・微笑",
-        "filename": "portrait_char_a_smile.png",
-        "spec": "高度2048起；同畫布透明",
+        "category": "小型立繪",
+        "name": "角色C_站_抱兔娃娃(背)",
+        "description": "c_stand_bunny_front",
+        "filename": "c_stand_bunny_front.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "美術清單；差分暫定",
-        "notes": "三個既有default插槽改為可辨識名稱；表情可改獨立圖層"
+        "notes": "靜態｜art/character_c/"
       },
       {
         "id": "ART-073",
-        "category": "PORTRAIT 對話立繪",
-        "name": "男主1・不悅",
-        "filename": "portrait_char_a_upset.png",
-        "spec": "高度2048起；同畫布透明",
+        "category": "小型立繪",
+        "name": "角色C_坐_馬桶",
+        "description": "c_toilet",
+        "filename": "c_toilet.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "美術清單；差分暫定",
-        "notes": "三個既有default插槽改為可辨識名稱；表情可改獨立圖層"
+        "notes": "靜態｜art/character_c/"
       },
       {
         "id": "ART-074",
-        "category": "PORTRAIT 對話立繪",
-        "name": "男主2・基本立繪",
-        "filename": "portrait_char_b_base.png",
-        "spec": "高度2048起；同畫布透明",
+        "category": "小型立繪",
+        "name": "角色D_蹲_看花",
+        "description": "d_crouch_flowers",
+        "filename": "d_crouch_flowers.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "美術清單；差分暫定",
-        "notes": "三個既有default插槽改為可辨識名稱；表情可改獨立圖層"
+        "notes": "靜態｜art/character_d/（隱藏角色D，花園）"
       },
       {
         "id": "ART-075",
-        "category": "PORTRAIT 對話立繪",
-        "name": "男主2・微笑",
-        "filename": "portrait_char_b_smile.png",
-        "spec": "高度2048起；同畫布透明",
+        "category": "小型立繪",
+        "name": "角色D_坐_背影",
+        "description": "d_sit_back",
+        "filename": "d_sit_back.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "美術清單；差分暫定",
-        "notes": "三個既有default插槽改為可辨識名稱；表情可改獨立圖層"
+        "notes": "靜態｜art/character_d/"
       },
       {
         "id": "ART-076",
-        "category": "PORTRAIT 對話立繪",
-        "name": "男主2・不悅",
-        "filename": "portrait_char_b_upset.png",
-        "spec": "高度2048起；同畫布透明",
+        "category": "小型立繪",
+        "name": "角色D_坐_正面",
+        "description": "d_sit_front",
+        "filename": "d_sit_front.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "美術清單；差分暫定",
-        "notes": "三個既有default插槽改為可辨識名稱；表情可改獨立圖層"
+        "notes": "靜態｜art/character_d/"
       },
       {
         "id": "ART-077",
-        "category": "PORTRAIT 對話立繪",
-        "name": "男主3・基本立繪",
-        "filename": "portrait_char_c_base.png",
-        "spec": "高度2048起；同畫布透明",
+        "category": "小型立繪",
+        "name": "角色D_站_背影",
+        "description": "d_stand_back",
+        "filename": "d_stand_back.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "美術清單；差分暫定",
-        "notes": "三個既有default插槽改為可辨識名稱；表情可改獨立圖層"
+        "notes": "靜態｜art/character_d/（教堂／地下堡壘）"
       },
       {
         "id": "ART-078",
-        "category": "PORTRAIT 對話立繪",
-        "name": "男主3・微笑",
-        "filename": "portrait_char_c_smile.png",
-        "spec": "高度2048起；同畫布透明",
+        "category": "小型立繪",
+        "name": "角色D_站_正面",
+        "description": "d_stand_front",
+        "filename": "d_stand_front.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "美術清單；差分暫定",
-        "notes": "三個既有default插槽改為可辨識名稱；表情可改獨立圖層"
+        "notes": "靜態｜art/character_d/（教堂／地下堡壘）"
       },
       {
         "id": "ART-079",
-        "category": "PORTRAIT 對話立繪",
-        "name": "男主3・不悅",
-        "filename": "portrait_char_c_upset.png",
-        "spec": "高度2048起；同畫布透明",
+        "category": "小型立繪",
+        "name": "女主_站_正面",
+        "description": "mc_stand_front",
+        "filename": "mc_stand_front.png",
+        "spec": "依02a規格 透明",
+        "status": "已完成",
+        "basis": "區域+行程表",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "美術清單；差分暫定",
-        "notes": "三個既有default插槽改為可辨識名稱；表情可改獨立圖層"
+        "notes": "靜態｜art/character_mc/"
       },
       {
         "id": "ART-080",
-        "category": "ITEM 道具",
-        "name": "生活用品（暫用）",
-        "filename": "item_daily.png",
-        "spec": "128×128 透明",
-        "phase": "P2 玩法",
+        "category": "小型立繪",
+        "name": "角色E_人形站姿（歪頭／張望）",
+        "description": "e_slime_stand",
+        "filename": "e_slime_stand.png",
+        "spec": "依02a規格 透明",
         "status": "待繪製",
-        "basis": "城堡區域；角色與事件鎖",
-        "notes": "品項與掉落點待定；先共用背包及場景圖示"
+        "basis": "區域+行程表",
+        "phase": "P2 玩法",
+        "notes": "靜態｜調藥室密室（上午／夜晚）"
       },
       {
         "id": "ART-081",
-        "category": "ITEM 道具",
-        "name": "書本",
-        "filename": "item_book.png",
-        "spec": "128×128 透明",
-        "phase": "P2 玩法",
+        "category": "小型立繪",
+        "name": "角色E_人形坐姿（抱膝／看藥水）",
+        "description": "e_slime_sit",
+        "filename": "e_slime_sit.png",
+        "spec": "依02a規格 透明",
         "status": "待繪製",
-        "basis": "城堡區域；角色與事件鎖",
-        "notes": "品項與掉落點待定；先共用背包及場景圖示"
+        "basis": "區域+行程表",
+        "phase": "P2 玩法",
+        "notes": "靜態｜調藥室密室（下午）／調藥室（週三六深夜）"
       },
       {
         "id": "ART-082",
-        "category": "ITEM 道具",
-        "name": "普通藥水",
-        "filename": "item_potion.png",
-        "spec": "128×128 透明",
-        "phase": "P2 玩法",
+        "category": "小型立繪",
+        "name": "角色E_浴缸邊玩水（半融化）",
+        "description": "e_slime_water",
+        "filename": "e_slime_water.png",
+        "spec": "依02a規格 透明",
         "status": "待繪製",
-        "basis": "城堡區域；角色與事件鎖",
-        "notes": "品項與掉落點待定；先共用背包及場景圖示"
+        "basis": "區域+行程表",
+        "phase": "P2 玩法",
+        "notes": "靜態｜浴室彩蛋（週二下午／週五上午）"
       },
       {
         "id": "ART-083",
-        "category": "ITEM 道具",
-        "name": "黑暗藥水",
-        "filename": "item_dark_potion.png",
-        "spec": "128×128 透明",
-        "phase": "P2 玩法",
+        "category": "小型立繪",
+        "name": "角色E_史萊姆團偽裝",
+        "description": "e_slime_blob",
+        "filename": "e_slime_blob.png",
+        "spec": "依02a規格 透明",
         "status": "待繪製",
-        "basis": "城堡區域；角色與事件鎖",
-        "notes": "品項與掉落點待定；先共用背包及場景圖示"
+        "basis": "區域+行程表",
+        "phase": "P2 玩法",
+        "notes": "靜態｜調藥室密室角落偽裝（深夜避開男主B）"
       },
       {
         "id": "ART-084",
-        "category": "ITEM 道具",
-        "name": "禁書",
-        "filename": "item_forbidden_book.png",
-        "spec": "128×128 透明",
+        "category": "大型立繪",
+        "name": "角色A_普通（傾聽）",
+        "description": "char_A",
+        "filename": "portrait_char_a_talk1_listening.png",
+        "spec": "高2048起 透明",
+        "status": "已完成",
+        "basis": "對話與立繪互動畫面",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "城堡區域；角色與事件鎖",
-        "notes": "品項與掉落點待定；先共用背包及場景圖示"
+        "notes": "art/portraits/｜對齊 02b 規格，高度 2048px 起"
       },
       {
         "id": "ART-085",
-        "category": "ITEM 道具",
-        "name": "食物（暫用）",
-        "filename": "item_food.png",
-        "spec": "128×128 透明",
+        "category": "大型立繪",
+        "name": "角色A_微笑",
+        "description": "char_A",
+        "filename": "portrait_char_a_talk1_smile.png",
+        "spec": "高2048起 透明",
+        "status": "已完成",
+        "basis": "對話與立繪互動畫面",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "城堡區域；角色與事件鎖",
-        "notes": "品項與掉落點待定；先共用背包及場景圖示"
+        "notes": "art/portraits/"
       },
       {
         "id": "ART-086",
-        "category": "ITEM 道具",
-        "name": "玩具（暫用）",
-        "filename": "item_toy.png",
-        "spec": "128×128 透明",
+        "category": "大型立繪",
+        "name": "角色A_不屑",
+        "description": "char_A",
+        "filename": "portrait_char_a_talk1_source.png",
+        "spec": "高2048起 透明",
+        "status": "已完成",
+        "basis": "對話與立繪互動畫面",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "城堡區域；角色與事件鎖",
-        "notes": "品項與掉落點待定；先共用背包及場景圖示"
+        "notes": "art/portraits/"
       },
       {
         "id": "ART-087",
-        "category": "ITEM 道具",
-        "name": "玫瑰花",
-        "filename": "item_rose.png",
-        "spec": "128×128 透明",
+        "category": "大型立繪",
+        "name": "角色B_向右看",
+        "description": "char_B",
+        "filename": "portrait_char_b_talk1_glance_right.png",
+        "spec": "高2048起 透明",
+        "status": "已完成",
+        "basis": "對話與立繪互動畫面",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "城堡區域；角色與事件鎖",
-        "notes": "品項與掉落點待定；先共用背包及場景圖示"
+        "notes": "art/portraits/"
       },
       {
         "id": "ART-088",
-        "category": "ITEM 道具",
-        "name": "蛋糕",
-        "filename": "item_cake.png",
-        "spec": "128×128 透明",
+        "category": "大型立繪",
+        "name": "角色B_不笑",
+        "description": "char_B",
+        "filename": "portrait_char_b_talk1_neutral.png",
+        "spec": "高2048起 透明",
+        "status": "已完成",
+        "basis": "對話與立繪互動畫面",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "城堡區域；角色與事件鎖",
-        "notes": "品項與掉落點待定；先共用背包及場景圖示"
+        "notes": "art/portraits/"
       },
       {
         "id": "ART-089",
-        "category": "ITEM 道具",
-        "name": "花藝用品",
-        "filename": "item_floral_tool.png",
-        "spec": "128×128 透明",
+        "category": "大型立繪",
+        "name": "角色B_微笑",
+        "description": "char_B",
+        "filename": "portrait_char_b_talk1_source.png",
+        "spec": "高2048起 透明",
+        "status": "已完成",
+        "basis": "對話與立繪互動畫面",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "城堡區域；角色與事件鎖",
-        "notes": "品項與掉落點待定；先共用背包及場景圖示"
+        "notes": "art/portraits/"
       },
       {
         "id": "ART-090",
-        "category": "ITEM 道具",
-        "name": "耳機",
-        "filename": "item_headphones.png",
-        "spec": "128×128 透明",
+        "category": "大型立繪",
+        "name": "角色C_生氣",
+        "description": "char_C",
+        "filename": "portrait_char_c_talk1_angry.png",
+        "spec": "高2048起 透明",
+        "status": "已完成",
+        "basis": "對話與立繪互動畫面",
         "phase": "P2 玩法",
-        "status": "待繪製",
-        "basis": "城堡區域；角色與事件鎖",
-        "notes": "品項與掉落點待定；先共用背包及場景圖示"
+        "notes": "art/portraits/"
       },
       {
         "id": "ART-091",
-        "category": "CG 事件",
-        "name": "陽台澆玫瑰花",
-        "filename": "cg_evt_A_01.png",
-        "spec": "2560×1440",
-        "phase": "P3 完整",
-        "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "evt_A_01；全螢幕；先列一張基礎插槽，差分待劇本"
+        "category": "大型立繪",
+        "name": "角色C_微笑",
+        "description": "char_C",
+        "filename": "portrait_char_c_talk1_smile.png",
+        "spec": "高2048起 透明",
+        "status": "已完成",
+        "basis": "對話與立繪互動畫面",
+        "phase": "P2 玩法",
+        "notes": "art/portraits/"
       },
       {
         "id": "ART-092",
-        "category": "CG 事件",
-        "name": "花園偶遇",
-        "filename": "cg_evt_A_02.png",
-        "spec": "2560×1440",
-        "phase": "P3 完整",
-        "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "evt_A_02；全螢幕；先列一張基礎插槽，差分待劇本"
+        "category": "大型立繪",
+        "name": "角色C_冷淡",
+        "description": "char_C",
+        "filename": "portrait_char_c_talk1_source.png",
+        "spec": "高2048起 透明",
+        "status": "已完成",
+        "basis": "對話與立繪互動畫面",
+        "phase": "P2 玩法",
+        "notes": "art/portraits/"
       },
       {
         "id": "ART-093",
-        "category": "CG 事件",
-        "name": "地下堡壘的秘密",
-        "filename": "cg_evt_A_03.png",
-        "spec": "2560×1440",
-        "phase": "P3 完整",
+        "category": "大型立繪",
+        "name": "角色D_基本立繪",
+        "description": "char_D",
+        "filename": "portrait_char_d_talk1_source.png",
+        "spec": "高2048起 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "evt_A_03；全螢幕；先列一張基礎插槽，差分待劇本"
+        "basis": "對話與立繪互動畫面",
+        "phase": "P2 玩法",
+        "notes": "隱藏角色 D 對話用（11/15～11/30）；表情差分可依劇本擴充"
       },
       {
         "id": "ART-094",
-        "category": "CG 事件",
-        "name": "吸血鬼也喝咖啡",
-        "filename": "cg_evt_B_01.png",
-        "spec": "2560×1440",
-        "phase": "P3 完整",
-        "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "evt_B_01；全螢幕；先列一張基礎插槽，差分待劇本"
+        "category": "大型立繪",
+        "name": "角色E_基本立繪",
+        "description": "char_E",
+        "filename": "portrait_char_e_talk1_source.png",
+        "spec": "高2048起 透明",
+        "status": "已完成",
+        "basis": "對話與立繪互動畫面",
+        "phase": "P2 玩法",
+        "notes": "art/portraits/｜隱藏彩蛋角色 E（人形史萊姆）"
       },
       {
         "id": "ART-095",
-        "category": "CG 事件",
-        "name": "科學家的潔癖",
-        "filename": "cg_evt_B_02.png",
-        "spec": "2560×1440",
-        "phase": "P3 完整",
+        "category": "ITEM 道具",
+        "name": "園藝用品",
+        "description": "男主A專屬禮物",
+        "filename": "item_gardening_tools.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "evt_B_02；全螢幕；先列一張基礎插槽，差分待劇本"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "商店 10 金｜男主A好感+5"
       },
       {
         "id": "ART-096",
-        "category": "CG 事件",
-        "name": "調藥室密室",
-        "filename": "cg_evt_B_03.png",
-        "spec": "2560×1440",
-        "phase": "P3 完整",
+        "category": "ITEM 道具",
+        "name": "玫瑰花",
+        "description": "男主A次偏好禮物",
+        "filename": "item_rose.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "evt_B_03；全螢幕；先列一張基礎插槽，差分待劇本"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "商店 5 金｜男主A好感+3、他人+1"
       },
       {
         "id": "ART-097",
-        "category": "CG 事件",
-        "name": "孤單弟弟",
-        "filename": "cg_evt_C_01.png",
-        "spec": "2560×1440",
-        "phase": "P3 完整",
+        "category": "ITEM 道具",
+        "name": "實驗量杯",
+        "description": "男主B專屬禮物",
+        "filename": "item_beaker.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "evt_C_01；全螢幕；先列一張基礎插槽，差分待劇本"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "商店 10 金｜男主B好感+5"
       },
       {
         "id": "ART-098",
-        "category": "CG 事件",
-        "name": "兔娃娃的忌妒",
-        "filename": "cg_evt_C_02.png",
-        "spec": "2560×1440",
-        "phase": "P3 完整",
+        "category": "ITEM 道具",
+        "name": "情書",
+        "description": "男主B次偏好禮物",
+        "filename": "item_love_letter.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "evt_C_02；全螢幕；先列一張基礎插槽，差分待劇本"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "商店 5 金｜男主B好感+3、他人+1"
       },
       {
         "id": "ART-099",
-        "category": "CG 事件",
-        "name": "家裡的秘密",
-        "filename": "cg_evt_C_03.png",
-        "spec": "2560×1440",
-        "phase": "P3 完整",
+        "category": "ITEM 道具",
+        "name": "綠鈕扣（兔娃娃眼睛）",
+        "description": "男主C專屬禮物",
+        "filename": "item_green_button.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "evt_C_03；全螢幕；先列一張基礎插槽，差分待劇本"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "商店 10 金｜男主C好感+5"
       },
       {
         "id": "ART-100",
-        "category": "MINI 小遊戲",
-        "name": "衣物圖示組",
-        "filename": "mini_laundry_01.png",
-        "spec": "依操作區；透明",
-        "phase": "P2 玩法",
+        "category": "ITEM 道具",
+        "name": "愛心餅乾",
+        "description": "男主C次偏好禮物",
+        "filename": "item_heart_cookie.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖；建議",
-        "notes": "圖組為規劃插槽，張數待玩法原型；結果面板可共用UI"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "商店 5 金｜男主C好感+3、他人+1"
       },
       {
         "id": "ART-101",
-        "category": "MINI 小遊戲",
-        "name": "分類容器",
-        "filename": "mini_laundry_02.png",
-        "spec": "依操作區；透明",
-        "phase": "P2 玩法",
+        "category": "ITEM 道具",
+        "name": "鞭子",
+        "description": "通用高級禮物",
+        "filename": "item_whip.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖；建議",
-        "notes": "圖組為規劃插槽，張數待玩法原型；結果面板可共用UI"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "商店 20 金｜任一男主好感+10、獻血值+5"
       },
       {
         "id": "ART-102",
-        "category": "MINI 小遊戲",
-        "name": "結果面板",
-        "filename": "mini_laundry_03.png",
-        "spec": "依操作區；透明",
-        "phase": "P2 玩法",
+        "category": "ITEM 道具",
+        "name": "情趣道具",
+        "description": "通用高級禮物",
+        "filename": "item_adult_toy.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖；建議",
-        "notes": "圖組為規劃插槽，張數待玩法原型；結果面板可共用UI"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "商店 18 金｜任一男主好感+8、獻血值+5"
       },
       {
         "id": "ART-103",
-        "category": "MINI 小遊戲",
-        "name": "卡背",
-        "filename": "mini_cards_01.png",
-        "spec": "依操作區；透明",
-        "phase": "P2 玩法",
+        "category": "ITEM 道具",
+        "name": "低溫蠟燭",
+        "description": "通用高級禮物",
+        "filename": "item_candle.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖；建議",
-        "notes": "圖組為規劃插槽，張數待玩法原型；結果面板可共用UI"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "商店 15 金｜任一男主好感+6、獻血值+5"
       },
       {
         "id": "ART-104",
-        "category": "MINI 小遊戲",
-        "name": "卡面圖示組",
-        "filename": "mini_cards_02.png",
-        "spec": "依操作區；透明",
-        "phase": "P2 玩法",
+        "category": "ITEM 道具",
+        "name": "蛋糕",
+        "description": "補AP消耗品",
+        "filename": "item_cake.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖；建議",
-        "notes": "圖組為規劃插槽，張數待玩法原型；結果面板可共用UI"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "商店 16 金｜回復女主 AP+30（補AP食物每日合計限2次）"
       },
       {
         "id": "ART-105",
-        "category": "MINI 小遊戲",
-        "name": "結果面板",
-        "filename": "mini_cards_03.png",
-        "spec": "依操作區；透明",
-        "phase": "P2 玩法",
+        "category": "ITEM 道具",
+        "name": "糖果",
+        "description": "補AP消耗品",
+        "filename": "item_candy.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖；建議",
-        "notes": "圖組為規劃插槽，張數待玩法原型；結果面板可共用UI"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "商店 8 金｜回復女主 AP+15（補AP食物每日合計限2次）；亦可餵食角色E"
       },
       {
         "id": "ART-106",
-        "category": "MINI 小遊戲",
-        "name": "烤箱",
-        "filename": "mini_baking_01.png",
-        "spec": "依操作區；透明",
-        "phase": "P2 玩法",
+        "category": "ITEM 道具",
+        "name": "牛排",
+        "description": "補HP消耗品",
+        "filename": "item_steak.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖；建議",
-        "notes": "圖組為規劃插槽，張數待玩法原型；結果面板可共用UI"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "商店 14 金或廚房消耗食譜製作｜回復女主 HP+35"
       },
       {
         "id": "ART-107",
-        "category": "MINI 小遊戲",
-        "name": "蛋糕狀態圖組",
-        "filename": "mini_baking_02.png",
-        "spec": "依操作區；透明",
-        "phase": "P2 玩法",
+        "category": "ITEM 道具",
+        "name": "櫻桃派",
+        "description": "補HP消耗品",
+        "filename": "item_cherry_pie.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖；建議",
-        "notes": "圖組為規劃插槽，張數待玩法原型；結果面板可共用UI"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "商店 10 金｜回復女主 HP+20；亦可餵食角色E"
       },
       {
         "id": "ART-108",
-        "category": "MINI 小遊戲",
-        "name": "時間指示器",
-        "filename": "mini_baking_03.png",
-        "spec": "依操作區；透明",
-        "phase": "P2 玩法",
+        "category": "ITEM 道具",
+        "name": "迷藥",
+        "description": "商店特殊道具",
+        "filename": "item_sleeping_drug.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖；建議",
-        "notes": "圖組為規劃插槽，張數待玩法原型；結果面板可共用UI"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "商店 25 金｜專屬互動功能待定"
       },
       {
         "id": "ART-109",
-        "category": "UI 介面",
-        "name": "左右箭頭",
-        "filename": "ui_arrow_horizontal.png",
-        "spec": "依1280×720版面；透明",
-        "phase": "P1 基礎",
+        "category": "ITEM 道具",
+        "name": "手銬",
+        "description": "商店特殊道具",
+        "filename": "item_handcuffs.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "文字由程式顯示；可先用程式色塊替代；圖組張數待定"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "商店 14 金｜專屬互動功能待定"
       },
       {
         "id": "ART-110",
-        "category": "UI 介面",
-        "name": "上下樓箭頭",
-        "filename": "ui_arrow_vertical.png",
-        "spec": "依1280×720版面；透明",
-        "phase": "P1 基礎",
+        "category": "ITEM 道具",
+        "name": "驅鬼藥草",
+        "description": "探索／商店素材",
+        "filename": "item_exorcism_herb.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "文字由程式顯示；可先用程式色塊替代；圖組張數待定"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "廚房撿取／商店 9 金｜調藥室三素材之一"
       },
       {
         "id": "ART-111",
-        "category": "UI 介面",
-        "name": "背包圖示",
-        "filename": "ui_inventory.png",
-        "spec": "依1280×720版面；透明",
-        "phase": "P1 基礎",
+        "category": "ITEM 道具",
+        "name": "食譜",
+        "description": "純探索解謎道具",
+        "filename": "item_recipe.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "文字由程式顯示；可先用程式色塊替代；圖組張數待定"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "男主2房間撿取（商店不可買）｜廚房消耗得牛排（HP+35）"
       },
       {
         "id": "ART-112",
-        "category": "UI 介面",
-        "name": "好感度圖示",
-        "filename": "ui_affection.png",
-        "spec": "依1280×720版面；透明",
-        "phase": "P1 基礎",
+        "category": "ITEM 道具",
+        "name": "死掉的蝴蝶",
+        "description": "探索／商店素材",
+        "filename": "item_dead_butterfly.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "文字由程式顯示；可先用程式色塊替代；圖組張數待定"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "陽台撿取／商店 9 金｜調藥室三素材之一"
       },
       {
         "id": "ART-113",
-        "category": "UI 介面",
-        "name": "AP框與條",
-        "filename": "ui_ap_bar.png",
-        "spec": "依1280×720版面；透明",
-        "phase": "P1 基礎",
+        "category": "ITEM 道具",
+        "name": "黏呼呼的液體",
+        "description": "探索／商店素材",
+        "filename": "item_slime_liquid.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "文字由程式顯示；可先用程式色塊替代；圖組張數待定"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "地下堡壘撿取／商店 9 金｜調藥室三素材之一"
       },
       {
         "id": "ART-114",
-        "category": "UI 介面",
-        "name": "時段圖示組",
-        "filename": "ui_period.png",
-        "spec": "依1280×720版面；透明",
-        "phase": "P1 基礎",
+        "category": "ITEM 道具",
+        "name": "鑰匙",
+        "description": "純探索解謎道具",
+        "filename": "item_key.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "文字由程式顯示；可先用程式色塊替代；圖組張數待定"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "3F 閣樓寶箱撿取（商店不可買）｜開地下堡壘木箱得聖水"
       },
       {
         "id": "ART-115",
-        "category": "UI 介面",
-        "name": "設定齒輪",
-        "filename": "ui_settings.png",
-        "spec": "依1280×720版面；透明",
-        "phase": "P1 基礎",
+        "category": "ITEM 道具",
+        "name": "聖水",
+        "description": "純探索解謎道具",
+        "filename": "item_holy_water.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "文字由程式顯示；可先用程式色塊替代；圖組張數待定"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "地下堡壘寶箱獲得（商店不可買）｜教堂消耗解鎖角色D"
       },
       {
         "id": "ART-116",
-        "category": "UI 介面",
-        "name": "互動選單底框",
-        "filename": "ui_interaction.png",
-        "spec": "依1280×720版面；透明",
-        "phase": "P1 基礎",
+        "category": "ITEM 道具",
+        "name": "菜瓜布",
+        "description": "純探索解謎道具",
+        "filename": "item_sponge.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "文字由程式顯示；可先用程式色塊替代；圖組張數待定"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "浴室洗手台櫃子撿取｜2F長廊擦盔甲得長劍"
       },
       {
         "id": "ART-117",
-        "category": "UI 介面",
-        "name": "對話框",
-        "filename": "ui_dialogue.png",
-        "spec": "依1280×720版面；透明",
-        "phase": "P1 基礎",
+        "category": "ITEM 道具",
+        "name": "長劍",
+        "description": "非消耗探索道具",
+        "filename": "item_longsword.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "文字由程式顯示；可先用程式色塊替代；圖組張數待定"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "2F 長廊擦盔甲獲得｜密室激怒觸手史萊姆喚出角色E"
       },
       {
         "id": "ART-118",
-        "category": "UI 介面",
-        "name": "鎖定圖示",
-        "filename": "ui_lock.png",
-        "spec": "依1280×720版面；透明",
-        "phase": "P1 基礎",
+        "category": "ITEM 道具",
+        "name": "十字架項鍊",
+        "description": "非消耗探索道具",
+        "filename": "item_cross_necklace.png",
+        "spec": "256×256原稿 / 128×128 透明",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "文字由程式顯示；可先用程式色塊替代；圖組張數待定"
+        "basis": "背包／商店／場景共用",
+        "phase": "P2 玩法",
+        "notes": "教堂講台撿取｜2F樓梯口水晶球驗證身分"
       },
       {
         "id": "ART-119",
-        "category": "UI 介面",
-        "name": "睡覺圖示",
-        "filename": "ui_sleep.png",
-        "spec": "依1280×720版面；透明",
-        "phase": "P1 基礎",
+        "category": "CG 事件",
+        "name": "陽台澆玫瑰花",
+        "description": "evt_A_01",
+        "filename": "cg_evt_A_01.png",
+        "spec": "2560×1440",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "文字由程式顯示；可先用程式色塊替代；圖組張數待定"
+        "basis": "角色與事件鎖",
+        "phase": "P3 完整",
+        "notes": "男主1｜好感≥20｜陽台｜全螢幕，差分依劇本擴充"
       },
       {
         "id": "ART-120",
-        "category": "UI 介面",
-        "name": "消磨時間圖示",
-        "filename": "ui_wait.png",
-        "spec": "依1280×720版面；透明",
-        "phase": "P1 基礎",
+        "category": "CG 事件",
+        "name": "花園偶遇",
+        "description": "evt_A_02",
+        "filename": "cg_evt_A_02.png",
+        "spec": "2560×1440",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "文字由程式顯示；可先用程式色塊替代；圖組張數待定"
+        "basis": "角色與事件鎖",
+        "phase": "P3 完整",
+        "notes": "男主1｜好感≥40｜花園｜全螢幕，差分依劇本擴充"
       },
       {
         "id": "ART-121",
-        "category": "UI 介面",
-        "name": "通用按鈕底框",
-        "filename": "ui_button.png",
-        "spec": "依1280×720版面；透明",
-        "phase": "P1 基礎",
+        "category": "CG 事件",
+        "name": "地下堡壘的秘密",
+        "description": "evt_A_03",
+        "filename": "cg_evt_A_03.png",
+        "spec": "2560×1440",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "文字由程式顯示；可先用程式色塊替代；圖組張數待定"
+        "basis": "角色與事件鎖",
+        "phase": "P3 完整",
+        "notes": "男主1｜好感≥60｜地下堡壘｜全螢幕，差分依劇本擴充"
       },
       {
         "id": "ART-122",
-        "category": "UI 介面",
-        "name": "返回／關閉",
-        "filename": "ui_close.png",
-        "spec": "依1280×720版面；透明",
-        "phase": "P1 基礎",
+        "category": "CG 事件",
+        "name": "吸血鬼也喝咖啡",
+        "description": "evt_B_01",
+        "filename": "cg_evt_B_01.png",
+        "spec": "2560×1440",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "文字由程式顯示；可先用程式色塊替代；圖組張數待定"
+        "basis": "角色與事件鎖",
+        "phase": "P3 完整",
+        "notes": "男主2｜好感≥30｜廚房｜全螢幕，差分依劇本擴充"
       },
       {
         "id": "ART-123",
-        "category": "SYSTEM 系統",
-        "name": "標題背景",
-        "filename": "sys_title.png",
-        "spec": "2560×1440；封面3840×2160",
-        "phase": "P3 完整",
+        "category": "CG 事件",
+        "name": "科學家的潔癖",
+        "description": "evt_B_02",
+        "filename": "cg_evt_B_02.png",
+        "spec": "2560×1440",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "結局數量未定，不預設額外插畫"
+        "basis": "角色與事件鎖",
+        "phase": "P3 完整",
+        "notes": "男主2｜好感≥50｜浴室｜全螢幕，差分依劇本擴充"
       },
       {
         "id": "ART-124",
-        "category": "SYSTEM 系統",
-        "name": "遊戲封面",
-        "filename": "sys_cover.png",
-        "spec": "2560×1440；封面3840×2160",
-        "phase": "P3 完整",
+        "category": "CG 事件",
+        "name": "調藥室密室",
+        "description": "evt_B_03",
+        "filename": "cg_evt_B_03.png",
+        "spec": "2560×1440",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "結局數量未定，不預設額外插畫"
+        "basis": "角色與事件鎖",
+        "phase": "P3 完整",
+        "notes": "男主2｜好感≥70｜調藥室密室｜全螢幕，差分依劇本擴充"
       },
       {
         "id": "ART-125",
-        "category": "SYSTEM 系統",
-        "name": "結局畫面（暫用）",
-        "filename": "sys_ending.png",
-        "spec": "2560×1440；封面3840×2160",
-        "phase": "P3 完整",
+        "category": "CG 事件",
+        "name": "孤單弟弟",
+        "description": "evt_C_01",
+        "filename": "cg_evt_C_01.png",
+        "spec": "2560×1440",
         "status": "待繪製",
-        "basis": "企劃總表；建議",
-        "notes": "結局數量未定，不預設額外插畫"
+        "basis": "角色與事件鎖",
+        "phase": "P3 完整",
+        "notes": "男主3｜好感≥10｜男主3房間｜全螢幕，差分依劇本擴充"
       },
       {
         "id": "ART-126",
-        "category": "MOVE 演出預留",
-        "name": "move_A_01",
-        "filename": "move_a_01_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "CG 事件",
+        "name": "兔娃娃的忌妒",
+        "description": "evt_C_02",
+        "filename": "cg_evt_C_02.png",
+        "spec": "2560×1440",
         "status": "待繪製",
         "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "phase": "P3 完整",
+        "notes": "男主3｜好感≥30｜男主3房間｜全螢幕，差分依劇本擴充"
       },
       {
         "id": "ART-127",
-        "category": "MOVE 演出預留",
-        "name": "move_A_02_1",
-        "filename": "move_a_02_1_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "CG 事件",
+        "name": "家裡的秘密",
+        "description": "evt_C_03",
+        "filename": "cg_evt_C_03.png",
+        "spec": "2560×1440",
         "status": "待繪製",
         "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "phase": "P3 完整",
+        "notes": "男主3｜好感≥50｜浴室｜全螢幕，差分依劇本擴充"
       },
       {
         "id": "ART-128",
-        "category": "MOVE 演出預留",
-        "name": "move_A_02_2",
-        "filename": "move_a_02_2_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "CG 事件",
+        "name": "血月真相（角色D隱藏事件）",
+        "description": "evt_D_01",
+        "filename": "cg_evt_D_01.png",
+        "spec": "2560×1440",
         "status": "待繪製",
         "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "phase": "P3 完整",
+        "notes": "角色D｜11/15～11/30 隱藏事件 CG｜全螢幕，差分依劇本擴充"
       },
       {
         "id": "ART-129",
-        "category": "MOVE 演出預留",
-        "name": "move_A_03_1",
-        "filename": "move_a_03_1_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "CG 事件",
+        "name": "密室人形史萊姆（角色E彩蛋）",
+        "description": "evt_E_01",
+        "filename": "cg_evt_E_01.png",
+        "spec": "2560×1440",
         "status": "待繪製",
         "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "phase": "P3 完整",
+        "notes": "角色E｜隱藏彩蛋 CG｜全螢幕，差分依劇本擴充"
       },
       {
         "id": "ART-130",
-        "category": "MOVE 演出預留",
-        "name": "move_A_03_2",
-        "filename": "move_a_03_2_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "MINI 小遊戲",
+        "name": "花園賞花・背景與棋盤框",
+        "description": "花園賞花（男主A）",
+        "filename": "mini_flower_bg.png",
+        "spec": "2560×1440 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "小遊戲&商店",
+        "phase": "P2 玩法",
+        "notes": "4×4 翻牌棋盤背景框與 30 秒計時區"
       },
       {
         "id": "ART-131",
-        "category": "MOVE 演出預留",
-        "name": "move_A_04",
-        "filename": "move_a_04_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "MINI 小遊戲",
+        "name": "花園賞花・卡背",
+        "description": "花園賞花（男主A）",
+        "filename": "mini_flower_card_back.png",
+        "spec": "256×256 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "小遊戲&商店",
+        "phase": "P2 玩法",
+        "notes": "16 張牌背面統一樣式"
       },
       {
         "id": "ART-132",
-        "category": "MOVE 演出預留",
-        "name": "move_A_05",
-        "filename": "move_a_05_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "MINI 小遊戲",
+        "name": "花園賞花・8種花樣卡面圖組",
+        "description": "花園賞花（男主A）",
+        "filename": "mini_flower_cards.png",
+        "spec": "256×256 ×8 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "小遊戲&商店",
+        "phase": "P2 玩法",
+        "notes": "8 種玫瑰與花草卡面圖組"
       },
       {
         "id": "ART-133",
-        "category": "MOVE 演出預留",
-        "name": "move_A_06",
-        "filename": "move_a_06_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "MINI 小遊戲",
+        "name": "閣樓觀星・望遠鏡夜空背景",
+        "description": "閣樓觀星（男主B）",
+        "filename": "mini_star_bg.png",
+        "spec": "2560×1440",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "小遊戲&商店",
+        "phase": "P2 玩法",
+        "notes": "望遠鏡圓形視野夜空與計數區"
       },
       {
         "id": "ART-134",
-        "category": "MOVE 演出預留",
-        "name": "move_B_01",
-        "filename": "move_b_01_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "MINI 小遊戲",
+        "name": "閣樓觀星・閃爍星星目標圖組",
+        "description": "閣樓觀星（男主B）",
+        "filename": "mini_star_target.png",
+        "spec": "256×256 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "小遊戲&商店",
+        "phase": "P2 玩法",
+        "notes": "縮放點擊目標星星與命中星光特效"
       },
       {
         "id": "ART-135",
-        "category": "MOVE 演出預留",
-        "name": "move_B_02_1",
-        "filename": "move_b_02_1_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "MINI 小遊戲",
+        "name": "廚房烤蛋糕・烤箱與火焰底圖",
+        "description": "廚房烤蛋糕（男主C）",
+        "filename": "mini_cake_oven.png",
+        "spec": "2560×1440",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "小遊戲&商店",
+        "phase": "P2 玩法",
+        "notes": "烤箱操作視窗背景"
       },
       {
         "id": "ART-136",
-        "category": "MOVE 演出預留",
-        "name": "move_B_02_2",
-        "filename": "move_b_02_2_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "MINI 小遊戲",
+        "name": "廚房烤蛋糕・平衡條與綠色區間",
+        "description": "廚房烤蛋糕（男主C）",
+        "filename": "mini_cake_gauge.png",
+        "spec": "依操作區 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "小遊戲&商店",
+        "phase": "P2 玩法",
+        "notes": "長按上下指標、移動綠色區間與進度條"
       },
       {
         "id": "ART-137",
-        "category": "MOVE 演出預留",
-        "name": "move_B_03_1",
-        "filename": "move_b_03_1_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "MINI 小遊戲",
+        "name": "廚房烤蛋糕・蛋糕烘焙狀態圖組",
+        "description": "廚房烤蛋糕（男主C）",
+        "filename": "mini_cake_stage.png",
+        "spec": "256×256 ×3 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "小遊戲&商店",
+        "phase": "P2 玩法",
+        "notes": "麵糊／烘焙中／金黃完成蛋糕圖組"
       },
       {
         "id": "ART-138",
-        "category": "MOVE 演出預留",
-        "name": "move_B_03_2",
-        "filename": "move_b_03_2_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "MINI 小遊戲",
+        "name": "小遊戲共用結算面板",
+        "description": "三款小遊戲共用",
+        "filename": "mini_result_panel.png",
+        "spec": "1280×720 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "小遊戲&商店",
+        "phase": "P2 玩法",
+        "notes": "顯示可惜／不錯／完美評價、金幣、好感與階段鎖突破"
       },
       {
         "id": "ART-139",
-        "category": "MOVE 演出預留",
-        "name": "move_B_04",
-        "filename": "move_b_04_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "UI 介面",
+        "name": "遊戲標題 Logo（主畫面）",
+        "description": "00_start 主選單",
+        "filename": "ui_title_logo.png",
+        "spec": "1040×360 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "00_start 主選單",
+        "phase": "P1 基礎",
+        "notes": "顯示 520×180｜頂部置中（y: 48 ~ 228）"
       },
       {
         "id": "ART-140",
-        "category": "MOVE 演出預留",
-        "name": "move_B_05",
-        "filename": "move_b_05_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "UI 介面",
+        "name": "主選單按鈕底框與高亮（4項共用）",
+        "description": "00_start 主選單",
+        "filename": "ui_title_btn.png",
+        "spec": "640×112 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "00_start 主選單",
+        "phase": "P1 基礎",
+        "notes": "顯示 320×56｜New game / load / 回想 / 結束，附底線與 Hover 高亮"
       },
       {
         "id": "ART-141",
-        "category": "MOVE 演出預留",
-        "name": "move_B_06",
-        "filename": "move_b_06_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "UI 介面",
+        "name": "左上 場景名稱框",
+        "description": "01_main 主探索",
+        "filename": "ui_room_name_box.png",
+        "spec": "440×128 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "01_main 主探索",
+        "phase": "P1 基礎",
+        "notes": "顯示 220×64｜左上 x: 20, y: 16，文字由程式繪製"
       },
       {
         "id": "ART-142",
-        "category": "MOVE 演出預留",
-        "name": "move_C_01",
-        "filename": "move_c_01_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "UI 介面",
+        "name": "左側 bag 背包按鈕",
+        "description": "01_main 主探索",
+        "filename": "ui_btn_bag.png",
+        "spec": "176×176 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "01_main 主探索",
+        "phase": "P1 基礎",
+        "notes": "顯示 88×88｜位於場景框下方 x: 20, y: 96"
       },
       {
         "id": "ART-143",
-        "category": "MOVE 演出預留",
-        "name": "move_C_02_1",
-        "filename": "move_c_02_1_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "UI 介面",
+        "name": "左側 boys 愛心按鈕",
+        "description": "01_main 主探索",
+        "filename": "ui_btn_boys.png",
+        "spec": "176×176 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "01_main 主探索",
+        "phase": "P1 基礎",
+        "notes": "顯示 88×88｜位於 bag 下方 x: 20, y: 196"
       },
       {
         "id": "ART-144",
-        "category": "MOVE 演出預留",
-        "name": "move_C_02_2",
-        "filename": "move_c_02_2_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "UI 介面",
+        "name": "左下 女主狀態頭像（正常／疲憊／昏倒）",
+        "description": "01_main 主探索",
+        "filename": "ui_mc_status.png",
+        "spec": "272×352 ×3 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "01_main 主探索",
+        "phase": "P1 基礎",
+        "notes": "顯示 136×176｜左下 x: 16, y: 450；3 種臉色差分（正常／低血<20／昏倒）"
       },
       {
         "id": "ART-145",
-        "category": "MOVE 演出預留",
-        "name": "move_C_03",
-        "filename": "move_c_03_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "UI 介面",
+        "name": "左下 AP 體力條框與填充條",
+        "description": "01_main 主探索",
+        "filename": "ui_ap_bar.png",
+        "spec": "440×48 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "01_main 主探索",
+        "phase": "P1 基礎",
+        "notes": "顯示 220×24｜左下 x: 76, y: 644（左側配 AP 標籤）"
       },
       {
         "id": "ART-146",
-        "category": "MOVE 演出預留",
-        "name": "move_C_04",
-        "filename": "move_c_04_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "UI 介面",
+        "name": "左下 HP 血量條框與填充條",
+        "description": "01_main 主探索",
+        "filename": "ui_hp_bar.png",
+        "spec": "440×48 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "01_main 主探索",
+        "phase": "P1 基礎",
+        "notes": "顯示 220×24｜左下 x: 76, y: 678（<20 紅框閃爍警示）"
       },
       {
         "id": "ART-147",
-        "category": "MOVE 演出預留",
-        "name": "move_C_05",
-        "filename": "move_c_05_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "UI 介面",
+        "name": "右下 date 日期條框",
+        "description": "01_main 主探索",
+        "filename": "ui_date_box.png",
+        "spec": "384×88 透明",
         "status": "待繪製",
-        "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "basis": "01_main 主探索",
+        "phase": "P1 基礎",
+        "notes": "顯示 192×44｜右下 x: 1068, y: 564（顯示 11/01 週一）"
       },
       {
         "id": "ART-148",
-        "category": "MOVE 演出預留",
-        "name": "move_C_06",
-        "filename": "move_c_06_base.png",
-        "spec": "依場景構圖；待定",
-        "phase": "P4 待確認",
+        "category": "UI 介面",
+        "name": "右下 Time 時段框與四時段圖示",
+        "description": "01_main 主探索",
+        "filename": "ui_time_box.png",
+        "spec": "384×184 透明",
+        "status": "待繪製",
+        "basis": "01_main 主探索",
+        "phase": "P1 基礎",
+        "notes": "顯示 192×92｜緊接 date 下方 x: 1068, y: 612（上午/下午/夜晚/深夜圖示）"
+      },
+      {
+        "id": "ART-149",
+        "category": "UI 介面",
+        "name": "場景四向箭頭（↖↗↙↘）",
+        "description": "01_main 主探索",
+        "filename": "ui_arrow_dir.png",
+        "spec": "96×96 透明",
+        "status": "待繪製",
+        "basis": "01_main 主探索",
+        "phase": "P1 基礎",
+        "notes": "顯示 48×48（點擊區加大至 72×72）"
+      },
+      {
+        "id": "ART-150",
+        "category": "UI 介面",
+        "name": "場景上鎖門禁鎖頭圖示",
+        "description": "01_main 主探索",
+        "filename": "ui_lock.png",
+        "spec": "64×64 透明",
+        "status": "待繪製",
+        "basis": "01_main 主探索",
+        "phase": "P1 基礎",
+        "notes": "顯示 32×32｜掛於未達好感門檻之密室／地堡箭頭旁"
+      },
+      {
+        "id": "ART-151",
+        "category": "UI 介面",
+        "name": "右上 金幣顯示欄與金幣圖示",
+        "description": "01_main 主探索（補齊）",
+        "filename": "ui_gold_box.png",
+        "spec": "320×80 透明",
+        "status": "待繪製",
+        "basis": "01_main 主探索（補齊）",
+        "phase": "P1 基礎",
+        "notes": "顯示 160×40｜置於右上角，即時顯示持有金幣數"
+      },
+      {
+        "id": "ART-152",
+        "category": "UI 介面",
+        "name": "右上 系統／設定齒輪鈕（手機必備）",
+        "description": "01_main 主探索（補齊）",
+        "filename": "ui_btn_settings.png",
+        "spec": "128×128 透明",
+        "status": "待繪製",
+        "basis": "01_main 主探索（補齊）",
+        "phase": "P1 基礎",
+        "notes": "顯示 64×64｜手機無 ESC 鍵，點擊開啟存讀檔與系統選單"
+      },
+      {
+        "id": "ART-153",
+        "category": "UI 介面",
+        "name": "主畫面「消磨時間」按鈕",
+        "description": "01_main 主探索（補齊）",
+        "filename": "ui_btn_wait.png",
+        "spec": "128×128 透明",
+        "status": "待繪製",
+        "basis": "01_main 主探索（補齊）",
+        "phase": "P1 基礎",
+        "notes": "顯示 64×64｜置於右下時間框旁，推進 1 時段（不回 AP）"
+      },
+      {
+        "id": "ART-154",
+        "category": "UI 介面",
+        "name": "女主房「睡覺」按鈕與確認彈窗",
+        "description": "01_main 主探索（補齊）",
+        "filename": "ui_sleep_confirm.png",
+        "spec": "880×420 透明",
+        "status": "待繪製",
+        "basis": "01_main 主探索（補齊）",
+        "phase": "P1 基礎",
+        "notes": "顯示 440×210｜於女主房點擊床鋪或睡覺鈕時彈出，提示今晚早睡／晚睡回復預覽"
+      },
+      {
+        "id": "ART-155",
+        "category": "UI 介面",
+        "name": "場景物件／門禁提示氣泡框",
+        "description": "01_main 主探索（補齊）",
+        "filename": "ui_scene_toast.png",
+        "spec": "880×120 透明",
+        "status": "待繪製",
+        "basis": "01_main 主探索（補齊）",
+        "phase": "P2 玩法",
+        "notes": "顯示 440×60｜點擊不可撿取物件、鎖定門禁或獲得道具時浮現提示"
+      },
+      {
+        "id": "ART-156",
+        "category": "UI 介面",
+        "name": "角色互動動作選單底框與按鈕",
+        "description": "互動動作選單（補齊）",
+        "filename": "ui_action_menu.png",
+        "spec": "480×640 透明",
+        "status": "待繪製",
+        "basis": "互動動作選單（補齊）",
+        "phase": "P1 基礎",
+        "notes": "顯示 240×320｜點選小型立繪後彈出（聊天/送禮/獻血/親密/進階/換位置）；單按鈕 420×88"
+      },
+      {
+        "id": "ART-157",
+        "category": "UI 介面",
+        "name": "送禮道具選擇小視窗（或共用背包）",
+        "description": "互動動作選單（補齊）",
+        "filename": "ui_gift_picker.png",
+        "spec": "1200×720 透明",
+        "status": "待繪製",
+        "basis": "互動動作選單（補齊）",
+        "phase": "P2 玩法",
+        "notes": "顯示 600×360｜點「送禮」後篩選可贈送禮物；亦可直接複用 02_bag 彈窗底框"
+      },
+      {
+        "id": "ART-158",
+        "category": "UI 介面",
+        "name": "背包／男主／商店共用主視窗底框",
+        "description": "02_bag / 通用彈窗",
+        "filename": "ui_modal_panel.png",
+        "spec": "1760×1104 透明",
+        "status": "待繪製",
+        "basis": "02_bag / 通用彈窗",
+        "phase": "P1 基礎",
+        "notes": "顯示 880×552｜居中偏右（x: 200, y: 84），不遮擋左上與左下女主血條"
+      },
+      {
+        "id": "ART-159",
+        "category": "UI 介面",
+        "name": "彈窗右上關閉按鈕（×）",
+        "description": "02_bag / 通用彈窗",
+        "filename": "ui_btn_close.png",
+        "spec": "96×96 透明",
+        "status": "待繪製",
+        "basis": "02_bag / 通用彈窗",
+        "phase": "P1 基礎",
+        "notes": "顯示 48×48｜視窗右上角內縮 16 px"
+      },
+      {
+        "id": "ART-160",
+        "category": "UI 介面",
+        "name": "道具格子底框（一般）",
+        "description": "02_bag 背包",
+        "filename": "ui_item_slot.png",
+        "spec": "224×224 透明",
+        "status": "待繪製",
+        "basis": "02_bag 背包",
+        "phase": "P1 基礎",
+        "notes": "顯示 112×112｜每列 6 格、間距 16 px，右下角標註數量 ×N"
+      },
+      {
+        "id": "ART-161",
+        "category": "UI 介面",
+        "name": "道具格子選中粗框高亮",
+        "description": "02_bag 背包",
+        "filename": "ui_item_slot_selected.png",
+        "spec": "224×224 透明",
+        "status": "待繪製",
+        "basis": "02_bag 背包",
+        "phase": "P1 基礎",
+        "notes": "顯示 112×112（框線 6 px）｜獨立透明高亮框疊加於格子上"
+      },
+      {
+        "id": "ART-162",
+        "category": "UI 介面",
+        "name": "「使用」按鈕（僅消耗品顯示）",
+        "description": "02_bag 背包",
+        "filename": "ui_btn_use.png",
+        "spec": "288×104 透明",
+        "status": "待繪製",
+        "basis": "02_bag 背包",
+        "phase": "P1 基礎",
+        "notes": "顯示 144×52｜位於道具格下方左側；不可消耗道具自動隱藏"
+      },
+      {
+        "id": "ART-163",
+        "category": "UI 介面",
+        "name": "道具說明文字區底框",
+        "description": "02_bag 背包",
+        "filename": "ui_item_desc_box.png",
+        "spec": "1600×272 透明",
+        "status": "待繪製",
+        "basis": "02_bag 背包",
+        "phase": "P1 基礎",
+        "notes": "顯示 800×136｜位於視窗最下方，顯示品名、分類、回復量或偏好提示"
+      },
+      {
+        "id": "ART-164",
+        "category": "UI 介面",
+        "name": "男主中型立繪（3位並排用）",
+        "description": "03_boys 男主狀態",
+        "filename": "portrait_char_abc_mid.png",
+        "spec": "416×496 ×3 透明",
+        "status": "待繪製",
+        "basis": "03_boys 男主狀態",
+        "phase": "P2 玩法",
+        "notes": "顯示 208×248｜半身至胸口構圖，3 位男主各 1 張"
+      },
+      {
+        "id": "ART-165",
+        "category": "UI 介面",
+        "name": "好感條框與填充條",
+        "description": "03_boys 男主狀態",
+        "filename": "ui_affection_bar.png",
+        "spec": "416×40 透明",
+        "status": "待繪製",
+        "basis": "03_boys 男主狀態",
+        "phase": "P1 基礎",
+        "notes": "顯示 208×20｜標註目前值／階段鎖上限（如 20/20 🔒）"
+      },
+      {
+        "id": "ART-166",
+        "category": "UI 介面",
+        "name": "忠誠條（獻血值）框與填充條",
+        "description": "03_boys 男主狀態",
+        "filename": "ui_loyalty_bar.png",
+        "spec": "416×40 透明",
+        "status": "待繪製",
+        "basis": "03_boys 男主狀態",
+        "phase": "P1 基礎",
+        "notes": "顯示 208×20｜深紅／暗金色系，位於好感條下方"
+      },
+      {
+        "id": "ART-167",
+        "category": "UI 介面",
+        "name": "半透明對話框（下方）",
+        "description": "04_talk 對話畫面",
+        "filename": "ui_dialogue_box.png",
+        "spec": "1760×384 透明",
+        "status": "待繪製",
+        "basis": "04_talk 對話畫面",
+        "phase": "P1 基礎",
+        "notes": "顯示 880×192｜位於 x: 220, y: 508，透明度 75%～85%"
+      },
+      {
+        "id": "ART-168",
+        "category": "UI 介面",
+        "name": "角色名牌（對話框左上）",
+        "description": "04_talk 對話畫面",
+        "filename": "ui_nameplate.png",
+        "spec": "440×96 透明",
+        "status": "待繪製",
+        "basis": "04_talk 對話畫面",
+        "phase": "P1 基礎",
+        "notes": "顯示 220×48｜標註當前說話角色名稱"
+      },
+      {
+        "id": "ART-169",
+        "category": "UI 介面",
+        "name": "對話選項按鈕框（三段式輕選項）",
+        "description": "04_talk 對話畫面（補齊）",
+        "filename": "ui_choice_btn.png",
+        "spec": "960×104 透明",
+        "status": "待繪製",
+        "basis": "04_talk 對話畫面（補齊）",
+        "phase": "P2 玩法",
+        "notes": "顯示 480×52｜聊天三段式選項用，最多 3 選項垂直排列於畫面中偏上"
+      },
+      {
+        "id": "ART-170",
+        "category": "UI 介面",
+        "name": "每日入睡結算文字框與 saving 動畫圖示",
+        "description": "05_saving 入睡過場",
+        "filename": "ui_saving_overlay.png",
+        "spec": "1280×288 + 560×144",
+        "status": "待繪製",
+        "basis": "05_saving 入睡過場",
+        "phase": "P2 玩法",
+        "notes": "顯示 640×144 結算框＋右下 280×72 saving...（可配 2～4 幀小圖示）"
+      },
+      {
+        "id": "ART-171",
+        "category": "UI 介面",
+        "name": "告解室商店視窗底框（含金幣餘額欄）",
+        "description": "告解室商店（補齊）",
+        "filename": "ui_shop_panel.png",
+        "spec": "1760×1104 透明",
+        "status": "待繪製",
+        "basis": "告解室商店（補齊）",
+        "phase": "P2 玩法",
+        "notes": "顯示 880×552｜可沿用彈窗底框，上方顯示商店標題與持有金幣"
+      },
+      {
+        "id": "ART-172",
+        "category": "UI 介面",
+        "name": "商店商品列與購買按鈕",
+        "description": "告解室商店（補齊）",
+        "filename": "ui_shop_row.png",
+        "spec": "1560×128 透明",
+        "status": "待繪製",
+        "basis": "告解室商店（補齊）",
+        "phase": "P2 玩法",
+        "notes": "顯示 780×64｜含道具小圖示、品名、價格、已持有數與「購買」按鈕（180×72）"
+      },
+      {
+        "id": "ART-173",
+        "category": "UI 介面",
+        "name": "小遊戲開始規則提示框與開始鈕",
+        "description": "小遊戲介面（補齊）",
+        "filename": "ui_mini_intro.png",
+        "spec": "1200×640 透明",
+        "status": "待繪製",
+        "basis": "小遊戲介面（補齊）",
+        "phase": "P2 玩法",
+        "notes": "顯示 600×320｜三款小遊戲共用開場規則說明與「開始」按鈕"
+      },
+      {
+        "id": "ART-174",
+        "category": "UI 介面",
+        "name": "小遊戲評價徽章（可惜／不錯／完美）",
+        "description": "小遊戲介面（補齊）",
+        "filename": "ui_mini_rank_badges.png",
+        "spec": "256×256 ×3 透明",
+        "status": "待繪製",
+        "basis": "小遊戲介面（補齊）",
+        "phase": "P2 玩法",
+        "notes": "顯示 128×128｜結算面板用三階評價徽章＋突破階段鎖閃光標籤"
+      },
+      {
+        "id": "ART-175",
+        "category": "UI 介面",
+        "name": "ESC 存讀檔與系統設定視窗底框",
+        "description": "ESC 系統／存讀檔（補齊）",
+        "filename": "ui_save_load_panel.png",
+        "spec": "1760×1104 透明",
+        "status": "待繪製",
+        "basis": "ESC 系統／存讀檔（補齊）",
+        "phase": "P2 玩法",
+        "notes": "顯示 880×552｜切換存檔／讀檔／音量設定／返回標題分頁"
+      },
+      {
+        "id": "ART-176",
+        "category": "UI 介面",
+        "name": "存檔槽位框（自動＋6手動槽共用）",
+        "description": "ESC 系統／存讀檔（補齊）",
+        "filename": "ui_save_slot.png",
+        "spec": "760×168 透明",
+        "status": "待繪製",
+        "basis": "ESC 系統／存讀檔（補齊）",
+        "phase": "P2 玩法",
+        "notes": "顯示 380×84｜顯示槽位編號、日期、時段、所在房間與存檔時間"
+      },
+      {
+        "id": "ART-177",
+        "category": "UI 介面",
+        "name": "系統音量／文字速度拉桿與開關",
+        "description": "ESC 系統／存讀檔（補齊）",
+        "filename": "ui_settings_slider.png",
+        "spec": "640×64 透明",
+        "status": "待繪製",
+        "basis": "ESC 系統／存讀檔（補齊）",
+        "phase": "P2 玩法",
+        "notes": "顯示 320×32｜BGM／SE 音量與文字速度設定滑條"
+      },
+      {
+        "id": "ART-178",
+        "category": "UI 介面",
+        "name": "CG 回想圖鑑視窗與分類頁籤",
+        "description": "回想／CG 圖鑑（補齊）",
+        "filename": "ui_gallery_panel.png",
+        "spec": "2000×1160 透明",
+        "status": "待繪製",
+        "basis": "回想／CG 圖鑑（補齊）",
+        "phase": "P3 完整",
+        "notes": "顯示 1000×580｜角色 A/B/C/D/E 與結局分類頁籤、縮圖網格"
+      },
+      {
+        "id": "ART-179",
+        "category": "UI 介面",
+        "name": "CG 圖鑑未解鎖縮圖鎖定佔位框",
+        "description": "回想／CG 圖鑑（補齊）",
+        "filename": "ui_gallery_locked.png",
+        "spec": "400×224 透明",
+        "status": "待繪製",
+        "basis": "回想／CG 圖鑑（補齊）",
+        "phase": "P3 完整",
+        "notes": "顯示 200×112｜16:9 未解鎖 CG 縮圖鎖定樣式"
+      },
+      {
+        "id": "ART-180",
+        "category": "UI 介面",
+        "name": "結局標題框／結語框與通關統計面板",
+        "description": "多結局結算畫面（補齊）",
+        "filename": "ui_ending_panel.png",
+        "spec": "1760×960 透明",
+        "status": "待繪製",
+        "basis": "多結局結算畫面（補齊）",
+        "phase": "P3 完整",
+        "notes": "顯示 880×480｜顯示結局名稱、結語、30 天好感／獻血值統計與回標題鈕"
+      },
+      {
+        "id": "ART-181",
+        "category": "UI 介面",
+        "name": "【選配】城堡 18 區簡化小地圖彈窗底圖",
+        "description": "探索輔助（選配）",
+        "filename": "ui_minimap_panel.png",
+        "spec": "1600×1000 透明",
+        "status": "待繪製",
+        "basis": "探索輔助（選配）",
+        "phase": "P3 完整",
+        "notes": "顯示 800×500｜標示 1F/2F/3F/戶外 18 區與當前所在點，降低迷路感"
+      },
+      {
+        "id": "ART-182",
+        "category": "UI 介面",
+        "name": "【選配】血月日／低血量螢幕邊緣警示濾鏡",
+        "description": "狀態氛圍效果（選配）",
+        "filename": "ui_screen_vignette.png",
+        "spec": "2560×1440 透明",
+        "status": "待繪製",
+        "basis": "狀態氛圍效果（選配）",
+        "phase": "P3 完整",
+        "notes": "11/15 血月日紅月氛圍、HP<20 低血量邊緣紅暈警示"
+      },
+      {
+        "id": "ART-183",
+        "category": "SYSTEM 系統",
+        "name": "標題全螢幕背景",
+        "description": "00_start 主選單",
+        "filename": "sys_title_bg.png",
+        "spec": "2560×1440",
+        "status": "待繪製",
+        "basis": "主線系統／結局",
+        "phase": "P3 完整",
+        "notes": "主畫面全螢幕底圖"
+      },
+      {
+        "id": "ART-184",
+        "category": "SYSTEM 系統",
+        "name": "遊戲封面",
+        "description": "發布平台用",
+        "filename": "sys_cover.png",
+        "spec": "3840×2160",
+        "status": "待繪製",
+        "basis": "主線系統／結局",
+        "phase": "P3 完整",
+        "notes": "商店／發布平台封面"
+      },
+      {
+        "id": "ART-185",
+        "category": "END 結局",
+        "name": "結局 1（普通／逃離結局）",
+        "description": "獻血總值 < 90",
+        "filename": "end_1.png",
+        "spec": "2560×1440",
+        "status": "待繪製",
+        "basis": "主線系統／結局",
+        "phase": "P3 完整",
+        "notes": "三個角色獻血值加總 < 90"
+      },
+      {
+        "id": "ART-186",
+        "category": "END 結局",
+        "name": "結局 2（羈絆結局）",
+        "description": "獻血總值 90～179",
+        "filename": "end_2.png",
+        "spec": "2560×1440",
+        "status": "待繪製",
+        "basis": "主線系統／結局",
+        "phase": "P3 完整",
+        "notes": "三個角色獻血值加總 90～179"
+      },
+      {
+        "id": "ART-187",
+        "category": "END 結局",
+        "name": "結局 3（深愛／留居結局）",
+        "description": "獻血總值 180～239",
+        "filename": "end_3.png",
+        "spec": "2560×1440",
+        "status": "待繪製",
+        "basis": "主線系統／結局",
+        "phase": "P3 完整",
+        "notes": "三個角色獻血值加總 180～239"
+      },
+      {
+        "id": "ART-188",
+        "category": "END 結局",
+        "name": "結局 4（真結局／血之契約）",
+        "description": "獻血總值 240～300",
+        "filename": "end_4.png",
+        "spec": "2560×1440",
+        "status": "待繪製",
+        "basis": "主線系統／結局",
+        "phase": "P3 完整",
+        "notes": "三個角色獻血值加總 240～300"
+      },
+      {
+        "id": "ART-189",
+        "category": "END 結局",
+        "name": "隱藏後記（滿額 300 或角色 D 事件）",
+        "description": "隱藏後記",
+        "filename": "end_epilogue.png",
+        "spec": "2560×1440",
+        "status": "待繪製",
+        "basis": "主線系統／結局",
+        "phase": "P3 完整",
+        "notes": "獻血總值達 300 或完成角色 D 隱藏事件解鎖"
+      },
+      {
+        "id": "ART-190",
+        "category": "MOVE 小動畫",
+        "name": "move_A_01 陽台澆玫瑰花",
+        "description": "男主1｜陽台｜好感≥20",
+        "filename": "move_a_01.png",
+        "spec": "依場景構圖／影格待定",
         "status": "待繪製",
         "basis": "角色與事件鎖",
-        "notes": "僅預留資源 ID；可共用既有場景，是否新增圖片及數量待劇本確認"
+        "phase": "P4 擴充",
+        "notes": "女主半身外掛在陽台｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-191",
+        "category": "MOVE 小動畫",
+        "name": "move_A_02_1 花園偶遇 1",
+        "description": "男主1｜花園｜好感≥40",
+        "filename": "move_a_02_1.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "女主咬著玫瑰花、男主咬其脖子｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-192",
+        "category": "MOVE 小動畫",
+        "name": "move_A_02_2 花園偶遇 2",
+        "description": "男主1｜花園｜好感≥40",
+        "filename": "move_a_02_2.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "女主塞滿玫瑰花｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-193",
+        "category": "MOVE 小動畫",
+        "name": "move_A_03_1 地下堡壘的秘密 1",
+        "description": "男主1｜地下堡壘｜好感≥60",
+        "filename": "move_a_03_1.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "趴在大型透明福馬林罐子上｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-194",
+        "category": "MOVE 小動畫",
+        "name": "move_A_03_2 地下堡壘的秘密 2",
+        "description": "男主1｜地下堡壘｜好感≥60",
+        "filename": "move_a_03_2.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "在獻祭桌上｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-195",
+        "category": "MOVE 小動畫",
+        "name": "move_A_04 向 A 獻血",
+        "description": "男主1｜任意地｜好感≥5",
+        "filename": "move_a_04.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "獻血互動演出｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-196",
+        "category": "MOVE 小動畫",
+        "name": "move_A_05 與 A 愛愛",
+        "description": "男主1｜任意地｜好感≥20",
+        "filename": "move_a_05.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "親密互動演出｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-197",
+        "category": "MOVE 小動畫",
+        "name": "move_A_06 與 A 愛愛-進階",
+        "description": "男主1｜任意地｜好感≥40",
+        "filename": "move_a_06.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "進階親密互動演出｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-198",
+        "category": "MOVE 小動畫",
+        "name": "move_B_01 吸血鬼也喝咖啡",
+        "description": "男主2｜廚房｜好感≥30",
+        "filename": "move_b_01.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "廚房檯面上｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-199",
+        "category": "MOVE 小動畫",
+        "name": "move_B_02_1 科學家的潔癖 1",
+        "description": "男主2｜浴室｜好感≥50",
+        "filename": "move_b_02_1.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "馬桶｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-200",
+        "category": "MOVE 小動畫",
+        "name": "move_B_02_2 科學家的潔癖 2",
+        "description": "男主2｜浴室｜好感≥50",
+        "filename": "move_b_02_2.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "浴缸裡檢查｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-201",
+        "category": "MOVE 小動畫",
+        "name": "move_B_03_1 科學家的密室 1",
+        "description": "男主2｜調藥室密室｜好感≥70",
+        "filename": "move_b_03_1.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "趴在研究桌，打翻的藥水｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-202",
+        "category": "MOVE 小動畫",
+        "name": "move_B_03_2 科學家的密室 2",
+        "description": "男主2｜調藥室密室｜好感≥70",
+        "filename": "move_b_03_2.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "觸手怪物｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-203",
+        "category": "MOVE 小動畫",
+        "name": "move_B_04 向 B 獻血",
+        "description": "男主2｜任意地｜好感≥5",
+        "filename": "move_b_04.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "獻血互動演出｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-204",
+        "category": "MOVE 小動畫",
+        "name": "move_B_05 與 B 愛愛",
+        "description": "男主2｜任意地｜好感≥30",
+        "filename": "move_b_05.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "親密互動演出｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-205",
+        "category": "MOVE 小動畫",
+        "name": "move_B_06 與 B 愛愛-進階",
+        "description": "男主2｜任意地｜好感≥50",
+        "filename": "move_b_06.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "進階親密互動演出｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-206",
+        "category": "MOVE 小動畫",
+        "name": "move_C_01 兔子抱抱",
+        "description": "男主3｜男主3房間｜好感≥10",
+        "filename": "move_c_01.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "男主3房間互動演出｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-207",
+        "category": "MOVE 小動畫",
+        "name": "move_C_02_1 兔娃娃的忌妒 1",
+        "description": "男主3｜男主3房間｜好感≥30",
+        "filename": "move_c_02_1.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "深夜吃醋互動 1｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-208",
+        "category": "MOVE 小動畫",
+        "name": "move_C_02_2 兔娃娃的忌妒 2",
+        "description": "男主3｜男主3房間｜好感≥30",
+        "filename": "move_c_02_2.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "深夜吃醋互動 2｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-209",
+        "category": "MOVE 小動畫",
+        "name": "move_C_03 家裡的秘密",
+        "description": "男主3｜浴室｜好感≥50",
+        "filename": "move_c_03.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "週六上午浴室互動｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-210",
+        "category": "MOVE 小動畫",
+        "name": "move_C_04 向 C 獻血",
+        "description": "男主3｜任意地｜好感≥5",
+        "filename": "move_c_04.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "獻血互動演出｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-211",
+        "category": "MOVE 小動畫",
+        "name": "move_C_05 與 C 愛愛",
+        "description": "男主3｜任意地｜好感≥10",
+        "filename": "move_c_05.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "親密互動演出｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-212",
+        "category": "MOVE 小動畫",
+        "name": "move_C_06 與 C 愛愛-進階",
+        "description": "男主3｜任意地｜好感≥30",
+        "filename": "move_c_06.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "進階親密互動演出｜小動畫／演出預留"
+      },
+      {
+        "id": "ART-213",
+        "category": "MOVE 小動畫",
+        "name": "密室觸手史萊姆激怒化形小動畫",
+        "description": "角色E｜調藥室密室",
+        "filename": "anim_slime_angry.png",
+        "spec": "依場景構圖／影格待定",
+        "status": "待繪製",
+        "basis": "角色與事件鎖",
+        "phase": "P4 擴充",
+        "notes": "使用長劍激怒觸手史萊姆→化為人形史萊姆小動畫｜小動畫／演出預留"
       }
     ]
   }

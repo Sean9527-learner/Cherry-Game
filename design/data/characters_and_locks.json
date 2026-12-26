@@ -7,15 +7,15 @@
       "label": "男主 1",
       "profile": "男主 1：慵懶、強大、喜歡玫瑰花",
       "favorite_gifts": [
-        "花藝用品",
-        "耳機"
+        "園藝用品",
+        "玫瑰花"
       ],
       "stage_locks": [
         20,
         40,
         60
       ],
-      "breakthrough_mechanic": "卡階段鎖必須幫忙整理衣服（分類遊戲-男生衣物/女生衣物）高分可以得到書本作為獎勵",
+      "breakthrough_mechanic": "卡階段鎖必須點選花園噴水池小遊戲並過關",
       "secret_unlock_rule": "好感未達 60 無法進入地下堡壘（福馬林遺體秘密）"
     },
     {
@@ -24,15 +24,15 @@
       "label": "男主 2",
       "profile": "男主 2：知識型冷酷、熱情時瘋狂執著",
       "favorite_gifts": [
-        "書",
-        "藥水"
+        "實驗量杯",
+        "情書"
       ],
       "stage_locks": [
         30,
         50,
         70
       ],
-      "breakthrough_mechanic": "卡階段鎖必須去花園找素材（時間內翻牌遊戲）高分可以得到玫瑰花作為獎勵",
+      "breakthrough_mechanic": "卡階段鎖必須點選閣樓望遠鏡小遊戲並過關",
       "secret_unlock_rule": "好感未達 70 無法進入調藥室密室（裡面有禁書/監禁道具/黑暗藥水）"
     },
     {
@@ -41,15 +41,15 @@
       "label": "男主 3",
       "profile": "男主 3：弟弟型嘴甜愛撒嬌、忌妒心強",
       "favorite_gifts": [
-        "食物",
-        "玩具"
+        "綠鈕扣（兔娃娃眼睛）",
+        "愛心餅乾"
       ],
       "stage_locks": [
         10,
         30,
         50
       ],
-      "breakthrough_mechanic": "卡階段鎖必須去廚房烤蛋糕（烤箱-時間控制在範圍內按ENTER）高分可以得到蛋糕作為獎勵",
+      "breakthrough_mechanic": "卡階段鎖必須點選廚房烤箱做小遊戲並過關",
       "secret_unlock_rule": "好感未達 50 不會觸發講出秘密（其實家裡的娃娃都有監視器）"
     }
   ],
@@ -57,55 +57,55 @@
     {
       "character": "男主 1",
       "cap_before": 20,
-      "breakthrough_minigame": "衣物分類",
+      "breakthrough_minigame": "花園賞花",
       "cap_after": 40
     },
     {
       "character": "男主 1",
       "cap_before": 40,
-      "breakthrough_minigame": "衣物分類",
+      "breakthrough_minigame": "花園賞花",
       "cap_after": 60
     },
     {
       "character": "男主 1",
       "cap_before": 60,
-      "breakthrough_minigame": "衣物分類",
+      "breakthrough_minigame": "花園賞花",
       "cap_after": 100
     },
     {
       "character": "男主 2",
       "cap_before": 30,
-      "breakthrough_minigame": "花園翻牌",
+      "breakthrough_minigame": "閣樓觀星",
       "cap_after": 50
     },
     {
       "character": "男主 2",
       "cap_before": 50,
-      "breakthrough_minigame": "花園翻牌",
+      "breakthrough_minigame": "閣樓觀星",
       "cap_after": 70
     },
     {
       "character": "男主 2",
       "cap_before": 70,
-      "breakthrough_minigame": "花園翻牌",
+      "breakthrough_minigame": "閣樓觀星",
       "cap_after": 100
     },
     {
       "character": "男主 3",
       "cap_before": 10,
-      "breakthrough_minigame": "烤蛋糕",
+      "breakthrough_minigame": "廚房烤蛋糕",
       "cap_after": 30
     },
     {
       "character": "男主 3",
       "cap_before": 30,
-      "breakthrough_minigame": "烤蛋糕",
+      "breakthrough_minigame": "廚房烤蛋糕",
       "cap_after": 50
     },
     {
       "character": "男主 3",
       "cap_before": 50,
-      "breakthrough_minigame": "烤蛋糕",
+      "breakthrough_minigame": "廚房烤蛋糕",
       "cap_after": 100
     }
   ]

@@ -1,678 +1,1042 @@
 {
-  "source_sheet": "日常週表",
+  "source_sheet": "行程表-角色A/B/C/D/E",
   "cycle_days": 7,
   "slots": [
     {
-      "weekday": "Mon",
+      "weekday": "一",
       "period": "上午",
-      "period_label": "上午 (08:00-12:00)",
+      "period_label": "上午(08:00-12:00)",
       "char_A": {
         "location": "男主 1 房間",
-        "activity": "睡覺",
-        "has_special_cg_flag": false,
-        "raw": "男主 1 房間（睡覺）"
+        "activity": "站_聽音樂",
+        "position": "窗邊",
+        "sprite": "a_stand_headphones.png",
+        "note": null,
+        "period_label": "上午(08:00-12:00)"
       },
       "char_B": {
         "location": "廚房",
-        "activity": "煮咖啡",
-        "has_special_cg_flag": false,
-        "raw": "廚房（煮咖啡）"
+        "activity": "站_泡咖啡",
+        "position": "流理台",
+        "sprite": "b_coffee.png",
+        "note": "可觸發 evt_B_01 / move_B_01",
+        "period_label": "上午(08:00-12:00)"
       },
       "char_C": {
         "location": "男主 3 房間",
-        "activity": "抱娃娃賴床",
-        "has_special_cg_flag": false,
-        "raw": "男主 3 房間（抱娃娃賴床）"
+        "activity": "坐_兔娃娃對話(正)",
+        "position": "地毯",
+        "sprite": "c_sit_bunny_back.png",
+        "note": "可觸發 evt_C_01 / move_C_01",
+        "period_label": "上午(08:00-12:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形站姿（歪頭好奇）",
+        "position": "密室中央",
+        "sprite": "e_slime_stand.png",
+        "note": "需先解鎖角色 E（調藥室三素材＋密室使用長劍）；可觸發線性對話／餵食彩蛋",
+        "period_label": "上午(08:00-12:00)"
+      }
     },
     {
-      "weekday": "Mon",
+      "weekday": "一",
       "period": "下午",
-      "period_label": "下午 (13:00-18:00)",
+      "period_label": "下午(13:00-18:00)",
       "char_A": {
         "location": "浴室",
-        "activity": "戴耳機泡澡",
-        "has_special_cg_flag": false,
-        "raw": "浴室（戴耳機泡澡）"
+        "activity": "坐_泡澡(背)",
+        "position": "浴缸",
+        "sprite": "a_bath.png",
+        "note": null,
+        "period_label": "下午(13:00-18:00)"
       },
       "char_B": {
         "location": "調藥室",
-        "activity": "調配藥水",
-        "has_special_cg_flag": false,
-        "raw": "調藥室（調配藥水）"
+        "activity": "站_調藥水",
+        "position": "實驗桌",
+        "sprite": "b_potion.png",
+        "note": null,
+        "period_label": "下午(13:00-18:00)"
       },
       "char_C": {
         "location": "客廳",
-        "activity": "跟兔娃娃說話",
-        "has_special_cg_flag": false,
-        "raw": "客廳（跟兔娃娃說話）"
+        "activity": "坐_兔娃娃對話(背)",
+        "position": "地毯",
+        "sprite": "c_sit_bunny_front.png",
+        "note": null,
+        "period_label": "下午(13:00-18:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形坐姿（抱膝發呆）",
+        "position": "研究桌旁",
+        "sprite": "e_slime_sit.png",
+        "note": "需先解鎖角色 E；可觸發線性對話／餵食彩蛋",
+        "period_label": "下午(13:00-18:00)"
+      }
     },
     {
-      "weekday": "Mon",
+      "weekday": "一",
       "period": "夜晚",
-      "period_label": "夜晚 (19:00-22:59)",
+      "period_label": "夜晚(19:00-22:59)",
       "char_A": {
         "location": "陽台",
-        "activity": "澆玫瑰花",
-        "has_special_cg_flag": true,
-        "raw": "陽台（澆玫瑰花）特CG"
+        "activity": "站_澆花",
+        "position": "花叢旁",
+        "sprite": "a_water_roses.png",
+        "note": "可觸發 evt_A_01 / move_A_01",
+        "period_label": "夜晚(19:00-22:59)"
       },
       "char_B": {
         "location": "調藥室",
-        "activity": "整理筆記／看書",
-        "has_special_cg_flag": false,
-        "raw": "調藥室（整理筆記／看書）"
+        "activity": "站_看書",
+        "position": "書櫃旁",
+        "sprite": "b_read.png",
+        "note": null,
+        "period_label": "夜晚(19:00-22:59)"
       },
       "char_C": {
         "location": "客廳",
-        "activity": "跟兔娃娃說話",
-        "has_special_cg_flag": false,
-        "raw": "客廳（跟兔娃娃說話）"
+        "activity": "站_抱兔娃娃(正)",
+        "position": "客廳中",
+        "sprite": "c_stand_bunny_back.png",
+        "note": null,
+        "period_label": "夜晚(19:00-22:59)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形站姿（靠近門口張望）",
+        "position": "密室門邊",
+        "sprite": "e_slime_stand.png",
+        "note": "需先解鎖角色 E；夜晚等待女主來找牠，可觸發線性對話／餵食彩蛋",
+        "period_label": "夜晚(19:00-22:59)"
+      }
     },
     {
-      "weekday": "Mon",
+      "weekday": "一",
       "period": "深夜",
-      "period_label": "深夜 (23:00-01:00)",
+      "period_label": "深夜(23:00-01:00)",
       "char_A": {
         "location": "花園",
-        "activity": "賞花",
-        "has_special_cg_flag": false,
-        "raw": "花園（賞花）"
+        "activity": "站_澆花",
+        "position": "玫瑰園",
+        "sprite": "a_water_roses.png",
+        "note": "可觸發 move_A_02",
+        "period_label": "深夜(23:00-01:00)"
       },
       "char_B": {
         "location": "調藥室密室",
-        "activity": "深夜研究",
-        "has_special_cg_flag": false,
-        "raw": "調藥室密室（深夜研究）"
+        "activity": "坐_看稻草人",
+        "position": "密室內",
+        "sprite": "b_doll.png",
+        "note": "好感≥70 可觸發 evt_B_03 / move_B_03",
+        "period_label": "深夜(23:00-01:00)"
       },
       "char_C": {
         "location": "男主 3 房間",
-        "activity": "忌妒",
-        "has_special_cg_flag": true,
-        "raw": "男主 3 房間（忌妒）特CG"
+        "activity": "躺_睡覺",
+        "position": "床",
+        "sprite": "c_sleep.png",
+        "note": "可觸發 evt_C_02 / move_C_02",
+        "period_label": "深夜(23:00-01:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室（偽裝）",
+        "activity": "縮回史萊姆團偽裝",
+        "position": "陰暗角落",
+        "sprite": "e_slime_blob.png",
+        "note": "深夜男主 B 在密室，躲回角落偽裝成普通史萊姆（不觸發人形互動）",
+        "period_label": "深夜(23:00-01:00)"
+      }
     },
     {
-      "weekday": "Tue",
+      "weekday": "二",
       "period": "上午",
-      "period_label": "上午 (08:00-12:00)",
+      "period_label": "上午(08:00-12:00)",
       "char_A": {
         "location": "地下堡壘",
-        "activity": "欣賞遺體",
-        "has_special_cg_flag": true,
-        "raw": "地下堡壘（欣賞遺體）特CG"
+        "activity": "站_手插口袋(背)",
+        "position": "堡壘內",
+        "sprite": "a_stand_back.png",
+        "note": "好感≥60 可觸發 evt_A_03 / move_A_03",
+        "period_label": "上午(08:00-12:00)"
       },
       "char_B": {
         "location": "廚房",
-        "activity": "煮咖啡",
-        "has_special_cg_flag": false,
-        "raw": "廚房（煮咖啡）"
+        "activity": "站_泡咖啡",
+        "position": "流理台",
+        "sprite": "b_coffee.png",
+        "note": "可觸發 evt_B_01 / move_B_01",
+        "period_label": "上午(08:00-12:00)"
       },
       "char_C": {
-        "location": "客廳",
-        "activity": "抱娃娃躺地上",
-        "has_special_cg_flag": false,
-        "raw": "客廳（抱娃娃躺地上）"
+        "location": "男主 3 房間",
+        "activity": "站_抱兔娃娃(正)",
+        "position": "房間中",
+        "sprite": "c_stand_bunny_back.png",
+        "note": "可觸發 evt_C_01 / move_C_01",
+        "period_label": "上午(08:00-12:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形站姿（歪頭好奇）",
+        "position": "密室中央",
+        "sprite": "e_slime_stand.png",
+        "note": "需先解鎖角色 E（調藥室三素材＋密室使用長劍）；可觸發線性對話／餵食彩蛋",
+        "period_label": "上午(08:00-12:00)"
+      }
     },
     {
-      "weekday": "Tue",
+      "weekday": "二",
       "period": "下午",
-      "period_label": "下午 (13:00-18:00)",
+      "period_label": "下午(13:00-18:00)",
       "char_A": {
         "location": "地下堡壘",
-        "activity": "欣賞遺體",
-        "has_special_cg_flag": true,
-        "raw": "地下堡壘（欣賞遺體）特CG"
+        "activity": "站_手插口袋(背)",
+        "position": "堡壘內",
+        "sprite": "a_stand_back.png",
+        "note": "好感≥60 可觸發 evt_A_03 / move_A_03",
+        "period_label": "下午(13:00-18:00)"
       },
       "char_B": {
         "location": "調藥室",
-        "activity": "調配藥水",
-        "has_special_cg_flag": false,
-        "raw": "調藥室（調配藥水）"
+        "activity": "站_調藥水",
+        "position": "實驗桌",
+        "sprite": "b_potion.png",
+        "note": null,
+        "period_label": "下午(13:00-18:00)"
       },
       "char_C": {
-        "location": "男主 3 房間",
-        "activity": "抱兔娃娃",
-        "has_special_cg_flag": false,
-        "raw": "男主 3 房間（抱兔娃娃）"
+        "location": "客廳",
+        "activity": "坐_兔娃娃對話(正)",
+        "position": "地毯",
+        "sprite": "c_sit_bunny_back.png",
+        "note": null,
+        "period_label": "下午(13:00-18:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "浴室",
+        "activity": "浴缸邊玩水（半融化）",
+        "position": "浴缸旁",
+        "sprite": "e_slime_water.png",
+        "note": "【彩蛋偶遇】喜歡潮濕環境，趁沒人時跑來浴室玩水（與 A/B/C 零撞期）",
+        "period_label": "下午(13:00-18:00)"
+      }
     },
     {
-      "weekday": "Tue",
+      "weekday": "二",
       "period": "夜晚",
-      "period_label": "夜晚 (19:00-22:59)",
+      "period_label": "夜晚(19:00-22:59)",
       "char_A": {
         "location": "客廳",
-        "activity": "躺沙發聽音樂",
-        "has_special_cg_flag": false,
-        "raw": "客廳（躺沙發聽音樂）"
+        "activity": "躺_沙發",
+        "position": "沙發",
+        "sprite": "a_sofa.png",
+        "note": null,
+        "period_label": "夜晚(19:00-22:59)"
       },
       "char_B": {
         "location": "廚房",
-        "activity": "煮咖啡",
-        "has_special_cg_flag": true,
-        "raw": "廚房（煮咖啡）特CG"
+        "activity": "站_泡咖啡",
+        "position": "流理台",
+        "sprite": "b_coffee.png",
+        "note": "可觸發 evt_B_01 / move_B_01",
+        "period_label": "夜晚(19:00-22:59)"
       },
       "char_C": {
         "location": "客廳",
-        "activity": "跟兔娃娃說話",
-        "has_special_cg_flag": false,
-        "raw": "客廳（跟兔娃娃說話）"
+        "activity": "坐_兔娃娃對話(背)",
+        "position": "地毯",
+        "sprite": "c_sit_bunny_front.png",
+        "note": null,
+        "period_label": "夜晚(19:00-22:59)"
       },
-      "note": "週二晚上大家都在一樓"
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形站姿（靠近門口張望）",
+        "position": "密室門邊",
+        "sprite": "e_slime_stand.png",
+        "note": "需先解鎖角色 E；夜晚等待女主來找牠，可觸發線性對話／餵食彩蛋",
+        "period_label": "夜晚(19:00-22:59)"
+      }
     },
     {
-      "weekday": "Tue",
+      "weekday": "二",
       "period": "深夜",
-      "period_label": "深夜 (23:00-01:00)",
+      "period_label": "深夜(23:00-01:00)",
       "char_A": {
         "location": "地下堡壘",
-        "activity": "欣賞遺體",
-        "has_special_cg_flag": true,
-        "raw": "地下堡壘（欣賞遺體）特CG"
+        "activity": "站_手插口袋(背)",
+        "position": "堡壘內",
+        "sprite": "a_stand_back.png",
+        "note": "好感≥60 可觸發 evt_A_03 / move_A_03",
+        "period_label": "深夜(23:00-01:00)"
       },
       "char_B": {
         "location": "調藥室密室",
-        "activity": "深夜研究",
-        "has_special_cg_flag": false,
-        "raw": "調藥室密室（深夜研究）"
+        "activity": "坐_看稻草人",
+        "position": "密室內",
+        "sprite": "b_doll.png",
+        "note": "好感≥70 可觸發 evt_B_03 / move_B_03",
+        "period_label": "深夜(23:00-01:00)"
       },
       "char_C": {
         "location": "男主 3 房間",
-        "activity": "忌妒",
-        "has_special_cg_flag": true,
-        "raw": "男主 3 房間（忌妒）特CG"
+        "activity": "躺_睡覺",
+        "position": "床",
+        "sprite": "c_sleep.png",
+        "note": "可觸發 evt_C_02 / move_C_02",
+        "period_label": "深夜(23:00-01:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室（偽裝）",
+        "activity": "縮回史萊姆團偽裝",
+        "position": "陰暗角落",
+        "sprite": "e_slime_blob.png",
+        "note": "深夜男主 B 在密室，躲回角落偽裝成普通史萊姆（不觸發人形互動）",
+        "period_label": "深夜(23:00-01:00)"
+      }
     },
     {
-      "weekday": "Wed",
+      "weekday": "三",
       "period": "上午",
-      "period_label": "上午 (08:00-12:00)",
+      "period_label": "上午(08:00-12:00)",
       "char_A": {
         "location": "男主 1 房間",
-        "activity": "睡覺",
-        "has_special_cg_flag": false,
-        "raw": "男主 1 房間（睡覺）"
+        "activity": "躺_睡覺",
+        "position": "床",
+        "sprite": "a_sleep.png",
+        "note": null,
+        "period_label": "上午(08:00-12:00)"
       },
       "char_B": {
         "location": "廚房",
-        "activity": "煮咖啡",
-        "has_special_cg_flag": false,
-        "raw": "廚房（煮咖啡）"
+        "activity": "站_泡咖啡",
+        "position": "流理台",
+        "sprite": "b_coffee.png",
+        "note": "可觸發 evt_B_01 / move_B_01",
+        "period_label": "上午(08:00-12:00)"
       },
       "char_C": {
         "location": "男主 3 房間",
-        "activity": "抱娃娃賴床",
-        "has_special_cg_flag": false,
-        "raw": "男主 3 房間（抱娃娃賴床）"
+        "activity": "坐_兔娃娃對話(正)",
+        "position": "地毯",
+        "sprite": "c_sit_bunny_back.png",
+        "note": "可觸發 evt_C_01 / move_C_01",
+        "period_label": "上午(08:00-12:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形站姿（歪頭好奇）",
+        "position": "密室中央",
+        "sprite": "e_slime_stand.png",
+        "note": "需先解鎖角色 E（調藥室三素材＋密室使用長劍）；可觸發線性對話／餵食彩蛋",
+        "period_label": "上午(08:00-12:00)"
+      }
     },
     {
-      "weekday": "Wed",
+      "weekday": "三",
       "period": "下午",
-      "period_label": "下午 (13:00-18:00)",
+      "period_label": "下午(13:00-18:00)",
       "char_A": {
-        "location": "浴室",
-        "activity": "戴耳機泡澡",
-        "has_special_cg_flag": false,
-        "raw": "浴室（戴耳機泡澡）"
+        "location": "客廳",
+        "activity": "躺_沙發",
+        "position": "沙發",
+        "sprite": "a_sofa.png",
+        "note": "避開與角色 B 浴室撞期",
+        "period_label": "下午(13:00-18:00)"
       },
       "char_B": {
         "location": "浴室",
-        "activity": "瘋狂洗手",
-        "has_special_cg_flag": true,
-        "raw": "浴室（瘋狂洗手）特CG"
+        "activity": "站_手插口袋",
+        "position": "洗手台旁",
+        "sprite": "b_idle.png",
+        "note": "可觸發 evt_B_02 / move_B_02",
+        "period_label": "下午(13:00-18:00)"
       },
       "char_C": {
         "location": "客廳",
-        "activity": "跟兔娃娃說話",
-        "has_special_cg_flag": false,
-        "raw": "客廳（跟兔娃娃說話）"
+        "activity": "站_抱兔娃娃(背)",
+        "position": "客廳中",
+        "sprite": "c_stand_bunny_front.png",
+        "note": null,
+        "period_label": "下午(13:00-18:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形坐姿（抱膝發呆）",
+        "position": "研究桌旁",
+        "sprite": "e_slime_sit.png",
+        "note": "需先解鎖角色 E；可觸發線性對話／餵食彩蛋",
+        "period_label": "下午(13:00-18:00)"
+      }
     },
     {
-      "weekday": "Wed",
+      "weekday": "三",
       "period": "夜晚",
-      "period_label": "夜晚 (19:00-22:59)",
+      "period_label": "夜晚(19:00-22:59)",
       "char_A": {
         "location": "花園",
-        "activity": "賞花",
-        "has_special_cg_flag": false,
-        "raw": "花園（賞花）"
+        "activity": "站_澆花",
+        "position": "玫瑰園",
+        "sprite": "a_water_roses.png",
+        "note": "可觸發 evt_A_02 / move_A_02",
+        "period_label": "夜晚(19:00-22:59)"
       },
       "char_B": {
         "location": "調藥室",
-        "activity": "整理筆記／看書",
-        "has_special_cg_flag": false,
-        "raw": "調藥室（整理筆記／看書）"
+        "activity": "站_調藥水",
+        "position": "實驗桌",
+        "sprite": "b_potion.png",
+        "note": null,
+        "period_label": "夜晚(19:00-22:59)"
       },
       "char_C": {
         "location": "客廳",
-        "activity": "跟兔娃娃說話",
-        "has_special_cg_flag": false,
-        "raw": "客廳（跟兔娃娃說話）"
+        "activity": "站_抱兔娃娃(正)",
+        "position": "客廳中",
+        "sprite": "c_stand_bunny_back.png",
+        "note": null,
+        "period_label": "夜晚(19:00-22:59)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形站姿（靠近門口張望）",
+        "position": "密室門邊",
+        "sprite": "e_slime_stand.png",
+        "note": "需先解鎖角色 E；夜晚等待女主來找牠，可觸發線性對話／餵食彩蛋",
+        "period_label": "夜晚(19:00-22:59)"
+      }
     },
     {
-      "weekday": "Wed",
+      "weekday": "三",
       "period": "深夜",
-      "period_label": "深夜 (23:00-01:00)",
+      "period_label": "深夜(23:00-01:00)",
       "char_A": {
         "location": "陽台",
-        "activity": "看月亮",
-        "has_special_cg_flag": false,
-        "raw": "陽台（看月亮）"
+        "activity": "站_澆花",
+        "position": "花叢旁",
+        "sprite": "a_water_roses.png",
+        "note": "可觸發 evt_A_01 / move_A_01",
+        "period_label": "深夜(23:00-01:00)"
       },
       "char_B": {
         "location": "調藥室密室",
-        "activity": "深夜研究",
-        "has_special_cg_flag": false,
-        "raw": "調藥室密室（深夜研究）"
+        "activity": "坐_看稻草人",
+        "position": "密室內",
+        "sprite": "b_doll.png",
+        "note": "好感≥70 可觸發 evt_B_03 / move_B_03",
+        "period_label": "深夜(23:00-01:00)"
       },
       "char_C": {
         "location": "男主 3 房間",
-        "activity": "忌妒",
-        "has_special_cg_flag": true,
-        "raw": "男主 3 房間（忌妒）特CG"
+        "activity": "躺_睡覺",
+        "position": "床",
+        "sprite": "c_sleep.png",
+        "note": "可觸發 evt_C_02 / move_C_02",
+        "period_label": "深夜(23:00-01:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室",
+        "activity": "好奇觀察藥水瓶",
+        "position": "實驗桌旁",
+        "sprite": "e_slime_sit.png",
+        "note": "【彩蛋偶遇】男主 B 在密室時，偷偷溜出密室看桌上的藥水瓶",
+        "period_label": "深夜(23:00-01:00)"
+      }
     },
     {
-      "weekday": "Thu",
+      "weekday": "四",
       "period": "上午",
-      "period_label": "上午 (08:00-12:00)",
+      "period_label": "上午(08:00-12:00)",
       "char_A": {
         "location": "男主 1 房間",
-        "activity": "睡覺",
-        "has_special_cg_flag": false,
-        "raw": "男主 1 房間（睡覺）"
+        "activity": "站_聽音樂",
+        "position": "窗邊",
+        "sprite": "a_stand_headphones.png",
+        "note": null,
+        "period_label": "上午(08:00-12:00)"
       },
       "char_B": {
         "location": "廚房",
-        "activity": "煮咖啡",
-        "has_special_cg_flag": false,
-        "raw": "廚房（煮咖啡）"
+        "activity": "站_泡咖啡",
+        "position": "流理台",
+        "sprite": "b_coffee.png",
+        "note": "可觸發 evt_B_01 / move_B_01",
+        "period_label": "上午(08:00-12:00)"
       },
       "char_C": {
         "location": "男主 3 房間",
-        "activity": "抱娃娃賴床",
-        "has_special_cg_flag": false,
-        "raw": "男主 3 房間（抱娃娃賴床）"
+        "activity": "坐_兔娃娃對話(背)",
+        "position": "地毯",
+        "sprite": "c_sit_bunny_front.png",
+        "note": "可觸發 evt_C_01 / move_C_01",
+        "period_label": "上午(08:00-12:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形站姿（歪頭好奇）",
+        "position": "密室中央",
+        "sprite": "e_slime_stand.png",
+        "note": "需先解鎖角色 E（調藥室三素材＋密室使用長劍）；可觸發線性對話／餵食彩蛋",
+        "period_label": "上午(08:00-12:00)"
+      }
     },
     {
-      "weekday": "Thu",
+      "weekday": "四",
       "period": "下午",
-      "period_label": "下午 (13:00-18:00)",
+      "period_label": "下午(13:00-18:00)",
       "char_A": {
         "location": "浴室",
-        "activity": "戴耳機泡澡",
-        "has_special_cg_flag": false,
-        "raw": "浴室（戴耳機泡澡）"
+        "activity": "坐_泡澡(背)",
+        "position": "浴缸",
+        "sprite": "a_bath.png",
+        "note": null,
+        "period_label": "下午(13:00-18:00)"
       },
       "char_B": {
         "location": "調藥室",
-        "activity": "調配藥水",
-        "has_special_cg_flag": false,
-        "raw": "調藥室（調配藥水）"
+        "activity": "站_調藥水",
+        "position": "實驗桌",
+        "sprite": "b_potion.png",
+        "note": null,
+        "period_label": "下午(13:00-18:00)"
       },
       "char_C": {
         "location": "男主 3 房間",
-        "activity": "抱兔娃娃",
-        "has_special_cg_flag": false,
-        "raw": "男主 3 房間（抱兔娃娃）"
+        "activity": "站_抱兔娃娃(正)",
+        "position": "房間中",
+        "sprite": "c_stand_bunny_back.png",
+        "note": null,
+        "period_label": "下午(13:00-18:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形坐姿（抱膝發呆）",
+        "position": "研究桌旁",
+        "sprite": "e_slime_sit.png",
+        "note": "需先解鎖角色 E；可觸發線性對話／餵食彩蛋",
+        "period_label": "下午(13:00-18:00)"
+      }
     },
     {
-      "weekday": "Thu",
+      "weekday": "四",
       "period": "夜晚",
-      "period_label": "夜晚 (19:00-22:59)",
+      "period_label": "夜晚(19:00-22:59)",
       "char_A": {
         "location": "花園",
-        "activity": "賞花",
-        "has_special_cg_flag": false,
-        "raw": "花園（賞花）"
+        "activity": "站_澆花",
+        "position": "玫瑰園",
+        "sprite": "a_water_roses.png",
+        "note": "可觸發 evt_A_02 / move_A_02",
+        "period_label": "夜晚(19:00-22:59)"
       },
       "char_B": {
         "location": "調藥室",
-        "activity": "整理筆記／看書",
-        "has_special_cg_flag": false,
-        "raw": "調藥室（整理筆記／看書）"
+        "activity": "站_看書",
+        "position": "書櫃旁",
+        "sprite": "b_read.png",
+        "note": null,
+        "period_label": "夜晚(19:00-22:59)"
       },
       "char_C": {
         "location": "客廳",
-        "activity": "跟兔娃娃說話",
-        "has_special_cg_flag": false,
-        "raw": "客廳（跟兔娃娃說話）"
+        "activity": "坐_兔娃娃對話(正)",
+        "position": "地毯",
+        "sprite": "c_sit_bunny_back.png",
+        "note": null,
+        "period_label": "夜晚(19:00-22:59)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形站姿（靠近門口張望）",
+        "position": "密室門邊",
+        "sprite": "e_slime_stand.png",
+        "note": "需先解鎖角色 E；夜晚等待女主來找牠，可觸發線性對話／餵食彩蛋",
+        "period_label": "夜晚(19:00-22:59)"
+      }
     },
     {
-      "weekday": "Thu",
+      "weekday": "四",
       "period": "深夜",
-      "period_label": "深夜 (23:00-01:00)",
+      "period_label": "深夜(23:00-01:00)",
       "char_A": {
         "location": "花園",
-        "activity": "賞花",
-        "has_special_cg_flag": false,
-        "raw": "花園（賞花）"
+        "activity": "站_澆花",
+        "position": "玫瑰園",
+        "sprite": "a_water_roses.png",
+        "note": "可觸發 evt_A_02 / move_A_02",
+        "period_label": "深夜(23:00-01:00)"
       },
       "char_B": {
         "location": "調藥室密室",
-        "activity": "深夜研究",
-        "has_special_cg_flag": false,
-        "raw": "調藥室密室（深夜研究）"
+        "activity": "坐_看稻草人",
+        "position": "密室內",
+        "sprite": "b_doll.png",
+        "note": "好感≥70 可觸發 evt_B_03 / move_B_03",
+        "period_label": "深夜(23:00-01:00)"
       },
       "char_C": {
         "location": "男主 3 房間",
-        "activity": "忌妒",
-        "has_special_cg_flag": true,
-        "raw": "男主 3 房間（忌妒）特CG"
+        "activity": "躺_睡覺",
+        "position": "床",
+        "sprite": "c_sleep.png",
+        "note": "可觸發 evt_C_02 / move_C_02",
+        "period_label": "深夜(23:00-01:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室（偽裝）",
+        "activity": "縮回史萊姆團偽裝",
+        "position": "陰暗角落",
+        "sprite": "e_slime_blob.png",
+        "note": "深夜男主 B 在密室，躲回角落偽裝成普通史萊姆（不觸發人形互動）",
+        "period_label": "深夜(23:00-01:00)"
+      }
     },
     {
-      "weekday": "Fri",
+      "weekday": "五",
       "period": "上午",
-      "period_label": "上午 (08:00-12:00)",
+      "period_label": "上午(08:00-12:00)",
       "char_A": {
         "location": "男主 1 房間",
-        "activity": "睡覺",
-        "has_special_cg_flag": false,
-        "raw": "男主 1 房間（睡覺）"
+        "activity": "躺_睡覺",
+        "position": "床",
+        "sprite": "a_sleep.png",
+        "note": null,
+        "period_label": "上午(08:00-12:00)"
       },
       "char_B": {
         "location": "廚房",
-        "activity": "煮咖啡",
-        "has_special_cg_flag": false,
-        "raw": "廚房（煮咖啡）"
+        "activity": "站_泡咖啡",
+        "position": "流理台",
+        "sprite": "b_coffee.png",
+        "note": "可觸發 evt_B_01 / move_B_01",
+        "period_label": "上午(08:00-12:00)"
       },
       "char_C": {
         "location": "客廳",
-        "activity": "抱娃娃躺地上",
-        "has_special_cg_flag": false,
-        "raw": "客廳（抱娃娃躺地上）"
+        "activity": "站_抱兔娃娃(正)",
+        "position": "客廳中",
+        "sprite": "c_stand_bunny_back.png",
+        "note": null,
+        "period_label": "上午(08:00-12:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "浴室",
+        "activity": "浴缸邊玩水（半融化）",
+        "position": "浴缸旁",
+        "sprite": "e_slime_water.png",
+        "note": "【彩蛋偶遇】喜歡潮濕環境，趁沒人時跑來浴室玩水（與 A/B/C 零撞期）",
+        "period_label": "上午(08:00-12:00)"
+      }
     },
     {
-      "weekday": "Fri",
+      "weekday": "五",
       "period": "下午",
-      "period_label": "下午 (13:00-18:00)",
+      "period_label": "下午(13:00-18:00)",
       "char_A": {
         "location": "浴室",
-        "activity": "戴耳機泡澡",
-        "has_special_cg_flag": false,
-        "raw": "浴室（戴耳機泡澡）"
+        "activity": "坐_泡澡(背)",
+        "position": "浴缸",
+        "sprite": "a_bath.png",
+        "note": null,
+        "period_label": "下午(13:00-18:00)"
       },
       "char_B": {
         "location": "調藥室",
-        "activity": "調配藥水",
-        "has_special_cg_flag": false,
-        "raw": "調藥室（調配藥水）"
+        "activity": "站_調藥水",
+        "position": "實驗桌",
+        "sprite": "b_potion.png",
+        "note": null,
+        "period_label": "下午(13:00-18:00)"
       },
       "char_C": {
         "location": "客廳",
-        "activity": "跟兔娃娃說話",
-        "has_special_cg_flag": false,
-        "raw": "客廳（跟兔娃娃說話）"
+        "activity": "坐_兔娃娃對話(正)",
+        "position": "地毯",
+        "sprite": "c_sit_bunny_back.png",
+        "note": null,
+        "period_label": "下午(13:00-18:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形坐姿（抱膝發呆）",
+        "position": "研究桌旁",
+        "sprite": "e_slime_sit.png",
+        "note": "需先解鎖角色 E；可觸發線性對話／餵食彩蛋",
+        "period_label": "下午(13:00-18:00)"
+      }
     },
     {
-      "weekday": "Fri",
+      "weekday": "五",
       "period": "夜晚",
-      "period_label": "夜晚 (19:00-22:59)",
+      "period_label": "夜晚(19:00-22:59)",
       "char_A": {
         "location": "陽台",
-        "activity": "澆玫瑰花",
-        "has_special_cg_flag": true,
-        "raw": "陽台（澆玫瑰花）特CG"
+        "activity": "站_澆花",
+        "position": "花叢旁",
+        "sprite": "a_water_roses.png",
+        "note": "可觸發 evt_A_01 / move_A_01",
+        "period_label": "夜晚(19:00-22:59)"
       },
       "char_B": {
         "location": "調藥室",
-        "activity": "整理筆記／看書",
-        "has_special_cg_flag": false,
-        "raw": "調藥室（整理筆記／看書）"
+        "activity": "站_調藥水",
+        "position": "實驗桌",
+        "sprite": "b_potion.png",
+        "note": null,
+        "period_label": "夜晚(19:00-22:59)"
       },
       "char_C": {
         "location": "廚房",
-        "activity": "跟兔娃娃說話",
-        "has_special_cg_flag": false,
-        "raw": "廚房（跟兔娃娃說話）"
+        "activity": "站_抱兔娃娃(背)",
+        "position": "餐桌旁",
+        "sprite": "c_stand_bunny_front.png",
+        "note": null,
+        "period_label": "夜晚(19:00-22:59)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形站姿（靠近門口張望）",
+        "position": "密室門邊",
+        "sprite": "e_slime_stand.png",
+        "note": "需先解鎖角色 E；夜晚等待女主來找牠，可觸發線性對話／餵食彩蛋",
+        "period_label": "夜晚(19:00-22:59)"
+      }
     },
     {
-      "weekday": "Fri",
+      "weekday": "五",
       "period": "深夜",
-      "period_label": "深夜 (23:00-01:00)",
+      "period_label": "深夜(23:00-01:00)",
       "char_A": {
         "location": "地下堡壘",
-        "activity": "欣賞遺體",
-        "has_special_cg_flag": true,
-        "raw": "地下堡壘（欣賞遺體）特CG"
+        "activity": "站_手插口袋(背)",
+        "position": "堡壘內",
+        "sprite": "a_stand_back.png",
+        "note": "好感≥60 可觸發 evt_A_03 / move_A_03",
+        "period_label": "深夜(23:00-01:00)"
       },
       "char_B": {
         "location": "調藥室密室",
-        "activity": "深夜研究",
-        "has_special_cg_flag": false,
-        "raw": "調藥室密室（深夜研究）"
+        "activity": "坐_看稻草人",
+        "position": "密室內",
+        "sprite": "b_doll.png",
+        "note": "好感≥70 可觸發 evt_B_03 / move_B_03",
+        "period_label": "深夜(23:00-01:00)"
       },
       "char_C": {
         "location": "男主 3 房間",
-        "activity": "忌妒",
-        "has_special_cg_flag": true,
-        "raw": "男主 3 房間（忌妒）特CG"
+        "activity": "躺_睡覺",
+        "position": "床",
+        "sprite": "c_sleep.png",
+        "note": "可觸發 evt_C_02 / move_C_02",
+        "period_label": "深夜(23:00-01:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室（偽裝）",
+        "activity": "縮回史萊姆團偽裝",
+        "position": "陰暗角落",
+        "sprite": "e_slime_blob.png",
+        "note": "深夜男主 B 在密室，躲回角落偽裝成普通史萊姆（不觸發人形互動）",
+        "period_label": "深夜(23:00-01:00)"
+      }
     },
     {
-      "weekday": "Sat",
+      "weekday": "六",
       "period": "上午",
-      "period_label": "上午 (08:00-12:00)",
+      "period_label": "上午(08:00-12:00)",
       "char_A": {
         "location": "男主 1 房間",
-        "activity": "睡覺",
-        "has_special_cg_flag": false,
-        "raw": "男主 1 房間（睡覺）"
+        "activity": "站_聽音樂",
+        "position": "窗邊",
+        "sprite": "a_stand_headphones.png",
+        "note": null,
+        "period_label": "上午(08:00-12:00)"
       },
       "char_B": {
-        "location": "調藥室密室",
-        "activity": "深夜研究",
-        "has_special_cg_flag": false,
-        "raw": "調藥室密室（深夜研究）"
+        "location": "男主 2 房間",
+        "activity": "坐_看書",
+        "position": "書桌",
+        "sprite": "b_seat.png",
+        "note": "週末上午回房看書",
+        "period_label": "上午(08:00-12:00)"
       },
       "char_C": {
         "location": "浴室",
-        "activity": "在上廁所",
-        "has_special_cg_flag": true,
-        "raw": "浴室（在上廁所）特CG"
+        "activity": "坐_馬桶",
+        "position": "馬桶",
+        "sprite": "c_toilet.png",
+        "note": "可觸發 evt_C_03 / move_C_03",
+        "period_label": "上午(08:00-12:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形站姿（歪頭好奇）",
+        "position": "密室中央",
+        "sprite": "e_slime_stand.png",
+        "note": "需先解鎖角色 E（調藥室三素材＋密室使用長劍）；可觸發線性對話／餵食彩蛋",
+        "period_label": "上午(08:00-12:00)"
+      }
     },
     {
-      "weekday": "Sat",
+      "weekday": "六",
       "period": "下午",
-      "period_label": "下午 (13:00-18:00)",
+      "period_label": "下午(13:00-18:00)",
       "char_A": {
-        "location": "浴室",
-        "activity": "戴耳機泡澡",
-        "has_special_cg_flag": false,
-        "raw": "浴室（戴耳機泡澡）"
+        "location": "男主 1 房間",
+        "activity": "坐_低頭",
+        "position": "床緣",
+        "sprite": "a_sit_front.png",
+        "note": "避開與角色 B 浴室撞期",
+        "period_label": "下午(13:00-18:00)"
       },
       "char_B": {
         "location": "浴室",
-        "activity": "瘋狂洗手",
-        "has_special_cg_flag": true,
-        "raw": "浴室（瘋狂洗手）特CG"
+        "activity": "站_手插口袋",
+        "position": "洗手台旁",
+        "sprite": "b_idle.png",
+        "note": "可觸發 evt_B_02 / move_B_02",
+        "period_label": "下午(13:00-18:00)"
       },
       "char_C": {
         "location": "客廳",
-        "activity": "跟兔娃娃說話",
-        "has_special_cg_flag": false,
-        "raw": "客廳（跟兔娃娃說話）"
+        "activity": "坐_兔娃娃對話(正)",
+        "position": "地毯",
+        "sprite": "c_sit_bunny_back.png",
+        "note": null,
+        "period_label": "下午(13:00-18:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形坐姿（抱膝發呆）",
+        "position": "研究桌旁",
+        "sprite": "e_slime_sit.png",
+        "note": "需先解鎖角色 E；可觸發線性對話／餵食彩蛋",
+        "period_label": "下午(13:00-18:00)"
+      }
     },
     {
-      "weekday": "Sat",
+      "weekday": "六",
       "period": "夜晚",
-      "period_label": "夜晚 (19:00-22:59)",
+      "period_label": "夜晚(19:00-22:59)",
       "char_A": {
         "location": "陽台",
-        "activity": "澆玫瑰花",
-        "has_special_cg_flag": true,
-        "raw": "陽台（澆玫瑰花）特CG"
+        "activity": "站_澆花",
+        "position": "花叢旁",
+        "sprite": "a_water_roses.png",
+        "note": "可觸發 evt_A_01 / move_A_01",
+        "period_label": "夜晚(19:00-22:59)"
       },
       "char_B": {
         "location": "調藥室",
-        "activity": "整理筆記／看書",
-        "has_special_cg_flag": false,
-        "raw": "調藥室（整理筆記／看書）"
+        "activity": "站_看書",
+        "position": "書櫃旁",
+        "sprite": "b_read.png",
+        "note": null,
+        "period_label": "夜晚(19:00-22:59)"
       },
       "char_C": {
         "location": "廚房",
-        "activity": "跟兔娃娃說話",
-        "has_special_cg_flag": false,
-        "raw": "廚房（跟兔娃娃說話）"
+        "activity": "站_抱兔娃娃(正)",
+        "position": "餐桌旁",
+        "sprite": "c_stand_bunny_back.png",
+        "note": null,
+        "period_label": "夜晚(19:00-22:59)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形站姿（靠近門口張望）",
+        "position": "密室門邊",
+        "sprite": "e_slime_stand.png",
+        "note": "需先解鎖角色 E；夜晚等待女主來找牠，可觸發線性對話／餵食彩蛋",
+        "period_label": "夜晚(19:00-22:59)"
+      }
     },
     {
-      "weekday": "Sat",
+      "weekday": "六",
       "period": "深夜",
-      "period_label": "深夜 (23:00-01:00)",
+      "period_label": "深夜(23:00-01:00)",
       "char_A": {
         "location": "地下堡壘",
-        "activity": "欣賞遺體",
-        "has_special_cg_flag": true,
-        "raw": "地下堡壘（欣賞遺體）特CG"
+        "activity": "站_手插口袋(背)",
+        "position": "堡壘內",
+        "sprite": "a_stand_back.png",
+        "note": "好感≥60 可觸發 evt_A_03 / move_A_03",
+        "period_label": "深夜(23:00-01:00)"
       },
       "char_B": {
         "location": "調藥室密室",
-        "activity": "深夜研究",
-        "has_special_cg_flag": false,
-        "raw": "調藥室密室（深夜研究）"
+        "activity": "坐_看稻草人",
+        "position": "密室內",
+        "sprite": "b_doll.png",
+        "note": "好感≥70 可觸發 evt_B_03 / move_B_03",
+        "period_label": "深夜(23:00-01:00)"
       },
       "char_C": {
         "location": "男主 3 房間",
-        "activity": "忌妒",
-        "has_special_cg_flag": true,
-        "raw": "男主 3 房間（忌妒）特CG"
+        "activity": "躺_睡覺",
+        "position": "床",
+        "sprite": "c_sleep.png",
+        "note": "可觸發 evt_C_02 / move_C_02",
+        "period_label": "深夜(23:00-01:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室",
+        "activity": "好奇觀察藥水瓶",
+        "position": "實驗桌旁",
+        "sprite": "e_slime_sit.png",
+        "note": "【彩蛋偶遇】男主 B 在密室時，偷偷溜出密室看桌上的藥水瓶",
+        "period_label": "深夜(23:00-01:00)"
+      }
     },
     {
-      "weekday": "Sun",
+      "weekday": "日",
       "period": "上午",
-      "period_label": "上午 (08:00-12:00)",
+      "period_label": "上午(08:00-12:00)",
       "char_A": {
         "location": "男主 1 房間",
-        "activity": "睡覺",
-        "has_special_cg_flag": false,
-        "raw": "男主 1 房間（睡覺）"
+        "activity": "躺_睡覺",
+        "position": "床",
+        "sprite": "a_sleep.png",
+        "note": null,
+        "period_label": "上午(08:00-12:00)"
       },
       "char_B": {
-        "location": "調藥室密室",
-        "activity": "深夜研究",
-        "has_special_cg_flag": false,
-        "raw": "調藥室密室（深夜研究）"
+        "location": "男主 2 房間",
+        "activity": "站_看書",
+        "position": "書櫃旁",
+        "sprite": "b_read.png",
+        "note": "週末上午回房看書",
+        "period_label": "上午(08:00-12:00)"
       },
       "char_C": {
         "location": "男主 3 房間",
-        "activity": "抱娃娃賴床",
-        "has_special_cg_flag": false,
-        "raw": "男主 3 房間（抱娃娃賴床）"
+        "activity": "坐_兔娃娃對話(正)",
+        "position": "地毯",
+        "sprite": "c_sit_bunny_back.png",
+        "note": "可觸發 evt_C_01 / move_C_01",
+        "period_label": "上午(08:00-12:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形站姿（歪頭好奇）",
+        "position": "密室中央",
+        "sprite": "e_slime_stand.png",
+        "note": "需先解鎖角色 E（調藥室三素材＋密室使用長劍）；可觸發線性對話／餵食彩蛋",
+        "period_label": "上午(08:00-12:00)"
+      }
     },
     {
-      "weekday": "Sun",
+      "weekday": "日",
       "period": "下午",
-      "period_label": "下午 (13:00-18:00)",
+      "period_label": "下午(13:00-18:00)",
       "char_A": {
         "location": "浴室",
-        "activity": "戴耳機泡澡",
-        "has_special_cg_flag": false,
-        "raw": "浴室（戴耳機泡澡）"
+        "activity": "坐_泡澡(背)",
+        "position": "浴缸",
+        "sprite": "a_bath.png",
+        "note": null,
+        "period_label": "下午(13:00-18:00)"
       },
       "char_B": {
         "location": "調藥室",
-        "activity": "調配藥水",
-        "has_special_cg_flag": false,
-        "raw": "調藥室（調配藥水）"
+        "activity": "站_調藥水",
+        "position": "實驗桌",
+        "sprite": "b_potion.png",
+        "note": null,
+        "period_label": "下午(13:00-18:00)"
       },
       "char_C": {
         "location": "客廳",
-        "activity": "跟兔娃娃說話",
-        "has_special_cg_flag": false,
-        "raw": "客廳（跟兔娃娃說話）"
+        "activity": "坐_兔娃娃對話(背)",
+        "position": "地毯",
+        "sprite": "c_sit_bunny_front.png",
+        "note": null,
+        "period_label": "下午(13:00-18:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形坐姿（抱膝發呆）",
+        "position": "研究桌旁",
+        "sprite": "e_slime_sit.png",
+        "note": "需先解鎖角色 E；可觸發線性對話／餵食彩蛋",
+        "period_label": "下午(13:00-18:00)"
+      }
     },
     {
-      "weekday": "Sun",
+      "weekday": "日",
       "period": "夜晚",
-      "period_label": "夜晚 (19:00-22:59)",
+      "period_label": "夜晚(19:00-22:59)",
       "char_A": {
         "location": "花園",
-        "activity": "賞花",
-        "has_special_cg_flag": false,
-        "raw": "花園（賞花）"
+        "activity": "站_澆花",
+        "position": "玫瑰園",
+        "sprite": "a_water_roses.png",
+        "note": "可觸發 evt_A_02 / move_A_02",
+        "period_label": "夜晚(19:00-22:59)"
       },
       "char_B": {
         "location": "調藥室",
-        "activity": "整理筆記／看書",
-        "has_special_cg_flag": false,
-        "raw": "調藥室（整理筆記／看書）"
+        "activity": "坐_看書",
+        "position": "桌旁",
+        "sprite": "b_seat.png",
+        "note": null,
+        "period_label": "夜晚(19:00-22:59)"
       },
       "char_C": {
         "location": "客廳",
-        "activity": "跟兔娃娃說話",
-        "has_special_cg_flag": false,
-        "raw": "客廳（跟兔娃娃說話）"
+        "activity": "站_抱兔娃娃(正)",
+        "position": "客廳中",
+        "sprite": "c_stand_bunny_back.png",
+        "note": null,
+        "period_label": "夜晚(19:00-22:59)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室",
+        "activity": "人形站姿（靠近門口張望）",
+        "position": "密室門邊",
+        "sprite": "e_slime_stand.png",
+        "note": "需先解鎖角色 E；夜晚等待女主來找牠，可觸發線性對話／餵食彩蛋",
+        "period_label": "夜晚(19:00-22:59)"
+      }
     },
     {
-      "weekday": "Sun",
+      "weekday": "日",
       "period": "深夜",
-      "period_label": "深夜 (23:00-01:00)",
+      "period_label": "深夜(23:00-01:00)",
       "char_A": {
         "location": "陽台",
-        "activity": "看月亮",
-        "has_special_cg_flag": false,
-        "raw": "陽台（看月亮）"
+        "activity": "站_澆花",
+        "position": "花叢旁",
+        "sprite": "a_water_roses.png",
+        "note": "可觸發 evt_A_01 / move_A_01",
+        "period_label": "深夜(23:00-01:00)"
       },
       "char_B": {
         "location": "調藥室密室",
-        "activity": "深夜研究",
-        "has_special_cg_flag": false,
-        "raw": "調藥室密室（深夜研究）"
+        "activity": "坐_看稻草人",
+        "position": "密室內",
+        "sprite": "b_doll.png",
+        "note": "好感≥70 可觸發 evt_B_03 / move_B_03",
+        "period_label": "深夜(23:00-01:00)"
       },
       "char_C": {
         "location": "男主 3 房間",
-        "activity": "忌妒",
-        "has_special_cg_flag": true,
-        "raw": "男主 3 房間（忌妒）特CG"
+        "activity": "躺_睡覺",
+        "position": "床",
+        "sprite": "c_sleep.png",
+        "note": "可觸發 evt_C_02 / move_C_02",
+        "period_label": "深夜(23:00-01:00)"
       },
-      "note": null
+      "char_E": {
+        "location": "調藥室密室（偽裝）",
+        "activity": "縮回史萊姆團偽裝",
+        "position": "陰暗角落",
+        "sprite": "e_slime_blob.png",
+        "note": "深夜男主 B 在密室，躲回角落偽裝成普通史萊姆（不觸發人形互動）",
+        "period_label": "深夜(23:00-01:00)"
+      }
     }
   ]
 }

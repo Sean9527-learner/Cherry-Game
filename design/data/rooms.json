@@ -1,126 +1,236 @@
 {
-  "source_sheet": "城堡區域",
-  "total_rooms": 12,
+  "source_sheet": "區域&道具",
+  "total_rooms": 18,
   "rooms": [
+    {
+      "id": "kitchen",
+      "name": "廚房",
+      "floor": "一樓",
+      "bg_file": "bg_kitchen",
+      "minigame": "廚房烤蛋糕（點擊烤箱）",
+      "move_ap_cost": 0,
+      "pickups": [
+        "驅鬼藥草（點擊牆上的藥草）"
+      ],
+      "inspect_hint": "（點擊鍋子）「讓我想想做什麼料理好呢。」",
+      "notes": "在此房間消耗食譜，可得到消耗品牛排",
+      "consume_text": "「吃點補血料理吧。」"
+    },
     {
       "id": "living_room",
       "name": "客廳",
       "floor": "一樓",
+      "bg_file": "bg_living_room",
+      "minigame": null,
       "move_ap_cost": 0,
-      "loot_categories": [
-        "生活用品"
-      ],
-      "notes": ""
+      "pickups": [],
+      "inspect_hint": null,
+      "notes": "女主角首日起始點",
+      "consume_text": null
     },
     {
       "id": "bathroom",
       "name": "浴室",
       "floor": "一樓",
+      "bg_file": "bg_bathroom",
+      "minigame": null,
       "move_ap_cost": 0,
-      "loot_categories": [
-        "生活用品"
+      "pickups": [
+        "菜瓜布（點擊洗手台櫃子）"
       ],
-      "notes": ""
-    },
-    {
-      "id": "lab",
-      "name": "調藥室",
-      "floor": "二樓",
-      "move_ap_cost": 0,
-      "loot_categories": [
-        "藥水",
-        "書"
-      ],
-      "notes": ""
-    },
-    {
-      "id": "lab_secret",
-      "name": "調藥室密室",
-      "floor": "二樓",
-      "move_ap_cost": 0,
-      "loot_categories": [
-        "黑暗藥水",
-        "禁書"
-      ],
-      "notes": "男主 2 秘密據點"
-    },
-    {
-      "id": "kitchen",
-      "name": "廚房",
-      "floor": "一樓",
-      "move_ap_cost": 0,
-      "loot_categories": [
-        "食物"
-      ],
-      "notes": ""
-    },
-    {
-      "id": "room_mc",
-      "name": "女主房間",
-      "floor": "二樓",
-      "move_ap_cost": 0,
-      "loot_categories": [],
-      "notes": "睡覺（結算隔天 AP）"
-    },
-    {
-      "id": "room_charA",
-      "name": "男主 1 房間",
-      "floor": "二樓",
-      "move_ap_cost": 0,
-      "loot_categories": [
-        "生活用品"
-      ],
-      "notes": ""
-    },
-    {
-      "id": "room_charB",
-      "name": "男主 2 房間",
-      "floor": "二樓",
-      "move_ap_cost": 0,
-      "loot_categories": [
-        "書"
-      ],
-      "notes": ""
+      "inspect_hint": null,
+      "notes": "",
+      "consume_text": null
     },
     {
       "id": "room_charC",
       "name": "男主 3 房間",
       "floor": "一樓",
+      "bg_file": "bg_room_charC",
+      "minigame": null,
       "move_ap_cost": 0,
-      "loot_categories": [
-        "玩具",
-        "食物"
+      "pickups": [],
+      "inspect_hint": null,
+      "notes": "",
+      "consume_text": null
+    },
+    {
+      "id": "2f_stairs",
+      "name": "2F 樓梯口",
+      "floor": "二樓",
+      "bg_file": "bg_2f_stairs",
+      "minigame": null,
+      "move_ap_cost": 0,
+      "pickups": [],
+      "inspect_hint": "（點擊水晶球）「十字架能驗證您的身分。」",
+      "notes": "在此房間使用道具十字架(非消耗品)，可得到資訊",
+      "consume_text": null
+    },
+    {
+      "id": "room_charB",
+      "name": "男主 2 房間",
+      "floor": "二樓",
+      "bg_file": "bg_room_charB",
+      "minigame": null,
+      "move_ap_cost": 0,
+      "pickups": [
+        "食譜（點擊特定書本）"
       ],
-      "notes": ""
+      "inspect_hint": null,
+      "notes": "",
+      "consume_text": null
+    },
+    {
+      "id": "lab",
+      "name": "調藥室",
+      "floor": "二樓",
+      "bg_file": "bg_lab",
+      "minigame": null,
+      "move_ap_cost": 0,
+      "pickups": [],
+      "inspect_hint": "（點擊桌上的書）「缺少素材：驅鬼藥草、死蝴蝶、綠色液體。」",
+      "notes": "在此房間消耗齊三種道具，密室出現觸手史萊姆",
+      "consume_text": "「密室裡好像出現了什麼...」"
+    },
+    {
+      "id": "lab_secret",
+      "name": "調藥室密室",
+      "floor": "二樓",
+      "bg_file": "bg_lab_secret",
+      "minigame": null,
+      "move_ap_cost": 0,
+      "pickups": [],
+      "inspect_hint": null,
+      "notes": "觸手史萊姆出現後，使用非消耗品長劍可激怒牠解鎖小動畫並化為「人形史萊姆（角色 E）」；僅於上午／下午／夜晚獨自現身（不影響主線）",
+      "consume_text": "「糟糕！它好像生氣了…」"
+    },
+    {
+      "id": "2f_hallway",
+      "name": "2F 長廊",
+      "floor": "二樓",
+      "bg_file": "bg_2f_hallway",
+      "minigame": null,
+      "move_ap_cost": 0,
+      "pickups": [],
+      "inspect_hint": "（點擊盔甲）「陳年盔甲，非常的髒。」",
+      "notes": "在此房間消耗菜瓜布，可得到一把長劍",
+      "consume_text": "「這是給我的嗎？好重」"
+    },
+    {
+      "id": "room_mc",
+      "name": "女主房間",
+      "floor": "二樓",
+      "bg_file": "bg_room_mc",
+      "minigame": null,
+      "move_ap_cost": 0,
+      "pickups": [],
+      "inspect_hint": null,
+      "notes": "睡覺（結算隔天 AP）& 女主角起床起始點（首日除外）",
+      "consume_text": null
+    },
+    {
+      "id": "room_charA",
+      "name": "男主 1 房間",
+      "floor": "二樓",
+      "bg_file": "bg_room_charA",
+      "minigame": null,
+      "move_ap_cost": 0,
+      "pickups": [],
+      "inspect_hint": null,
+      "notes": "",
+      "consume_text": null
     },
     {
       "id": "balcony",
       "name": "陽台",
       "floor": "二樓",
+      "bg_file": "bg_balcony",
+      "minigame": null,
       "move_ap_cost": 0,
-      "loot_categories": [],
-      "notes": ""
+      "pickups": [
+        "死掉的蝴蝶（點擊特定花朵）"
+      ],
+      "inspect_hint": null,
+      "notes": "",
+      "consume_text": null
+    },
+    {
+      "id": "3f_attic",
+      "name": "3F 閣樓",
+      "floor": "三樓",
+      "bg_file": "bg_3f_attic",
+      "minigame": "閣樓觀星（點擊望遠鏡）",
+      "move_ap_cost": 0,
+      "pickups": [
+        "鑰匙（點擊寶箱）"
+      ],
+      "inspect_hint": null,
+      "notes": "",
+      "consume_text": null
+    },
+    {
+      "id": "castle_gate",
+      "name": "城堡門口",
+      "floor": "戶外",
+      "bg_file": "bg_castle_gate",
+      "minigame": null,
+      "move_ap_cost": 0,
+      "pickups": [],
+      "inspect_hint": null,
+      "notes": "",
+      "consume_text": null
     },
     {
       "id": "garden",
       "name": "花園",
       "floor": "戶外",
+      "bg_file": "bg_garden",
+      "minigame": "花園賞花（點擊噴水池）",
       "move_ap_cost": 0,
-      "loot_categories": [
-        "花"
+      "pickups": [],
+      "inspect_hint": null,
+      "notes": "",
+      "consume_text": null
+    },
+    {
+      "id": "church",
+      "name": "教堂",
+      "floor": "戶外",
+      "bg_file": "bg_church",
+      "minigame": null,
+      "move_ap_cost": 0,
+      "pickups": [
+        "十字架項鍊（點擊講台）"
       ],
-      "notes": ""
+      "inspect_hint": "（點擊講台）「復活…需要神聖的飲品」",
+      "notes": "在此房間消耗聖水，當月15日~30日可以解鎖角色D",
+      "consume_text": "「血月日那天，將迎來祂的復活...」"
+    },
+    {
+      "id": "confessional",
+      "name": "告解室",
+      "floor": "戶外",
+      "bg_file": "bg_confessional",
+      "minigame": null,
+      "move_ap_cost": 0,
+      "pickups": [],
+      "inspect_hint": null,
+      "notes": "商店",
+      "consume_text": null
     },
     {
       "id": "basement",
       "name": "地下堡壘",
-      "floor": "戶外地下",
+      "floor": "戶外",
+      "bg_file": "bg_basement",
+      "minigame": null,
       "move_ap_cost": 0,
-      "loot_categories": [
-        "藥水",
-        "書"
+      "pickups": [
+        "黏呼呼的液體（點擊木箱）"
       ],
-      "notes": "男主 1 秘密據點"
+      "inspect_hint": "（點擊木箱）「似乎上鎖了。」",
+      "notes": "在此房間消耗鑰匙，可打開寶箱得到聖水",
+      "consume_text": "「這水是拿來喝的嗎？」"
     }
   ]
 }

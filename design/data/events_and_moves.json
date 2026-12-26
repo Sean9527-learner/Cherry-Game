@@ -6,7 +6,7 @@
       "name": "陽台澆玫瑰花",
       "character": "男主 1",
       "location": "陽台",
-      "schedule_window": null,
+      "schedule_window": "夜晚／一五六、深夜／三日",
       "affection_required": 20,
       "description": null,
       "one_time_priority": true
@@ -16,7 +16,7 @@
       "name": "花園偶遇",
       "character": "男主 1",
       "location": "花園",
-      "schedule_window": null,
+      "schedule_window": "夜晚／三四日、深夜／一四",
       "affection_required": 40,
       "description": null,
       "one_time_priority": true
@@ -26,7 +26,7 @@
       "name": "地下堡壘的秘密",
       "character": "男主 1",
       "location": "地下堡壘",
-      "schedule_window": null,
+      "schedule_window": "上午／二、下午／二、深夜／二五六",
       "affection_required": 60,
       "description": "撞見許多獻血女性遺體浸泡於福馬林之真相事件",
       "one_time_priority": true
@@ -36,7 +36,7 @@
       "name": "吸血鬼也喝咖啡",
       "character": "男主 2",
       "location": "廚房",
-      "schedule_window": null,
+      "schedule_window": "上午／一～五、夜晚／二",
       "affection_required": 30,
       "description": null,
       "one_time_priority": true
@@ -46,7 +46,7 @@
       "name": "科學家的潔癖",
       "character": "男主 2",
       "location": "浴室",
-      "schedule_window": null,
+      "schedule_window": "下午／三六",
       "affection_required": 50,
       "description": null,
       "one_time_priority": true
@@ -56,7 +56,7 @@
       "name": "調藥室密室",
       "character": "男主 2",
       "location": "調藥室密室",
-      "schedule_window": null,
+      "schedule_window": "每天深夜",
       "affection_required": 70,
       "description": null,
       "one_time_priority": true
@@ -66,7 +66,7 @@
       "name": "孤單弟弟",
       "character": "男主 3",
       "location": "男主 3 房間",
-      "schedule_window": null,
+      "schedule_window": "上午／一～四、日",
       "affection_required": 10,
       "description": null,
       "one_time_priority": true
@@ -76,7 +76,7 @@
       "name": "兔娃娃的忌妒",
       "character": "男主 3",
       "location": "男主 3 房間",
-      "schedule_window": null,
+      "schedule_window": "每天深夜",
       "affection_required": 30,
       "description": "吃醋",
       "one_time_priority": true
@@ -86,7 +86,7 @@
       "name": "家裡的秘密",
       "character": "男主 3",
       "location": "浴室",
-      "schedule_window": null,
+      "schedule_window": "週六上午",
       "affection_required": 50,
       "description": "好感度夠高後說出家裡的秘密",
       "one_time_priority": true
@@ -178,7 +178,7 @@
       "name": "吸血鬼也喝咖啡",
       "character": "男主 2",
       "location": "廚房",
-      "schedule_window": null,
+      "schedule_window": "上午／一～五、夜晚／二",
       "affection_required": 30,
       "description": "廚房檯面上",
       "repeatable": true
@@ -188,7 +188,7 @@
       "name": "科學家的潔癖1",
       "character": "男主 2",
       "location": "浴室",
-      "schedule_window": null,
+      "schedule_window": "下午／三六",
       "affection_required": 50,
       "description": "馬桶",
       "repeatable": true
@@ -198,7 +198,7 @@
       "name": "科學家的潔癖2",
       "character": "男主 2",
       "location": "浴室",
-      "schedule_window": null,
+      "schedule_window": "下午／三六",
       "affection_required": 50,
       "description": "浴缸裡檢查",
       "repeatable": true
@@ -208,7 +208,7 @@
       "name": "科學家的密室1",
       "character": "男主 2",
       "location": "調藥室密室",
-      "schedule_window": null,
+      "schedule_window": "每天深夜",
       "affection_required": 70,
       "description": "趴在研究桌，打翻的藥水",
       "repeatable": true
@@ -218,7 +218,7 @@
       "name": "科學家的密室2",
       "character": "男主 2",
       "location": "調藥室密室",
-      "schedule_window": null,
+      "schedule_window": "每天深夜",
       "affection_required": 70,
       "description": "觸手怪物",
       "repeatable": true
@@ -258,7 +258,7 @@
       "name": "兔子抱抱",
       "character": "男主 3",
       "location": "男主 3 房間",
-      "schedule_window": null,
+      "schedule_window": "上午／一～四、日",
       "affection_required": 10,
       "description": null,
       "repeatable": true

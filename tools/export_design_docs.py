@@ -46,7 +46,8 @@ def load_workbook_sheets(xlsx_path: Path) -> Dict[str, Dict[int, Dict[str, str]]
         for sheet in wb_root.findall(".//main:sheet", NS):
             name = sheet.attrib["name"]
             rid = sheet.attrib["{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"]
-            target = "xl/" + rel_map[rid].lstrip("/")
+            raw_target = rel_map[rid].lstrip("/")
+            target = raw_target if raw_target.startswith("xl/") else "xl/" + raw_target
             ws_root = ET.fromstring(zf.read(target))
             rows: Dict[int, Dict[str, str]] = {}
             for row in ws_root.findall(".//main:sheetData/main:row", NS):
@@ -105,21 +106,27 @@ def parse_int_or_str(val: str | None) -> Any:
 
 def build_rooms(sheet: Dict[int, Dict[str, str]]) -> Dict[str, Any]:
     rooms = []
-    for r in range(5, 17):
+    for r in sorted(sheet.keys()):
+        if r < 5:
+            continue
         row = sheet.get(r)
         if not row or "A" not in row:
             continue
-        items_raw = row.get("E", "無")
-        loot_categories = [] if items_raw == "無" else [s.strip() for s in re.split(r"[、,，/]", items_raw) if s.strip()]
+        items_raw = row.get("F", "")
+        pickups = [] if not items_raw or items_raw == "無" else [s.strip() for s in re.split(r"[、,，/]", items_raw) if s.strip()]
         rooms.append({
             "id": row["A"],
             "name": row.get("B", ""),
             "floor": row.get("C", ""),
-            "move_ap_cost": parse_int_or_str(row.get("D", "0")),
-            "loot_categories": loot_categories,
-            "notes": row.get("F", ""),
+            "bg_file": row.get("D", ""),
+            "minigame": row.get("E", None),
+            "move_ap_cost": 0,
+            "pickups": pickups,
+            "inspect_hint": row.get("G", None),
+            "notes": row.get("H", ""),
+            "consume_text": row.get("I", None),
         })
-    return {"source_sheet": "城堡區域", "total_rooms": len(rooms), "rooms": rooms}
+    return {"source_sheet": "區域&道具", "total_rooms": len(rooms), "rooms": rooms}
 
 
 def build_characters_and_locks(sheet: Dict[int, Dict[str, str]]) -> Dict[str, Any]:
@@ -209,70 +216,93 @@ def build_events_and_moves(sheet: Dict[int, Dict[str, str]]) -> Dict[str, Any]:
     }
 
 
-def parse_schedule_entry(raw: str) -> Dict[str, Any]:
-    has_special_cg = "特CG" in raw
-    cleaned = raw.replace("特CG", "").strip()
-    m = re.match(r"^([^（(]+)[（(]([^）)]+)[）)]$", cleaned)
-    if m:
-        location, activity = m.group(1).strip(), m.group(2).strip()
-    else:
-        location, activity = cleaned, ""
-    return {
-        "location": location,
-        "activity": activity,
-        "has_special_cg_flag": has_special_cg,
-        "raw": raw,
-    }
-
-
-def build_schedules(sheet: Dict[int, Dict[str, str]]) -> Dict[str, Any]:
-    slots = []
+def _parse_char_schedule_week(sheet: Dict[int, Dict[str, str]]) -> Dict[tuple[str, str], Dict[str, Any]]:
+    """Extract the 7-day cycle (28 slots) from a 行程表-角色X sheet (first 7 days = rows 5..32)."""
+    week_map: Dict[tuple[str, str], Dict[str, Any]] = {}
     for r in range(5, 33):
         row = sheet.get(r)
-        if not row or "A" not in row:
+        if not row or "B" not in row or "C" not in row:
             continue
-        period_raw = row.get("B", "").replace("\n", " ")
-        period_name = period_raw.split()[0] if period_raw else ""
-        slots.append({
-            "weekday": row["A"],
-            "period": period_name,
-            "period_label": period_raw,
-            "char_A": parse_schedule_entry(row.get("C", "")),
-            "char_B": parse_schedule_entry(row.get("F", "")),
-            "char_C": parse_schedule_entry(row.get("I", "")),
-            "note": row.get("L", None),
-        })
-    return {"source_sheet": "日常週表", "cycle_days": 7, "slots": slots}
+        weekday = row["B"]
+        period_label = row["C"].replace("\n", " ")
+        period = period_label.split("(")[0].strip()
+        week_map[(weekday, period)] = {
+            "location": row.get("D", ""),
+            "activity": row.get("E", ""),
+            "position": row.get("F", ""),
+            "sprite": row.get("G", ""),
+            "note": row.get("H", None),
+            "period_label": period_label,
+        }
+    return week_map
+
+
+def build_schedules(sheets: Dict[str, Dict[int, Dict[str, str]]]) -> Dict[str, Any]:
+    char_a = _parse_char_schedule_week(sheets["行程表-角色A"])
+    char_b = _parse_char_schedule_week(sheets["行程表-角色B"])
+    char_c = _parse_char_schedule_week(sheets["行程表-角色C"])
+    char_e = _parse_char_schedule_week(sheets["行程表-角色E"]) if "行程表-角色E" in sheets else {}
+
+    weekdays = ["一", "二", "三", "四", "五", "六", "日"]
+    periods = ["上午", "下午", "夜晚", "深夜"]
+    slots = []
+    for wd in weekdays:
+        for pd in periods:
+            entry_a = char_a.get((wd, pd), {})
+            entry_b = char_b.get((wd, pd), {})
+            entry_c = char_c.get((wd, pd), {})
+            entry_e = char_e.get((wd, pd), {})
+            slots.append({
+                "weekday": wd,
+                "period": pd,
+                "period_label": entry_a.get("period_label", pd),
+                "char_A": entry_a,
+                "char_B": entry_b,
+                "char_C": entry_c,
+                "char_E": entry_e,
+            })
+    return {
+        "source_sheet": "行程表-角色A/B/C/D/E",
+        "cycle_days": 7,
+        "slots": slots,
+    }
 
 
 def build_art_manifest(sheet: Dict[int, Dict[str, str]]) -> Dict[str, Any]:
     assets = []
     by_category: Dict[str, int] = {}
     by_phase: Dict[str, int] = {}
-    for r in range(7, 155):
+    by_status: Dict[str, int] = {}
+    for r in sorted(sheet.keys()):
+        if r < 7:
+            continue
         row = sheet.get(r)
-        if not row or "A" not in row:
+        if not row or "A" not in row or not row["A"].startswith("ART-"):
             continue
         category = row.get("B", "")
-        phase = row.get("F", "")
+        status = row.get("G", "")
+        phase = row.get("I", "")
         by_category[category] = by_category.get(category, 0) + 1
         by_phase[phase] = by_phase.get(phase, 0) + 1
+        by_status[status] = by_status.get(status, 0) + 1
         assets.append({
             "id": row["A"],
             "category": category,
             "name": row.get("C", ""),
-            "filename": row.get("D", ""),
-            "spec": row.get("E", ""),
-            "phase": phase,
-            "status": row.get("G", ""),
+            "description": row.get("D", ""),
+            "filename": row.get("E", ""),
+            "spec": row.get("F", ""),
+            "status": status,
             "basis": row.get("H", ""),
-            "notes": row.get("I", ""),
+            "phase": phase,
+            "notes": row.get("J", ""),
         })
     return {
-        "source_sheet": "美術清單",
+        "source_sheet": "美術清單(場景)",
         "total_slots": len(assets),
         "summary_by_category": by_category,
         "summary_by_phase": by_phase,
+        "summary_by_status": by_status,
         "assets": assets,
     }
 
@@ -306,11 +336,11 @@ def main() -> None:
     sheets = load_workbook_sheets(XLSX_PATH)
     extracted_images = extract_embedded_images(XLSX_PATH, ASSETS_DIR)
 
-    rooms_data = build_rooms(sheets["城堡區域"])
+    rooms_data = build_rooms(sheets["區域&道具"])
     chars_data = build_characters_and_locks(sheets["角色與事件鎖"])
     events_data = build_events_and_moves(sheets["角色與事件鎖"])
-    schedules_data = build_schedules(sheets["日常週表"])
-    art_data = build_art_manifest(sheets["美術清單"])
+    schedules_data = build_schedules(sheets)
+    art_data = build_art_manifest(sheets["美術清單(場景)"])
 
     outputs = {
         DATA_DIR / "rooms.json": rooms_data,

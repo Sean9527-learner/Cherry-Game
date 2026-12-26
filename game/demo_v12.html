@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cherry-Game V1.2 試玩版</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body { margin: 0; padding: 0; background: #120f17; color: #f3ece6; font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; }
+    .stage-wrap { max-width: 1280px; margin: 0 auto; padding: 10px; }
+    .stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at 50% 35%, #2a2034 0%, #15101c 75%, #0b080f 100%);
+      border: 2px solid #4c3650; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    }
+    .vignette-lowhp { box-shadow: inset 0 0 70px 18px rgba(220, 38, 38, 0.55); animation: pulseRed 1.4s infinite; }
+    .vignette-bloodmoon { box-shadow: inset 0 0 85px 22px rgba(153, 27, 27, 0.65); }
+    @keyframes pulseRed { 0%,100%{box-shadow:inset 0 0 55px 12px rgba(220,38,38,0.45);} 50%{box-shadow:inset 0 0 90px 26px rgba(220,38,38,0.75);} }
+    .hud-btn {
+      background: rgba(24, 18, 32, 0.88); border: 1.5px solid #8c6a82; color: #f8e8dc;
+      border-radius: 10px; transition: all .15s; cursor: pointer;
+    }
+    .hud-btn:hover { background: rgba(78, 36, 58, 0.92); border-color: #f0b88a; transform: translateY(-1px); }
+    .modal-bg { background: rgba(10, 7, 15, 0.72); backdrop-filter: blur(4px); }
+    .modal-card {
+      background: linear-gradient(180deg, #211929 0%, #18121f 100%);
+      border: 2px solid #967289; border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,0.7);
+    }
+    .door-btn {
+      position: absolute; transform: translate(-50%, -50%);
+      background: rgba(24, 18, 32, 0.86); border: 1.5px solid #a8829c; color: #fcefe6;
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer;
+      display: flex; align-items: center; gap: 6px; white-space: nowrap; transition: all .15s;
+      z-index: 12;
+    }
+    .door-btn:hover { background: #6b2d49; border-color: #ffd19e; transform: translate(-50%, -50%) scale(1.05); }
+    .door-btn.locked { border-color: #7c6f78; color: #b6a6b0; background: rgba(20,16,24,0.82); }
+    .char-token {
+      position: absolute; transform: translate(-50%, -100%); cursor: pointer; z-index: 15;
+      transition: transform .15s, filter .15s; text-align: center;
+    }
+    .char-token:hover { transform: translate(-50%, -104%) scale(1.05); filter: drop-shadow(0 0 12px rgba(255,205,140,0.65)); }
+    .hotspot-btn {
+      position: absolute; transform: translate(-50%, -50%); z-index: 14;
+      background: rgba(180, 120, 35, 0.9); border: 1.5px solid #fde68a; color: #fffbeb;
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45); transition: all .15s;
+    }
+    .hotspot-btn:hover { background: #d97706; transform: translate(-50%, -52%) scale(1.06); }
+    .bar-track { background: #2c2135; border: 1px solid #6e5268; border-radius: 999px; overflow: hidden; height: 14px; }
+    .scroll-thin::-webkit-scrollbar { width: 6px; }
+    .scroll-thin::-webkit-scrollbar-thumb { background: #6c4c63; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="stage-wrap">
+    <div id="stage" class="stage"></div>
+  </div>
+
+<script>
+(() => {
+  "use strict";
+
+  // ===================== 1. 靜態企劃資料（V1.2 最新定案） =====================
+  const PERIODS = ["上午", "下午", "夜晚", "深夜"];
+  const PERIOD_TIME = ["08:00-12:00", "13:00-18:00", "19:00-22:59", "23:00-01:00"];
+  const WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"];
+  const DIR_ARROW = { nw: "↖", ne: "↗", sw: "↙", se: "↘" };
+  const DIR_POS = { nw: { x: 27, y: 37 }, ne: { x: 73, y: 37 }, sw: { x: 28, y: 78 }, se: { x: 72, y: 78 } };
+
+  const ROOMS = {
+    living_room: { id: "living_room", name: "客廳", floor: "1F", theme: ["#3b2434", "#221520"], neighbors: { nw: "2f_stairs", ne: "kitchen", sw: "room_charC", se: "castle_gate" }, note: "挑高的哥德古堡大廳，首日起始點。" },
+    kitchen: { id: "kitchen", name: "廚房", floor: "1F", theme: ["#3d2a22", "#221612"], neighbors: { sw: "living_room", nw: "bathroom" }, minigame: "cake", minigameLabel: "烤箱：廚房烤蛋糕 (-10 AP)", pickup: { item: "item_exorcism_herb", label: "牆上驅鬼藥草", x: 38, y: 50 }, inspect: { label: "大鍋子", hint: "「讓我想想做什麼料理好呢。」（消耗食譜可製作牛排）", consumeItem: "item_recipe", rewardItem: "item_steak", successText: "「吃點補血料理吧。」獲得牛排 ×1（HP+35）！" } },
+    bathroom: { id: "bathroom", name: "浴室", floor: "1F", theme: ["#21343d", "#121f26"], neighbors: { se: "kitchen" }, pickup: { item: "item_sponge", label: "洗手台菜瓜布", x: 62, y: 55 } },
+    room_charC: { id: "room_charC", name: "男主 3 房間", floor: "1F", theme: ["#3b2e23", "#231a13"], neighbors: { ne: "living_room" }, note: "擺滿兔娃娃與點心的臥室。" },
+    "2f_stairs": { id: "2f_stairs", name: "2F 樓梯口", floor: "2F", theme: ["#2f243b", "#1b1424"], neighbors: { se: "living_room", nw: "2f_hallway", ne: "room_charB", sw: "lab" }, inspect: { label: "水晶球", hint: "「十字架能驗證您的身分。」", requireNonConsume: "item_cross_necklace", successText: "水晶球發出微光：「原來你身上流著古老的契約之血……血月之夜，教堂將開啟真相。」" } },
+    room_charB: { id: "room_charB", name: "男主 2 房間", floor: "2F", theme: ["#1e2d3b", "#121c26"], neighbors: { sw: "2f_stairs" }, pickup: { item: "item_recipe", label: "書架上的食譜", x: 64, y: 50 } },
+    lab: { id: "lab", name: "調藥室", floor: "2F", theme: ["#22352b", "#13211a"], neighbors: { ne: "2f_stairs", nw: "lab_secret" }, inspect: { label: "桌上的古書", hint: "「缺少素材：驅鬼藥草、死掉的蝴蝶、黏呼呼的液體。」", consumeTriplet: ["item_exorcism_herb", "item_dead_butterfly", "item_slime_liquid"], flag: "slimeSpawned", successText: "「密室裡好像出現了什麼……」調藥室密室誕生了觸手史萊姆！" } },
+    lab_secret: { id: "lab_secret", name: "調藥室密室", floor: "2F", theme: ["#1e152b", "#100b18"], neighbors: { se: "lab" }, lock: { char: "char_B", req: 70, msg: "男主 2 好感未達 70，密室門扉緊鎖。" }, inspect: { label: "角落的史萊姆", hint: "密室裡安靜無聲，桌上散落著禁書與藥水。", slimeTrigger: true } },
+    "2f_hallway": { id: "2f_hallway", name: "2F 長廊", floor: "2F", theme: ["#332535", "#1c1420"], neighbors: { se: "2f_stairs", nw: "room_charA", sw: "room_mc", ne: "3f_attic" }, inspect: { label: "陳年盔甲", hint: "「陳年盔甲，非常的髒。」（需要菜瓜布）", consumeItem: "item_sponge", rewardItem: "item_longsword", successText: "「這是給我的嗎？好重！」獲得非消耗品【長劍】！" } },
+    room_mc: { id: "room_mc", name: "女主房間", floor: "2F", theme: ["#3c2635", "#241620"], neighbors: { ne: "2f_hallway" }, canSleep: true, note: "私人臥室，點擊睡床即可就寢並自動存檔。" },
+    room_charA: { id: "room_charA", name: "男主 1 房間", floor: "2F", theme: ["#3b1f27", "#211015"], neighbors: { se: "2f_hallway", nw: "balcony" }, note: "深紅絲絨帷幕環繞的寢室，外接陽台。" },
+    balcony: { id: "balcony", name: "陽台", floor: "2F", theme: ["#26223d", "#151226"], neighbors: { se: "room_charA" }, pickup: { item: "item_dead_butterfly", label: "花叢死掉的蝴蝶", x: 58, y: 54 } },
+    "3f_attic": { id: "3f_attic", name: "3F 閣樓", floor: "3F", theme: ["#1d233a", "#101424"], neighbors: { sw: "2f_hallway" }, minigame: "star", minigameLabel: "望遠鏡：閣樓觀星 (-10 AP)", pickup: { item: "item_key", label: "舊寶箱裡的鑰匙", x: 38, y: 56 } },
+    castle_gate: { id: "castle_gate", name: "城堡門口", floor: "戶外", theme: ["#29283b", "#161522"], neighbors: { nw: "living_room", sw: "garden" }, note: "月色下的石階與鐵門。" },
+    garden: { id: "garden", name: "花園", floor: "戶外", theme: ["#1f3327", "#111f17"], neighbors: { ne: "castle_gate", nw: "church" }, minigame: "flower", minigameLabel: "噴水池：花園賞花 (-10 AP)" },
+    church: { id: "church", name: "教堂", floor: "戶外", theme: ["#2c2438", "#171220"], neighbors: { se: "garden", sw: "confessional", nw: "basement" }, pickup: { item: "item_cross_necklace", label: "講台十字架項鍊", x: 38, y: 52 }, inspect: { label: "教堂講台", hint: "「復活……需要神聖的飲品。」（需要聖水）", consumeItem: "item_holy_water", flag: "charDUnlocked", successText: "「血月日那天，將迎來祂的復活……」已解鎖隱藏角色 D（11/15～11/30 夜晚／深夜現身）！" } },
+    confessional: { id: "confessional", name: "告解室", floor: "戶外", theme: ["#2e2024", "#191114"], neighbors: { ne: "church" }, isShop: true, note: "幽暗的告解台，可購買禮物與補給品。" },
+    basement: { id: "basement", name: "地下堡壘", floor: "戶外", theme: ["#221820", "#120c11"], neighbors: { se: "church" }, lock: { char: "char_A", req: 60, msg: "男主 1 好感未達 60，地下堡壘大門深鎖。" }, pickup: { item: "item_slime_liquid", label: "木箱旁黏呼呼液體", x: 37, y: 58 }, inspect: { label: "上鎖的木箱", hint: "「似乎上鎖了。」（需要鑰匙）", consumeItem: "item_key", rewardItem: "item_holy_water", successText: "「這水是拿來喝的嗎？」打開寶箱獲得【聖水】！" } }
+  };
+
+  const CHARS = {
+    char_A: { id: "char_A", name: "男主 A", title: "慵懶玫瑰貴族", color: "#d45d79", emoji: "🌹", locks: [20, 40, 60, 100], game: "flower", gameName: "花園賞花", intimateReq: 20, advReq: 40, favExclusive: "item_gardening_tools", favSecondary: "item_rose" },
+    char_B: { id: "char_B", name: "男主 B", title: "冷酷鍊金學者", color: "#5c9ead", emoji: "🧪", locks: [30, 50, 70, 100], game: "star", gameName: "閣樓觀星", intimateReq: 30, advReq: 50, favExclusive: "item_beaker", favSecondary: "item_love_letter" },
+    char_C: { id: "char_C", name: "男主 C", title: "腹黑撒嬌弟弟", color: "#e0a95b", emoji: "🐰", locks: [10, 30, 50, 100], game: "cake", gameName: "廚房烤蛋糕", intimateReq: 10, advReq: 30, favExclusive: "item_green_button", favSecondary: "item_heart_cookie" },
+    char_D: { id: "char_D", name: "角色 D", title: "血月隱藏見證者", color: "#a78bfa", emoji: "🌙", hidden: true },
+    char_E: { id: "char_E", name: "角色 E", title: "密室人形史萊姆", color: "#4ade80", emoji: "🫧", hidden: true }
+  };
+
+
+  // 真實美術素材對接（本地 Live Server 開啟 game/demo_v12.html 時自動載入 art/ 真實圖檔）
+  const ART_BG = id => `../art/room(color pending)/bg_${id}.png`;
+  const ART_PORTRAIT = {
+    char_A: "../art/portraits/portrait_char_a_talk1_smile.png",
+    char_B: "../art/portraits/portrait_char_b_talk1_source.png",
+    char_C: "../art/portraits/portrait_char_c_talk1_smile.png",
+    char_E: "../art/portraits/portrait_char_e_talk1_source.png"
+  };
+  const ART_SPRITE = (cid, act) => {
+    if (cid === "char_A") {
+      if (act.includes("泡澡")) return "../art/character_a/a_bath.png";
+      if (act.includes("睡")) return "../art/character_a/a_sleep.png";
+      if (act.includes("沙發")) return "../art/character_a/a_sofa.png";
+      if (act.includes("澆花")) return "../art/character_a/a_water_roses.png";
+      if (act.includes("背")) return "../art/character_a/a_stand_back.png";
+      if (act.includes("低頭")) return "../art/character_a/a_sit_front.png";
+      return "../art/character_a/a_stand_headphones.png";
+    }
+    if (cid === "char_B") {
+      if (act.includes("咖啡")) return "../art/character_b/b_coffee.png";
+      if (act.includes("稻草")) return "../art/character_b/b_doll.png";
+      if (act.includes("藥")) return "../art/character_b/b_potion.png";
+      if (act.includes("坐")) return "../art/character_b/b_seat.png";
+      if (act.includes("書")) return "../art/character_b/b_read.png";
+      return "../art/character_b/b_idle.png";
+    }
+    if (cid === "char_C") {
+      if (act.includes("睡")) return "../art/character_c/c_sleep.png";
+      if (act.includes("馬桶")) return "../art/character_c/c_toilet.png";
+      if (act.includes("坐")) return "../art/character_c/c_sit_bunny_front.png";
+      return "../art/character_c/c_stand_bunny_front.png";
+    }
+    if (cid === "char_D") return "../art/character_d/d_stand_front.png";
+    return null;
+  };
+
+  const ITEMS = {
+    item_gardening_tools: { id: "item_gardening_tools", name: "園藝用品", icon: "✂️", cat: "gift", price: 10, desc: "送男主 A 好感 +5，送他人 +0。" },
+    item_rose: { id: "item_rose", name: "玫瑰花", icon: "🌹", cat: "gift", price: 5, desc: "送男主 A 好感 +3，送他人 +1。" },
+    item_beaker: { id: "item_beaker", name: "實驗量杯", icon: "🧪", cat: "gift", price: 10, desc: "送男主 B 好感 +5，送他人 +0。" },
+    item_love_letter: { id: "item_love_letter", name: "情書", icon: "💌", cat: "gift", price: 5, desc: "送男主 B 好感 +3，送他人 +1。" },
+    item_green_button: { id: "item_green_button", name: "綠鈕扣", icon: "🟢", cat: "gift", price: 10, desc: "兔娃娃眼睛。送男主 C 好感 +5，送他人 +0。" },
+    item_heart_cookie: { id: "item_heart_cookie", name: "愛心餅乾", icon: "🍪", cat: "gift", price: 5, desc: "送男主 C 好感 +3，送他人 +1。" },
+    item_candle: { id: "item_candle", name: "低溫蠟燭", icon: "🕯️", cat: "gift", price: 15, luxuryAff: 6, luxuryLoy: 5, desc: "通用高級禮物：任一男主好感 +6、獻血值 +5。" },
+    item_adult_toy: { id: "item_adult_toy", name: "情趣道具", icon: "🎀", cat: "gift", price: 18, luxuryAff: 8, luxuryLoy: 5, desc: "通用高級禮物：任一男主好感 +8、獻血值 +5。" },
+    item_whip: { id: "item_whip", name: "鞭子", icon: "⛓️", cat: "gift", price: 20, luxuryAff: 10, luxuryLoy: 5, desc: "通用高級禮物：任一男主好感 +10、獻血值 +5。" },
+    item_steak: { id: "item_steak", name: "牛排", icon: "🥩", cat: "food", price: 14, hp: 35, desc: "回復女主 HP +35（0 AP、無每日上限）。" },
+    item_cherry_pie: { id: "item_cherry_pie", name: "櫻桃派", icon: "🥧", cat: "food", price: 10, hp: 20, desc: "回復女主 HP +20（0 AP、無每日上限；可餵角色 E）。" },
+    item_cake: { id: "item_cake", name: "蛋糕", icon: "🍰", cat: "food", price: 16, ap: 30, desc: "回復女主 AP +30（補 AP 食物每日合計限用 2 次）。" },
+    item_candy: { id: "item_candy", name: "糖果", icon: "🍬", cat: "food", price: 8, ap: 15, desc: "回復女主 AP +15（補 AP 食物每日合計限用 2 次；可餵角色 E）。" },
+    item_exorcism_herb: { id: "item_exorcism_herb", name: "驅鬼藥草", icon: "🌿", cat: "material", price: 9, desc: "調藥室三素材之一（廚房亦可撿取）。" },
+    item_dead_butterfly: { id: "item_dead_butterfly", name: "死掉的蝴蝶", icon: "🦋", cat: "material", price: 9, desc: "調藥室三素材之一（陽台亦可撿取）。" },
+    item_slime_liquid: { id: "item_slime_liquid", name: "黏呼呼的液體", icon: "💧", cat: "material", price: 9, desc: "調藥室三素材之一（地下堡壘亦可撿取）。" },
+    item_sleeping_drug: { id: "item_sleeping_drug", name: "迷藥", icon: "💤", cat: "material", price: 25, desc: "商店特殊道具（專屬互動預留插槽）。" },
+    item_handcuffs: { id: "item_handcuffs", name: "手銬", icon: "🔗", cat: "material", price: 14, desc: "商店特殊道具（專屬互動預留插槽）。" },
+    item_recipe: { id: "item_recipe", name: "食譜", icon: "📖", cat: "puzzle", price: null, desc: "【探索限定】男主 2 房間撿取，於廚房消耗可製作牛排。" },
+    item_key: { id: "item_key", name: "鑰匙", icon: "🗝️", cat: "puzzle", price: null, desc: "【探索限定】3F 閣樓撿取，可打開地下堡壘上鎖木箱。" },
+    item_holy_water: { id: "item_holy_water", name: "聖水", icon: "🏺", cat: "puzzle", price: null, desc: "【探索限定】於教堂講台消耗可解鎖 11/15～11/30 角色 D。" },
+    item_sponge: { id: "item_sponge", name: "菜瓜布", icon: "🧽", cat: "puzzle", price: null, desc: "【探索限定】浴室撿取，可擦拭 2F 長廊盔甲獲得長劍。" },
+    item_longsword: { id: "item_longsword", name: "長劍", icon: "⚔️", cat: "puzzle", price: null, nonConsume: true, desc: "【非消耗品】於調藥室密室激怒觸手史萊姆喚出角色 E。" },
+    item_cross_necklace: { id: "item_cross_necklace", name: "十字架項鍊", icon: "✝️", cat: "puzzle", price: null, nonConsume: true, desc: "【非消耗品】於 2F 樓梯口水晶球驗證身分。" }
+  };
+
+  // 7天行程表（星期 0=一 .. 6=日，時段 0=上午 .. 3=深夜）
+  const SCHEDULE = {
+    char_A: [
+      [["room_charA","聽音樂"],["bathroom","泡澡"],["balcony","澆花"],["garden","澆花"]],
+      [["basement","背站"],["basement","背站"],["living_room","躺沙發"],["basement","背站"]],
+      [["room_charA","睡覺"],["living_room","躺沙發"],["garden","澆花"],["balcony","澆花"]],
+      [["room_charA","聽音樂"],["bathroom","泡澡"],["garden","澆花"],["garden","澆花"]],
+      [["room_charA","睡覺"],["bathroom","泡澡"],["balcony","澆花"],["basement","背站"]],
+      [["room_charA","聽音樂"],["room_charA","坐低頭"],["balcony","澆花"],["basement","背站"]],
+      [["room_charA","睡覺"],["bathroom","泡澡"],["garden","澆花"],["balcony","澆花"]]
+    ],
+    char_B: [
+      [["kitchen","泡咖啡"],["lab","調藥水"],["lab","看書"],["lab_secret","看稻草人"]],
+      [["kitchen","泡咖啡"],["lab","調藥水"],["kitchen","泡咖啡"],["lab_secret","看稻草人"]],
+      [["kitchen","泡咖啡"],["bathroom","手插口袋"],["lab","調藥水"],["lab_secret","看稻草人"]],
+      [["kitchen","泡咖啡"],["lab","調藥水"],["lab","看書"],["lab_secret","看稻草人"]],
+      [["kitchen","泡咖啡"],["lab","調藥水"],["lab","調藥水"],["lab_secret","看稻草人"]],
+      [["room_charB","坐看書"],["bathroom","手插口袋"],["lab","看書"],["lab_secret","看稻草人"]],
+      [["room_charB","站看書"],["lab","調藥水"],["lab","坐看書"],["lab_secret","看稻草人"]]
+    ],
+    char_C: [
+      [["room_charC","坐兔娃娃"],["living_room","坐兔娃娃"],["living_room","抱兔娃娃"],["room_charC","睡覺"]],
+      [["room_charC","抱兔娃娃"],["living_room","坐兔娃娃"],["living_room","坐兔娃娃"],["room_charC","睡覺"]],
+      [["room_charC","坐兔娃娃"],["living_room","抱兔娃娃"],["living_room","抱兔娃娃"],["room_charC","睡覺"]],
+      [["room_charC","坐兔娃娃"],["room_charC","抱兔娃娃"],["living_room","坐兔娃娃"],["room_charC","睡覺"]],
+      [["living_room","抱兔娃娃"],["living_room","坐兔娃娃"],["kitchen","抱兔娃娃"],["room_charC","睡覺"]],
+      [["bathroom","坐馬桶"],["living_room","坐兔娃娃"],["kitchen","抱兔娃娃"],["room_charC","睡覺"]],
+      [["room_charC","坐兔娃娃"],["living_room","坐兔娃娃"],["living_room","抱兔娃娃"],["room_charC","睡覺"]]
+    ]
+  };
+
+  const CG_LIST = [
+    { id: "evt_A_01", char: "char_A", name: "陽台澆玫瑰花", room: "balcony", req: 20 },
+    { id: "evt_A_02", char: "char_A", name: "花園偶遇", room: "garden", req: 40 },
+    { id: "evt_A_03", char: "char_A", name: "地下堡壘的秘密", room: "basement", req: 60 },
+    { id: "evt_B_01", char: "char_B", name: "吸血鬼也喝咖啡", room: "kitchen", req: 30 },
+    { id: "evt_B_02", char: "char_B", name: "科學家的潔癖", room: "bathroom", req: 50 },
+    { id: "evt_B_03", char: "char_B", name: "調藥室密室", room: "lab_secret", req: 70 },
+    { id: "evt_C_01", char: "char_C", name: "孤單弟弟", room: "room_charC", req: 10 },
+    { id: "evt_C_02", char: "char_C", name: "兔娃娃的忌妒", room: "room_charC", req: 30 },
+    { id: "evt_C_03", char: "char_C", name: "家裡的秘密", room: "bathroom", req: 50 },
+    { id: "evt_D_01", char: "char_D", name: "血月真相", room: "church", req: 0 },
+    { id: "evt_E_01", char: "char_E", name: "密室人形史萊姆", room: "lab_secret", req: 0 }
+  ];
+
+  const CHAT_SCRIPTS = {
+    char_A: {
+      intro: "「……妳怎麼又跑來找我了？外頭風大，別靠太近，免得沾上一身花刺。」",
+      choices: [
+        { text: "「因為想陪你一起看玫瑰呀。」", gain: 5, reply: "「……嘴倒是挺甜。算了，站我旁邊吧。」" },
+        { text: "「你看起來很累，要注意休息。」", gain: 4, reply: "「還輪不到妳操心……不過謝了。」" },
+        { text: "「沒事，只是路過看看。」", gain: 3, reply: "「哼，真無聊的藉口。」" }
+      ]
+    },
+    char_B: {
+      intro: "「別碰實驗桌上的試劑。如果沒有要事，請保持三步距離。」",
+      choices: [
+        { text: "「你的研究筆記寫得好工整，可以教我嗎？」", gain: 5, reply: "「……難得有人看得懂。好吧，只講這一次。」" },
+        { text: "「需要我幫你泡一杯黑咖啡嗎？」", gain: 4, reply: "「不加糖。……妳倒是挺機靈的。」" },
+        { text: "「你一直在調配什麼藥水？」", gain: 3, reply: "「無可奉告。好奇心太重對妳沒好處。」" }
+      ]
+    },
+    char_C: {
+      intro: "「姊姊終於來找我玩了！兔娃娃剛剛還在說，姊姊是不是比較喜歡哥哥們呢？」",
+      choices: [
+        { text: "「怎麼會，我最喜歡跟你待在一起了。」", gain: 5, reply: "「嘻嘻，我就知道！那今天不准再去找別人喔♡」" },
+        { text: "「兔娃娃的眼睛好可愛，讓我摸摸看。」", gain: 4, reply: "「只准姊姊摸喔，別人碰的話我會生氣的。」" },
+        { text: "「我只是順路過來打個招呼。」", gain: 3, reply: "「欸——真敷衍，姊姊好壞喔。」" }
+      ]
+    }
+  };
+
+  // ===================== 2. 遊戲狀態管理 =====================
+  const SAVE_KEY = "cherry_game_v12_demo_saves";
+  let state = null;
+  let ui = {
+    screen: "title", // title | play | saving | ending | minigame
+    modal: null,     // null | bag | boys | shop | save | gallery | minimap | action | gift | sleep | talk
+    selectedChar: null,
+    selectedItem: null,
+    shopTab: "gift",
+    galleryTab: "all",
+    saveTab: "save",
+    toast: null,
+    toastTimer: null,
+    talkState: null,
+    activeMinigame: null,
+    mgCleanup: null
+  };
+
+  function newState() {
+    return {
+      day: 1, period: 0, ap: 100, hp: 100, gold: 40,
+      room: "living_room",
+      midnightActed: false,
+      affection: { char_A: 0, char_B: 0, char_C: 0 },
+      loyalty: { char_A: 0, char_B: 0, char_C: 0 },
+      stageIdx: { char_A: 0, char_B: 0, char_C: 0 },
+      inventory: { item_candy: 1, item_rose: 1 },
+      pickedRooms: {},
+      flags: { slimeSpawned: false, charEUnlocked: false, charDUnlocked: false, charETalkStep: 0 },
+      daily: { day: 1, counts: {}, apFoodUsed: 0 },
+      unlockedCG: [],
+      lastSleep: null
+    };
+  }
+
+  function resetDailyIfNeeded() {
+    if (state.daily.day !== state.day) {
+      state.daily = { day: state.day, counts: {}, apFoodUsed: 0 };
+      state.midnightActed = false;
+    }
+  }
+
+  function showToast(msg) {
+    ui.toast = msg;
+    if (ui.toastTimer) clearTimeout(ui.toastTimer);
+    ui.toastTimer = setTimeout(() => { ui.toast = null; render(); }, 3200);
+    render();
+  }
+
+  function addItem(id, qty = 1) {
+    state.inventory[id] = (state.inventory[id] || 0) + qty;
+  }
+  function removeItem(id, qty = 1) {
+    if ((state.inventory[id] || 0) < qty) return false;
+    state.inventory[id] -= qty;
+    if (state.inventory[id] <= 0) delete state.inventory[id];
+    return true;
+  }
+
+  function getCap(cid) { return CHARS[cid].locks[state.stageIdx[cid]] || 100; }
+  function isLockedAtCap(cid) {
+    const idx = state.stageIdx[cid];
+    return idx < 3 && state.affection[cid] >= CHARS[cid].locks[idx];
+  }
+  function addAffection(cid, delta) {
+    const cap = getCap(cid);
+    const before = state.affection[cid];
+    state.affection[cid] = Math.min(cap, before + delta);
+    return state.affection[cid] - before;
+  }
+  function addLoyalty(cid, delta) {
+    const before = state.loyalty[cid];
+    state.loyalty[cid] = Math.min(100, before + delta);
+    return state.loyalty[cid] - before;
+  }
+  function totalLoyalty() { return state.loyalty.char_A + state.loyalty.char_B + state.loyalty.char_C; }
+
+  function getCharsInRoom(roomId) {
+    const wd = (state.day - 1) % 7;
+    const pd = state.period;
+    const list = [];
+    ["char_A", "char_B", "char_C"].forEach(cid => {
+      const [rm, act] = SCHEDULE[cid][wd][pd];
+      if (rm === roomId) list.push({ id: cid, act });
+    });
+    // 角色 D：消耗聖水後 11/15~11/30 現身
+    if (state.flags.charDUnlocked && state.day >= 15) {
+      if (pd === 2 && roomId === "church") list.push({ id: "char_D", act: "講台前凝視" });
+      if (pd === 3 && ((wd % 2 === 0 && roomId === "basement") || (wd % 2 === 1 && roomId === "garden"))) {
+        list.push({ id: "char_D", act: "血月現身" });
+      }
+    }
+    // 角色 E：密室人形史萊姆
+    if (state.flags.charEUnlocked) {
+      if (pd < 3 && roomId === "lab_secret") list.push({ id: "char_E", act: pd === 1 ? "抱膝發呆" : "歪頭好奇" });
+      else if (((wd === 1 && pd === 1) || (wd === 4 && pd === 0)) && roomId === "bathroom") list.push({ id: "char_E", act: "浴缸邊玩水" });
+      else if ((wd === 2 || wd === 5) && pd === 3 && roomId === "lab") list.push({ id: "char_E", act: "偷看藥水瓶" });
+    }
+    return list;
+  }
+
+  function advancePeriod(fromAction = true) {
+    if (fromAction && state.period === 3) state.midnightActed = true;
+    if (state.period < 3) {
+      state.period += 1;
+      return "next";
+    } else {
+      doSleep("forced");
+      return "forced";
+    }
+  }
+
+  function doSleep(mode) {
+    // mode: normal | late | forced | faint
+    if (mode === "auto") {
+      mode = (state.period === 3 && state.midnightActed) ? "late" : "normal";
+    }
+    const apMap = { normal: 100, late: 70, forced: 50, faint: 50 };
+    const hpMap = { normal: 20, late: 12, forced: 5, faint: 0 };
+    const titleMap = {
+      normal: "安穩早睡（滿額回復）",
+      late: "深夜晚睡（體力折扣）",
+      forced: "熬夜強制入睡（懲罰）",
+      faint: "貧血昏倒（強制送回女主房）"
+    };
+    const prevDay = state.day;
+    const prevHp = state.hp;
+    state.ap = apMap[mode];
+    state.hp = mode === "faint" ? 50 : Math.min(100, state.hp + hpMap[mode]);
+    state.room = "room_mc";
+    state.period = 0;
+    state.midnightActed = false;
+    state.day += 1;
+    resetDailyIfNeeded();
+
+    state.lastSleep = {
+      mode, title: titleMap[mode], prevDay, nextDay: state.day,
+      apNow: state.ap, hpBefore: prevHp, hpNow: state.hp,
+      hpDelta: mode === "faint" ? "重置至 50" : `+${state.hp - prevHp}`
+    };
+    saveSlot("auto");
+    ui.modal = null;
+    ui.screen = state.day > 30 ? "ending" : "saving";
+    render();
+  }
+
+  function checkSpecialEvent(cid) {
+    const hit = CG_LIST.find(cg => cg.char === cid && cg.room === state.room && state.affection[cid] >= cg.req && !state.unlockedCG.includes(cg.id));
+    if (hit) {
+      state.unlockedCG.push(hit.id);
+      ui.modal = "talk";
+      ui.talkState = {
+        charId: cid,
+        speaker: `${CHARS[cid].name}【特殊事件 CG 解鎖】`,
+        text: `✨ 觸發一次性特殊事件：《${hit.name}》！已自動收錄至「回想／CG 圖鑑」。\n\n（此處將播放完整事件劇情與全螢幕 CG：cg_${hit.id}.png）`,
+        choices: null
+      };
+      render();
+      return true;
+    }
+    return false;
+  }
+
+  // ===================== 3. 存讀檔系統 =====================
+  function loadAllSaves() {
+    try { return JSON.parse(localStorage.getItem(SAVE_KEY) || "{}"); } catch { return {}; }
+  }
+  function saveSlot(slotId) {
+    const all = loadAllSaves();
+    all[slotId] = {
+      savedAt: new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" }),
+      day: state.day, period: PERIODS[state.period], roomName: ROOMS[state.room].name, gold: state.gold,
+      data: JSON.parse(JSON.stringify(state))
+    };
+    localStorage.setItem(SAVE_KEY, JSON.stringify(all));
+  }
+  function loadSlot(slotId) {
+    const all = loadAllSaves();
+    if (!all[slotId]) return false;
+    state = JSON.parse(JSON.stringify(all[slotId].data));
+    ui.modal = null; ui.screen = "play";
+    showToast(`已讀取存檔（11/${String(state.day).padStart(2,"0")} ${PERIODS[state.period]}）`);
+    return true;
+  }
+
+  // ===================== 4. 互動邏輯 =====================
+  function moveRoom(targetId) {
+    const target = ROOMS[targetId];
+    if (!target) return;
+    if (target.lock && state.affection[target.lock.char] < target.lock.req) {
+      showToast(`🔒 ${target.lock.msg}`);
+      return;
+    }
+    state.room = targetId;
+    ui.modal = null;
+    render();
+  }
+
+  function handleInspect() {
+    const room = ROOMS[state.room];
+    const ins = room.inspect;
+    if (!ins) return;
+    if (ins.slimeTrigger) {
+      if (state.flags.charEUnlocked) {
+        showToast("人形史萊姆（角色 E）已經甦醒，會在上午／下午／夜晚現身。");
+      } else if (!state.flags.slimeSpawned) {
+        showToast(ins.hint);
+      } else if (state.inventory.item_longsword) {
+        state.flags.charEUnlocked = true;
+        if (!state.unlockedCG.includes("evt_E_01")) state.unlockedCG.push("evt_E_01");
+        ui.modal = "talk";
+        ui.talkState = {
+          charId: "char_E", speaker: "角色 E（人形史萊姆）",
+          text: "「糟糕！它好像生氣了……！」\n你舉起長劍激怒觸手史萊姆，半透明液體劇烈震盪後凝聚成人類少年的輪廓！\n（已解鎖隱藏彩蛋角色 E 與 CG《密室人形史萊姆》）",
+          choices: null
+        };
+        render();
+      } else {
+        showToast("角落有一團躁動的觸手史萊姆……也許需要一把武器（長劍）才能試探牠？");
+      }
+      return;
+    }
+    if (ins.requireNonConsume) {
+      if (state.inventory[ins.requireNonConsume]) showToast(ins.successText);
+      else showToast(ins.hint);
+      return;
+    }
+    if (ins.consumeTriplet) {
+      if (state.flags[ins.flag]) { showToast("陣法已啟動，密室裡已經出現了某種存在……"); return; }
+      const hasAll = ins.consumeTriplet.every(id => (state.inventory[id] || 0) >= 1);
+      if (hasAll) {
+        ins.consumeTriplet.forEach(id => removeItem(id, 1));
+        state.flags[ins.flag] = true;
+        showToast(ins.successText);
+      } else {
+        showToast(ins.hint);
+      }
+      return;
+    }
+    if (ins.consumeItem) {
+      if (ins.flag && state.flags[ins.flag]) { showToast("儀式已經完成！"); return; }
+      if (removeItem(ins.consumeItem, 1)) {
+        if (ins.rewardItem) addItem(ins.rewardItem, 1);
+        if (ins.flag) state.flags[ins.flag] = true;
+        showToast(ins.successText);
+      } else {
+        showToast(ins.hint);
+      }
+    }
+  }
+
+  function startTalk(cid) {
+    if (cid === "char_D") {
+      if (!state.unlockedCG.includes("evt_D_01")) state.unlockedCG.push("evt_D_01");
+      ui.modal = "talk";
+      ui.talkState = {
+        charId: "char_D", speaker: "角色 D（血月見證者）",
+        text: "「血月已然升起……三位繼承者的血脈契約即將迎來終局。你所獻出的每一滴血，都在決定這座古堡的命運。」\n（已解鎖角色 D 隱藏事件，第 30 天將開啟隱藏後記！）",
+        choices: null
+      };
+      render();
+      return;
+    }
+    if (cid === "char_E") {
+      const step = state.flags.charETalkStep || 0;
+      const lines = [
+        "「……妳的溫度，和實驗台不一樣。暖暖的。」（史萊姆歪頭看著你）",
+        "「那個戴眼鏡的人（男主 B）晚上會進來……所以我晚上都會躲起來。」",
+        "「如果妳有糖果或櫻桃派，可以分我一口嗎？……我不會咬人的。」"
+      ];
+      state.flags.charETalkStep = Math.min(2, step + 1);
+      ui.modal = "talk";
+      ui.talkState = { charId: "char_E", speaker: "角色 E（人形史萊姆）", text: lines[step], choices: null };
+      render();
+      return;
+    }
+    if (checkSpecialEvent(cid)) return;
+    const key = `talk_${cid}`;
+    const already = !!state.daily.counts[key];
+    if (!already && state.ap < 15) { showToast("AP 不足！（每日首次聊天需要 15 AP）"); return; }
+    if (already) {
+      ui.modal = "talk";
+      ui.talkState = {
+        charId: cid, speaker: `${CHARS[cid].name}（今日已領過聊天好感・0 AP 閒聊）`,
+        text: state.hp < 20 ? "「……妳臉色白得嚇人，別硬撐了，快去吃點東西或回房休息。」" : "「怎麼了？今天想再多待一會兒嗎？」",
+        choices: null
+      };
+      render();
+      return;
+    }
+    const script = CHAT_SCRIPTS[cid];
+    ui.modal = "talk";
+    ui.talkState = {
+      charId: cid, speaker: CHARS[cid].name, text: script.intro,
+      choices: script.choices.map(ch => ({
+        ...ch,
+        onPick: () => {
+          state.ap -= 15;
+          state.daily.counts[key] = 1;
+          const realGain = addAffection(cid, ch.gain);
+          const lockNote = isLockedAtCap(cid) ? `\n🔒 好感已達階段鎖上限 ${getCap(cid)}，請前往遊玩「${CHARS[cid].gameName}」突破！` : "";
+          ui.talkState = {
+            charId: cid, speaker: CHARS[cid].name,
+            text: `${ch.reply}\n\n（消耗 15 AP｜好感 +${realGain}，目前 ${state.affection[cid]}/${getCap(cid)}）${lockNote}`,
+            choices: null
+          };
+          render();
+        }
+      }))
+    };
+    render();
+  }
+
+  function doBlood(cid) {
+    if (state.affection[cid] < 5) { showToast("獻血需要該男主好感度 ≥ 5！"); return; }
+    const key = `blood_${cid}`;
+    if (state.daily.counts[key]) { showToast(`今日已向 ${CHARS[cid].name} 獻血過了！`); return; }
+    if (state.ap < 20) { showToast("AP 不足！（獻血需要 20 AP）"); return; }
+    state.ap -= 20;
+    state.daily.counts[key] = 1;
+    const affGain = addAffection(cid, 6 + Math.floor(Math.random() * 3));
+    const baseLoy = state.affection[cid] >= 60 ? 15 : 10;
+    const isBloodMoon = state.day === 15;
+    const loyGain = addLoyalty(cid, isBloodMoon ? baseLoy * 2 : baseLoy);
+    state.hp = Math.max(0, state.hp - 25);
+    if (state.hp <= 0) {
+      doSleep("faint");
+      return;
+    }
+    const adv = advancePeriod(true);
+    if (adv !== "forced") {
+      ui.modal = "talk";
+      ui.talkState = {
+        charId: cid, speaker: `${CHARS[cid].name}（獻血完成）`,
+        text: `「……嗯，很甜美的血。別動，讓我再品嚐一下。」\n\n（AP -20｜HP -25｜好感 +${affGain}｜獻血值 +${loyGain}${isBloodMoon ? "【血月雙倍！】" : ""}）` +
+              (state.hp < 20 ? "\n⚠️ 血量低於 20！再硬撐可能會貧血昏倒！" : ""),
+        choices: null
+      };
+      render();
+    }
+  }
+
+  function doIntimate(cid, advMode) {
+    const ch = CHARS[cid];
+    const req = advMode ? ch.advReq : ch.intimateReq;
+    const cost = advMode ? 30 : 25;
+    const key = `${advMode ? "adv" : "int"}_${cid}`;
+    if (state.affection[cid] < req) { showToast(`需要 ${ch.name} 好感度 ≥ ${req} 才能進行！`); return; }
+    if (state.daily.counts[key]) { showToast(`今日已與 ${ch.name} 進行過此互動！`); return; }
+    if (state.ap < cost) { showToast(`AP 不足！（需要 ${cost} AP）`); return; }
+    state.ap -= cost;
+    state.daily.counts[key] = 1;
+    const gain = addAffection(cid, advMode ? (12 + Math.floor(Math.random() * 3)) : (8 + Math.floor(Math.random() * 3)));
+    const adv = advancePeriod(true);
+    if (adv !== "forced") {
+      ui.modal = "talk";
+      ui.talkState = {
+        charId: cid, speaker: `${ch.name}（${advMode ? "進階親密互動" : "親密互動"}）`,
+        text: `與 ${ch.name} 度過了令人心跳加速的親密時光……\n\n（AP -${cost}｜好感 +${gain}，目前 ${state.affection[cid]}/${getCap(cid)}）`,
+        choices: null
+      };
+      render();
+    }
+  }
+
+  function giveGift(cid, itemId) {
+    const key = `gift_${cid}`;
+    if (state.daily.counts[key]) { showToast(`今日已贈送過 ${CHARS[cid].name} 禮物！`); return; }
+    if (state.ap < 10) { showToast("AP 不足！（送禮需要 10 AP）"); return; }
+    const item = ITEMS[itemId];
+    if (!item || !removeItem(itemId, 1)) return;
+    state.ap -= 10;
+    state.daily.counts[key] = 1;
+    let aff = 0, loy = 0;
+    if (item.luxuryAff) {
+      aff = addAffection(cid, item.luxuryAff);
+      loy = addLoyalty(cid, item.luxuryLoy);
+    } else if (CHARS[cid].favExclusive === itemId) {
+      aff = addAffection(cid, 5);
+    } else if (CHARS[cid].favSecondary === itemId) {
+      aff = addAffection(cid, 3);
+    } else if (["item_rose", "item_love_letter", "item_heart_cookie"].includes(itemId)) {
+      aff = addAffection(cid, 1);
+    }
+    ui.modal = "talk";
+    ui.talkState = {
+      charId: cid, speaker: `${CHARS[cid].name}（收到：${item.name}）`,
+      text: (aff >= 5 ? "「……妳怎麼知道我喜歡這個？算妳有心。」" : aff > 0 ? "「喔，給我的嗎？那我就收下了。」" : "「……這個似乎不太適合我，但謝謝妳的心意。」") +
+            `\n\n（AP -10｜好感 +${aff}${loy ? `｜獻血值 +${loy}` : ""}）`,
+      choices: null
+    };
+    render();
+  }
+
+  function useFood(itemId) {
+    const item = ITEMS[itemId];
+    if (!item || item.cat !== "food") return;
+    if (item.ap && state.daily.apFoodUsed >= 2) {
+      showToast("補 AP 食物每日合計最多使用 2 次！");
+      return;
+    }
+    if (!removeItem(itemId, 1)) return;
+    if (item.hp) {
+      const before = state.hp;
+      state.hp = Math.min(100, state.hp + item.hp);
+      showToast(`食用「${item.name}」：HP +${state.hp - before}（目前 ${state.hp}/100）`);
+    } else if (item.ap) {
+      state.daily.apFoodUsed += 1;
+      const before = state.ap;
+      state.ap = Math.min(100, state.ap + item.ap);
+      showToast(`食用「${item.name}」：AP +${state.ap - before}（今日補 AP 食物 ${state.daily.apFoodUsed}/2）`);
+    }
+  }
+
+  // ===================== 5. 三款新版可玩小遊戲 =====================
+  function startMinigame(type) {
+    if (state.ap < 10) { showToast("AP 不足！（小遊戲需要 10 AP）"); return; }
+    ui.modal = null;
+    ui.screen = "minigame";
+    ui.activeMinigame = { type, phase: "intro", result: null };
+    render();
+  }
+
+  function finishMinigame(type, score) {
+    if (ui.mgCleanup) { ui.mgCleanup(); ui.mgCleanup = null; }
+    state.ap = Math.max(0, state.ap - 10);
+    const meta = {
+      flower: { char: "char_A", name: "花園賞花", good: 5, perfect: 8, unit: "組花樣" },
+      star: { char: "char_B", name: "閣樓觀星", good: 8, perfect: 15, unit: "顆星星" },
+      cake: { char: "char_C", name: "廚房烤蛋糕", good: 2, perfect: 4, unit: "個蛋糕" }
+    }[type];
+    const rank = score >= meta.perfect ? "完美" : (score >= meta.good ? "不錯" : "可惜");
+    const gold = rank === "完美" ? 15 : (rank === "不錯" ? 10 : 5);
+    const affRaw = rank === "完美" ? 3 : (rank === "不錯" ? 2 : 1);
+    state.gold += gold;
+
+    let brokeLock = null;
+    if (rank !== "可惜" && isLockedAtCap(meta.char)) {
+      const oldCap = getCap(meta.char);
+      state.stageIdx[meta.char] += 1;
+      brokeLock = { oldCap, newCap: getCap(meta.char) };
+    }
+    const affGain = addAffection(meta.char, affRaw);
+    ui.activeMinigame = {
+      type, phase: "result",
+      result: { name: meta.name, charName: CHARS[meta.char].name, score, unit: meta.unit, rank, gold, affGain, brokeLock }
+    };
+    render();
+  }
+
+  function mountMinigamePlay(type) {
+    const box = document.getElementById("mg-play-area");
+    if (!box) return;
+    if (ui.mgCleanup) { ui.mgCleanup(); ui.mgCleanup = null; }
+
+    if (type === "flower") {
+      // 4x4 翻牌，8 種花樣，30 秒，開場亮牌 1.8 秒
+      const icons = ["🌹","🌷","🌺","🌸","🌻","🌼","💐","🪷"];
+      const deck = [...icons, ...icons].sort(() => Math.random() - 0.5).map((ic, idx) => ({ idx, ic, matched: false, open: true }));
+      let timeLeft = 30.0, matched = 0, locked = true, picked = [];
+      const renderGrid = () => {
+        box.innerHTML = `
+          <div class="flex items-center justify-between mb-3 px-4 py-2 rounded-xl bg-black/40 border border-emerald-500/40 text-sm">
+            <span class="font-bold text-emerald-300">🌹 花園賞花（突破男主 A）</span>
+            <span class="text-rose-300 font-mono">剩餘 ${timeLeft.toFixed(1)}s</span>
+            <span class="text-amber-300 font-bold">已配對：${matched} / 8 組</span>
+          </div>
+          <div class="grid grid-cols-4 gap-3 max-w-[460px] mx-auto mt-4">
+            ${deck.map(c => `
+              <button data-idx="${c.idx}" class="h-20 rounded-xl text-3xl font-bold border-2 transition ${c.matched ? "bg-amber-900/50 border-amber-400" : (c.open ? "bg-emerald-900/60 border-emerald-300" : "bg-[#241b2e] border-[#6b4d6d] hover:border-amber-300")}">
+                ${c.open || c.matched ? c.ic : "❔"}
+              </button>`).join("")}
+          </div>
+          <p class="text-center text-xs text-stone-300 mt-3">${locked && timeLeft > 28 ? "先記住花樣位置！即將蓋牌……" : "點擊兩張相同花樣配對（5 組以上「不錯」即可突破）"}</p>
+        `;
+        box.querySelectorAll("button[data-idx]").forEach(btn => {
+          btn.onclick = () => {
+            if (locked) return;
+            const c = deck[Number(btn.dataset.idx)];
+            if (c.open || c.matched) return;
+            c.open = true; picked.push(c); renderGrid();
+            if (picked.length === 2) {
+              locked = true;
+              const [a, b] = picked;
+              if (a.ic === b.ic) {
+                a.matched = b.matched = true; matched++; picked = []; locked = false; renderGrid();
+                if (matched === 8) finishMinigame("flower", matched);
+              } else {
+                setTimeout(() => { a.open = b.open = false; picked = []; locked = false; renderGrid(); }, 550);
+              }
+            }
+          };
+        });
+      };
+      renderGrid();
+      const previewTimer = setTimeout(() => { deck.forEach(c => c.open = false); locked = false; renderGrid(); }, 1800);
+      const tick = setInterval(() => {
+        timeLeft = Math.max(0, timeLeft - 0.1);
+        const tEl = box.querySelector(".font-mono");
+        if (tEl) tEl.textContent = `剩餘 ${timeLeft.toFixed(1)}s`;
+        if (timeLeft <= 0) finishMinigame("flower", matched);
+      }, 100);
+      ui.mgCleanup = () => { clearTimeout(previewTimer); clearInterval(tick); };
+    }
+
+    else if (type === "star") {
+      // 閣樓觀星：30 秒內點擊縮小星星（停留 1.8 秒）
+      let timeLeft = 30.0, hits = 0;
+      box.innerHTML = `
+        <div class="flex items-center justify-between mb-2 px-4 py-2 rounded-xl bg-black/40 border border-indigo-400/40 text-sm">
+          <span class="font-bold text-indigo-300">🔭 閣樓觀星（突破男主 B）</span>
+          <span id="star-time" class="text-rose-300 font-mono">剩餘 30.0s</span>
+          <span id="star-hits" class="text-amber-300 font-bold">已點擊：0 顆 ★（目標 ≥ 8）</span>
+        </div>
+        <div id="star-sky" class="relative mx-auto rounded-full border-4 border-indigo-400/70 bg-[#0c1024] overflow-hidden" style="width:390px;height:390px;">
+          <div class="absolute inset-0 pointer-events-none opacity-25" style="background:radial-gradient(circle,transparent 65%,#000 100%);"></div>
+        </div>
+      `;
+      const sky = document.getElementById("star-sky");
+      const spawnStar = () => {
+        if (!sky) return;
+        const r = Math.random() * 140;
+        const ang = Math.random() * Math.PI * 2;
+        const x = 195 + Math.cos(ang) * r;
+        const y = 195 + Math.sin(ang) * r;
+        const btn = document.createElement("button");
+        btn.textContent = "★";
+        btn.style.cssText = `position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(1.25);width:54px;height:54px;border-radius:50%;border:2px solid #fde047;background:rgba(250,204,21,0.18);color:#fef08a;font-size:24px;cursor:pointer;transition:transform 1.7s linear,opacity 1.7s linear;`;
+        sky.appendChild(btn);
+        requestAnimationFrame(() => { btn.style.transform = "translate(-50%,-50%) scale(0.35)"; btn.style.opacity = "0.25"; });
+        const rm = setTimeout(() => btn.remove(), 1750);
+        btn.onclick = () => {
+          clearTimeout(rm); btn.remove(); hits++;
+          const hEl = document.getElementById("star-hits");
+          if (hEl) hEl.textContent = `已點擊：${hits} 顆 ★（目標 ≥ 8）`;
+        };
+      };
+      spawnStar();
+      const spawner = setInterval(spawnStar, 850);
+      const tick = setInterval(() => {
+        timeLeft = Math.max(0, timeLeft - 0.1);
+        const tEl = document.getElementById("star-time");
+        if (tEl) tEl.textContent = `剩餘 ${timeLeft.toFixed(1)}s`;
+        if (timeLeft <= 0) finishMinigame("star", hits);
+      }, 100);
+      ui.mgCleanup = () => { clearInterval(spawner); clearInterval(tick); };
+    }
+
+    else if (type === "cake") {
+      // 廚房烤蛋糕：30 秒長按使指標上升、放開下降，維持在移動綠區累積進度
+      let timeLeft = 30.0, cakes = 0, prog = 0;
+      let cursor = 50, zoneTop = 35, zoneDir = 1, holding = false;
+      box.innerHTML = `
+        <div class="flex items-center justify-between mb-3 px-4 py-2 rounded-xl bg-black/40 border border-amber-400/40 text-sm">
+          <span class="font-bold text-amber-300">🍰 廚房烤蛋糕（突破男主 C）</span>
+          <span id="cake-time" class="text-rose-300 font-mono">剩餘 30.0s</span>
+          <span id="cake-cnt" class="text-emerald-300 font-bold">已完成：0 個（目標 ≥ 2）</span>
+        </div>
+        <div class="flex items-center justify-center gap-10 mt-2">
+          <div class="text-center w-64">
+            <div class="h-48 rounded-2xl border-2 border-amber-400/60 bg-amber-950/40 flex flex-col items-center justify-center mb-3">
+              <div id="cake-emoji" class="text-6xl mb-2">🥣</div>
+              <div id="cake-prog-txt" class="text-sm font-bold text-amber-200">目前進度：0%</div>
+            </div>
+            <div class="bar-track mb-3"><div id="cake-prog-bar" class="h-full bg-emerald-400" style="width:0%"></div></div>
+            <button id="cake-hold-btn" class="w-full py-3 rounded-xl font-bold bg-amber-600 hover:bg-amber-500 active:bg-rose-600 text-white border border-amber-300">
+              按住加溫（或長按空白鍵）
+            </button>
+          </div>
+          <div class="relative w-16 h-72 rounded-xl bg-[#181220] border-2 border-stone-400 overflow-hidden">
+            <div id="cake-zone" class="absolute left-1 right-1 rounded-lg bg-emerald-500/45 border-2 border-emerald-300" style="top:35%;height:30%;"></div>
+            <div id="cake-cur" class="absolute left-0 right-0 h-3 bg-rose-500 border border-white rounded" style="top:50%;"></div>
+          </div>
+        </div>
+      `;
+      const btn = document.getElementById("cake-hold-btn");
+      const down = () => { holding = true; };
+      const up = () => { holding = false; };
+      const keyDown = e => { if (e.code === "Space") { e.preventDefault(); holding = true; } };
+      const keyUp = e => { if (e.code === "Space") holding = false; };
+      btn.addEventListener("mousedown", down); btn.addEventListener("touchstart", down, { passive: true });
+      window.addEventListener("mouseup", up); window.addEventListener("touchend", up);
+      window.addEventListener("keydown", keyDown); window.addEventListener("keyup", keyUp);
+
+      const loop = setInterval(() => {
+        timeLeft = Math.max(0, timeLeft - 0.05);
+        cursor = Math.max(2, Math.min(94, cursor + (holding ? -2.3 : 1.75)));
+        zoneTop += zoneDir * 0.65;
+        if (zoneTop <= 6 || zoneTop >= 64) zoneDir *= -1;
+        if (cursor >= zoneTop && cursor <= zoneTop + 30) {
+          prog += 1.15; // 約 4.3 秒滿 100%
+          if (prog >= 100) { prog = 0; cakes++; }
+        }
+        const tEl = document.getElementById("cake-time");
+        const cEl = document.getElementById("cake-cnt");
+        const zEl = document.getElementById("cake-zone");
+        const curEl = document.getElementById("cake-cur");
+        const pBar = document.getElementById("cake-prog-bar");
+        const pTxt = document.getElementById("cake-prog-txt");
+        const emo = document.getElementById("cake-emoji");
+        if (tEl) tEl.textContent = `剩餘 ${timeLeft.toFixed(1)}s`;
+        if (cEl) cEl.textContent = `已完成：${cakes} 個（目標 ≥ 2）`;
+        if (zEl) zEl.style.top = `${zoneTop}%`;
+        if (curEl) curEl.style.top = `${cursor}%`;
+        if (pBar) pBar.style.width = `${Math.min(100, prog)}%`;
+        if (pTxt) pTxt.textContent = `目前進度：${Math.floor(prog)}%`;
+        if (emo) emo.textContent = prog > 70 ? "🍰" : (prog > 30 ? "🧁" : "🥣");
+        if (timeLeft <= 0) finishMinigame("cake", cakes);
+      }, 50);
+      ui.mgCleanup = () => {
+        clearInterval(loop);
+        window.removeEventListener("mouseup", up); window.removeEventListener("touchend", up);
+        window.removeEventListener("keydown", keyDown); window.removeEventListener("keyup", keyUp);
+      };
+    }
+  }
+
+  // ===================== 6. 畫面渲染 =====================
+  function render() {
+    const stage = document.getElementById("stage");
+    stage.className = "stage";
+
+    if (ui.screen === "title") {
+      const hasAuto = !!loadAllSaves().auto;
+      stage.innerHTML = `
+        <div class="w-full h-full flex flex-col justify-between p-10" style="background:radial-gradient(circle at 68% 35%, #471d32 0%, #1c1224 58%, #0d0912 100%);">
+          <div class="text-center mt-8">
+            <div class="text-xs tracking-[0.35em] text-rose-300/80 mb-2">VAMPIRE 30-DAY SIMULATOR • V1.2 PROTOTYPE</div>
+            <h1 class="text-5xl font-extrabold tracking-widest text-amber-100 drop-shadow">CHERRY GAME</h1>
+            <p class="text-sm text-rose-200/80 mt-2">30 天古堡養成・18 區探索・獻血忠誠度・三款突破小遊戲</p>
+          </div>
+          <div class="flex items-end justify-between">
+            <div class="flex flex-col gap-3 w-64">
+              <button id="btn-new" class="hud-btn py-3 px-5 text-left font-bold text-base">▶ New Game（開始試玩）</button>
+              <button id="btn-cont" class="hud-btn py-3 px-5 text-left font-bold text-base ${hasAuto ? "" : "opacity-40"}">📂 Load 載入自動存檔</button>
+              <button id="btn-gal-title" class="hud-btn py-3 px-5 text-left font-bold text-base">🖼️ 回想／CG 圖鑑</button>
+            </div>
+            <div class="text-right text-xs text-stone-400 max-w-xs leading-relaxed">
+              操作：滑鼠點擊箭頭切換 18 區、點人物互動、點設施玩小遊戲。<br/>
+              右上「系統」內附試玩快捷鍵（加金幣／跳血月日／看結局）。
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("btn-new").onclick = () => { state = newState(); ui.screen = "play"; ui.modal = null; render(); };
+      document.getElementById("btn-cont").onclick = () => { if (!loadSlot("auto")) showToast("尚無存檔"); };
+      document.getElementById("btn-gal-title").onclick = () => { if (!state) state = newState(); ui.screen = "play"; ui.modal = "gallery"; render(); };
+      return;
+    }
+
+    if (ui.screen === "saving") {
+      const s = state.lastSleep;
+      stage.innerHTML = `
+        <div class="w-full h-full bg-[#09070d] flex flex-col items-center justify-center relative p-8">
+          <div class="text-xs tracking-widest text-rose-300/80 mb-3">DAY ${s.prevDay} → DAY ${s.nextDay}</div>
+          <div class="modal-card p-8 max-w-lg w-full text-center">
+            <h2 class="text-2xl font-bold text-amber-200 mb-3">${s.title}</h2>
+            <p class="text-sm text-stone-200 leading-relaxed mb-5">
+              隔天體力恢復：<span class="text-amber-300 font-bold">${s.apNow} AP</span><br/>
+              女主角血量：<span class="text-rose-300 font-bold">${s.hpBefore} → ${s.hpNow} HP</span>（${s.hpDelta}）<br/>
+              ${s.nextDay === 15 ? '<span class="text-red-400 font-bold block mt-2">🌕 今日為 11/15 血月日！獻血獲得雙倍獻血值！</span>' : ""}
+            </p>
+            <button id="btn-wake" class="hud-btn px-8 py-2.5 font-bold text-amber-100">醒來迎接第 ${s.nextDay} 天</button>
+          </div>
+          <div class="absolute bottom-6 right-8 text-xs text-stone-400 tracking-widest">saving... 每日結束已自動存檔</div>
+        </div>
+      `;
+      document.getElementById("btn-wake").onclick = () => { ui.screen = "play"; render(); };
+      return;
+    }
+
+    if (ui.screen === "ending") {
+      const tot = totalLoyalty();
+      const end = tot >= 240 ? { no: 4, title: "真結局：血之契約", desc: "三十日的血脈羈絆讓三位吸血鬼對你獻上永恆忠誠。" }
+                : tot >= 180 ? { no: 3, title: "深愛／留居結局", desc: "你選擇留在這座玫瑰與月色交織的古堡之中。" }
+                : tot >= 90  ? { no: 2, title: "羈絆結局", desc: "離別之日來臨，但你們之間的約定仍未結束。" }
+                             : { no: 1, title: "普通／逃離結局", desc: "第 30 天黎明，你平安離開了古堡，一切宛如一場夢。" };
+      const hasEpilogue = tot >= 300 || state.unlockedCG.includes("evt_D_01");
+      stage.innerHTML = `
+        <div class="w-full h-full bg-[#100b14] p-7 flex flex-col justify-between">
+          <div class="flex-1 rounded-2xl border-2 border-rose-400/50 bg-gradient-to-b from-rose-950/60 to-[#181020] flex flex-col items-center justify-center text-center p-6 mb-4">
+            <div class="px-5 py-1.5 rounded-full bg-rose-900/80 border border-amber-300/70 text-amber-200 font-bold text-lg mb-3">END ${end.no}｜${end.title}</div>
+            <p class="text-sm text-stone-200 max-w-xl">${end.desc}</p>
+            ${hasEpilogue ? '<div class="mt-3 px-4 py-1 rounded-lg bg-purple-900/70 border border-purple-300 text-purple-100 text-xs">🌙 已達成條件（總獻血 300 或完成角色 D 事件）— 解鎖隱藏後記！</div>' : ""}
+          </div>
+          <div class="grid grid-cols-3 gap-4 items-center">
+            <div class="col-span-2 modal-card p-4 text-xs grid grid-cols-3 gap-3">
+              ${["char_A","char_B","char_C"].map(c => `
+                <div class="bg-black/30 p-2.5 rounded-lg">
+                  <div class="font-bold" style="color:${CHARS[c].color}">${CHARS[c].emoji} ${CHARS[c].name}</div>
+                  <div>好感：${state.affection[c]} / 100</div>
+                  <div>獻血值：${state.loyalty[c]} / 100</div>
+                </div>`).join("")}
+            </div>
+            <div class="modal-card p-4 text-center">
+              <div class="text-xs text-stone-400">三位男主獻血總值</div>
+              <div class="text-2xl font-extrabold text-amber-300 my-1">${tot} / 300</div>
+              <button id="btn-back-title" class="hud-btn w-full py-2 text-sm font-bold mt-1">返回標題</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("btn-back-title").onclick = () => { ui.screen = "title"; render(); };
+      return;
+    }
+
+    if (ui.screen === "minigame") {
+      const mg = ui.activeMinigame;
+      const meta = {
+        flower: { name: "花園賞花", char: "男主 A", rule: "30 秒內 4×4 翻牌配對（8 種花樣）。翻出 5 組以上達「不錯」即可突破男主 A 階段鎖！" },
+        star: { name: "閣樓觀星", char: "男主 B", rule: "30 秒內點擊夜空中縮小的星星。點中 8 顆以上達「不錯」即可突破男主 B 階段鎖！" },
+        cake: { name: "廚房烤蛋糕", char: "男主 C", rule: "30 秒內長按按鈕／空白鍵讓火候維持在移動綠區。烤出 2 個以上達「不錯」即可突破男主 C 階段鎖！" }
+      }[mg.type];
+
+      if (mg.phase === "intro") {
+        stage.innerHTML = `
+          <div class="w-full h-full flex items-center justify-center p-8">
+            <div class="modal-card p-8 max-w-md w-full text-center">
+              <div class="text-xs text-amber-300 mb-1">小遊戲挑戰（消耗 10 AP・結算後推進時段）</div>
+              <h2 class="text-2xl font-bold mb-3">${meta.name}（${meta.char}）</h2>
+              <p class="text-sm text-stone-200 leading-relaxed mb-6">${meta.rule}</p>
+              <div class="flex gap-3 justify-center">
+                <button id="mg-go" class="hud-btn px-7 py-2.5 font-bold bg-emerald-800/80 border-emerald-400">開始挑戰</button>
+                <button id="mg-cancel" class="hud-btn px-6 py-2.5 text-sm">返回</button>
+              </div>
+            </div>
+          </div>`;
+        document.getElementById("mg-go").onclick = () => { mg.phase = "play"; render(); mountMinigamePlay(mg.type); };
+        document.getElementById("mg-cancel").onclick = () => { ui.screen = "play"; render(); };
+      } else if (mg.phase === "play") {
+        stage.innerHTML = `<div id="mg-play-area" class="w-full h-full p-6"></div>`;
+      } else if (mg.phase === "result") {
+        const r = mg.result;
+        stage.innerHTML = `
+          <div class="w-full h-full flex items-center justify-center p-8">
+            <div class="modal-card p-8 max-w-md w-full text-center">
+              <div class="inline-block px-5 py-1.5 rounded-full text-lg font-extrabold mb-3 ${r.rank === "完美" ? "bg-amber-600" : r.rank === "不錯" ? "bg-emerald-700" : "bg-stone-700"}">評價：${r.rank}</div>
+              <h3 class="text-xl font-bold mb-2">${r.name} 結算（${r.score} ${r.unit}）</h3>
+              <div class="bg-black/35 rounded-xl p-4 text-sm space-y-1.5 mb-5">
+                <div class="text-amber-300 font-bold">獲得金幣：+${r.gold} G</div>
+                <div class="text-rose-200">${r.charName} 好感度：+${r.affGain}</div>
+                ${r.brokeLock ? `<div class="text-emerald-300 font-bold">★ 階段鎖突破！上限 ${r.brokeLock.oldCap} → ${r.brokeLock.newCap} ★</div>` : ""}
+              </div>
+              <button id="mg-done" class="hud-btn px-8 py-2.5 font-bold">確認並推進時段</button>
+            </div>
+          </div>`;
+        document.getElementById("mg-done").onclick = () => {
+          ui.screen = "play"; ui.activeMinigame = null;
+          advancePeriod(true);
+          render();
+        };
+      }
+      return;
+    }
+
+    // ===================== 主探索畫面（play） =====================
+    const room = ROOMS[state.room];
+    const charsHere = getCharsInRoom(state.room);
+    const isBloodMoon = state.day === 15;
+    if (state.hp < 20) stage.classList.add("vignette-lowhp");
+    else if (isBloodMoon) stage.classList.add("vignette-bloodmoon");
+
+    const periodTint = ["rgba(255,244,214,0.05)", "rgba(255,152,74,0.14)", "rgba(28,36,88,0.28)", "rgba(10,8,28,0.45)"][state.period];
+
+    stage.innerHTML = `
+      <!-- 2:1 等角菱形房間底圖（自動載入 art/room(color pending)/ 真實線稿） -->
+      <div class="absolute inset-0" style="background:radial-gradient(circle at 50% 42%, ${room.theme[0]} 0%, ${room.theme[1]} 75%);"></div>
+      <img src="${ART_BG(state.room)}" alt="${room.name}" class="absolute inset-0 w-full h-full object-contain pointer-events-none opacity-95" onerror="this.style.display='none'" />
+      <div class="absolute inset-0 pointer-events-none" style="background:${periodTint};"></div>
+      <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-45" viewBox="0 0 1280 720">
+        <polygon points="640,54 190,280 640,505 1090,280" fill="rgba(255,255,255,0.03)" stroke="#9a7ca8" stroke-width="2"/>
+        <polygon points="190,280 190,500 640,700 640,505" fill="rgba(0,0,0,0.22)" stroke="#7c608a" stroke-width="2"/>
+        <polygon points="1090,280 1090,500 640,700 640,505" fill="rgba(0,0,0,0.34)" stroke="#7c608a" stroke-width="2"/>
+        <line x1="640" y1="54" x2="640" y2="280" stroke="#7c608a" stroke-width="2" stroke-dasharray="6,6"/>
+      </svg>
+
+      <!-- 四向門檻按鈕 -->
+      ${Object.entries(room.neighbors).map(([dir, tid]) => {
+        const t = ROOMS[tid];
+        const locked = t.lock && state.affection[t.lock.char] < t.lock.req;
+        const pos = DIR_POS[dir];
+        return `<button class="door-btn ${locked ? "locked" : ""}" data-move="${tid}" style="left:${pos.x}%;top:${pos.y}%;">
+          <span class="font-bold text-amber-300">${DIR_ARROW[dir]}</span>
+          <span>${t.name}</span>
+          ${locked ? "<span>🔒</span>" : ""}
+        </button>`;
+      }).join("")}
+
+      <!-- 場景角色小立繪 -->
+      ${charsHere.map((c, i) => {
+        const ch = CHARS[c.id];
+        const leftPct = charsHere.length === 1 ? 50 : (40 + i * 20);
+        const spr = ART_SPRITE(c.id, c.act);
+        return `<div class="char-token" data-char="${c.id}" style="left:${leftPct}%;top:67%;">
+          ${spr ? `<img src="${spr}" alt="${ch.name}" class="h-44 object-contain mx-auto drop-shadow-[0_6px_12px_rgba(0,0,0,0.75)]" onerror="this.style.display='none'" />` :
+            `<div class="w-20 h-28 rounded-2xl border-2 flex flex-col items-center justify-center shadow-lg mx-auto" style="background:rgba(24,18,32,0.88);border-color:${ch.color};"><div class="text-4xl">${ch.emoji}</div><div class="text-xs font-bold mt-1" style="color:${ch.color}">${ch.name}</div></div>`}
+          <div class="mt-1 px-2.5 py-0.5 rounded-full bg-black/80 text-[11px] text-stone-100 border border-white/20">${ch.name}・${c.act}</div>
+        </div>`;
+      }).join("")}
+
+      <!-- 場景互動熱點（小遊戲 / 商店 / 睡床 / 撿取 / 解謎物件） -->
+      ${room.minigame ? `<button id="hs-mg" class="hotspot-btn" style="left:50%;top:27%;">★ ${room.minigameLabel}</button>` : ""}
+      ${room.isShop ? `<button id="hs-shop" class="hotspot-btn" style="left:50%;top:45%;">🛒 點擊告解台（開啟商店）</button>` : ""}
+      ${room.canSleep ? `<button id="hs-sleep" class="hotspot-btn" style="left:50%;top:46%;">🛏️ 點擊睡床（就寢結算）</button>` : ""}
+      ${room.pickup && !state.pickedRooms[state.room] ? `<button id="hs-pickup" class="hotspot-btn" style="left:${room.pickup.x}%;top:${room.pickup.y}%;">✨ 撿取：${room.pickup.label}</button>` : ""}
+      ${room.inspect ? `<button id="hs-inspect" class="hotspot-btn" style="left:62%;top:42%;background:rgba(99,66,140,0.92);border-color:#d8b4fe;">🔍 調查：${room.inspect.label}</button>` : ""}
+
+      <!-- 左上 HUD：場景名 + bag + boys -->
+      <div class="absolute top-3 left-4 flex flex-col gap-2 z-20">
+        <div class="px-4 py-2 rounded-xl bg-[#181222]/90 border-2 border-[#a8829c] min-w-[175px]">
+          <div class="text-[11px] text-rose-300/80">${room.floor} 區域</div>
+          <div class="text-lg font-extrabold text-amber-100">${room.name}</div>
+        </div>
+        <div class="flex flex-col gap-2 w-[78px]">
+          <button id="hud-bag" class="hud-btn py-2 text-center text-xs font-bold">🎒<br/>bag</button>
+          <button id="hud-boys" class="hud-btn py-2 text-center text-xs font-bold">💗<br/>boys</button>
+        </div>
+      </div>
+
+      <!-- 右上 HUD：金幣 + 地圖 + 系統 -->
+      <div class="absolute top-3 right-4 flex items-center gap-2 z-20">
+        <div class="px-3.5 py-2 rounded-xl bg-[#181222]/90 border border-amber-400/70 text-amber-300 font-bold text-sm">💰 ${state.gold} G</div>
+        <button id="hud-map" class="hud-btn px-3 py-2 text-xs font-bold">🗺️ 地圖</button>
+        <button id="hud-sys" class="hud-btn px-3 py-2 text-xs font-bold">⚙️ 系統</button>
+      </div>
+
+      <!-- 左下 HUD：女主頭像 + AP + HP -->
+      <div class="absolute bottom-3 left-4 flex items-end gap-3 z-20">
+        <div class="w-20 h-24 rounded-xl border-2 flex flex-col items-center justify-center text-center ${state.hp < 20 ? "bg-red-950/90 border-red-400" : "bg-[#24192b]/90 border-rose-400/70"}">
+          <div class="text-3xl">${state.hp < 20 ? "😵" : "👧"}</div>
+          <div class="text-[11px] mt-1 ${state.hp < 20 ? "text-red-300 font-bold" : "text-rose-200"}">${state.hp < 20 ? "低血警戒!" : "女主狀態"}</div>
+        </div>
+        <div class="w-48 space-y-1.5 bg-[#181222]/85 p-2.5 rounded-xl border border-[#7c5c75]">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="w-6 font-bold text-amber-300">AP</span>
+            <div class="bar-track flex-1"><div class="h-full bg-amber-400" style="width:${state.ap}%"></div></div>
+            <span class="w-9 text-right font-mono">${state.ap}</span>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="w-6 font-bold text-rose-400">HP</span>
+            <div class="bar-track flex-1"><div class="h-full ${state.hp < 20 ? "bg-red-500" : "bg-rose-500"}" style="width:${state.hp}%"></div></div>
+            <span class="w-9 text-right font-mono">${state.hp}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右下 HUD：消磨時間 + 日期時段 -->
+      <div class="absolute bottom-3 right-4 flex items-end gap-2 z-20">
+        <button id="hud-wait" class="hud-btn px-3 py-2.5 text-xs font-bold">⏳<br/>消磨時間</button>
+        <div class="bg-[#181222]/90 border-2 border-[#a8829c] rounded-xl px-4 py-2 text-center min-w-[140px]">
+          <div class="text-xs font-bold ${isBloodMoon ? "text-red-400" : "text-amber-200"}">11/${String(state.day).padStart(2,"0")} 週${WEEKDAYS[(state.day-1)%7]} ${isBloodMoon ? "🌕血月" : ""}</div>
+          <div class="text-lg font-extrabold text-white mt-0.5">${PERIODS[state.period]}</div>
+          <div class="text-[10px] text-stone-400">${PERIOD_TIME[state.period]}</div>
+        </div>
+      </div>
+
+      <!-- 頂部 Toast 氣泡 -->
+      ${ui.toast ? `<div class="absolute top-16 left-1/2 -translate-x-1/2 z-40 px-5 py-2.5 rounded-xl bg-amber-950/95 border border-amber-300 text-amber-100 text-xs font-bold shadow-xl max-w-lg text-center">${ui.toast}</div>` : ""}
+
+      <!-- 彈窗層 -->
+      <div id="modal-layer"></div>
+    `;
+
+    // Bind main HUD & room events
+    stage.querySelectorAll("[data-move]").forEach(b => b.onclick = () => moveRoom(b.dataset.move));
+    stage.querySelectorAll("[data-char]").forEach(el => el.onclick = () => {
+      const cid = el.dataset.char;
+      if (CHARS[cid].hidden) startTalk(cid);
+      else { ui.selectedChar = cid; ui.modal = "action"; render(); }
+    });
+    const hsMg = document.getElementById("hs-mg"); if (hsMg) hsMg.onclick = () => startMinigame(room.minigame);
+    const hsShop = document.getElementById("hs-shop"); if (hsShop) hsShop.onclick = () => { ui.modal = "shop"; render(); };
+    const hsSleep = document.getElementById("hs-sleep"); if (hsSleep) hsSleep.onclick = () => { ui.modal = "sleep"; render(); };
+    const hsPick = document.getElementById("hs-pickup"); if (hsPick) hsPick.onclick = () => {
+      state.pickedRooms[state.room] = true; addItem(room.pickup.item, 1);
+      showToast(`✨ 拾取道具：【${ITEMS[room.pickup.item].name}】！`);
+    };
+    const hsIns = document.getElementById("hs-inspect"); if (hsIns) hsIns.onclick = handleInspect;
+
+    document.getElementById("hud-bag").onclick = () => { ui.modal = "bag"; ui.selectedItem = null; render(); };
+    document.getElementById("hud-boys").onclick = () => { ui.modal = "boys"; render(); };
+    document.getElementById("hud-map").onclick = () => { ui.modal = "minimap"; render(); };
+    document.getElementById("hud-sys").onclick = () => { ui.modal = "save"; render(); };
+    document.getElementById("hud-wait").onclick = () => {
+      const res = advancePeriod(true);
+      if (res !== "forced") showToast(`消磨了一段時間，現在是「${PERIODS[state.period]}」。`);
+    };
+
+    renderModal();
+  }
+
+  function renderModal() {
+    const layer = document.getElementById("modal-layer");
+    if (!layer || !ui.modal) return;
+    const close = () => { ui.modal = null; render(); };
+
+    if (ui.modal === "action") {
+      const cid = ui.selectedChar, ch = CHARS[cid];
+      layer.innerHTML = `
+        <div class="absolute inset-0 modal-bg z-30 flex items-center justify-center">
+          <div class="modal-card p-5 w-80">
+            <div class="flex justify-between items-center mb-3">
+              <div class="font-bold text-lg" style="color:${ch.color}">${ch.emoji} ${ch.name}（好感 ${state.affection[cid]}/${getCap(cid)}）</div>
+              <button id="m-close" class="hud-btn px-2.5 py-0.5 text-sm">×</button>
+            </div>
+            <div class="space-y-2 text-sm">
+              <button id="act-talk" class="hud-btn w-full py-2 px-3 flex justify-between"><span>💬 聊天</span><span class="text-xs text-stone-400">${state.daily.counts["talk_"+cid] ? "0 AP 閒聊" : "15 AP / 不推進"}</span></button>
+              <button id="act-gift" class="hud-btn w-full py-2 px-3 flex justify-between"><span>🎁 送禮</span><span class="text-xs text-stone-400">10 AP / 每日1次</span></button>
+              <button id="act-blood" class="hud-btn w-full py-2 px-3 flex justify-between"><span>🩸 獻血</span><span class="text-xs text-rose-300">20 AP / HP-25</span></button>
+              <button id="act-int" class="hud-btn w-full py-2 px-3 flex justify-between"><span>❤️ 親密（愛愛）</span><span class="text-xs text-stone-400">25 AP / 好感≥${ch.intimateReq}</span></button>
+              <button id="act-adv" class="hud-btn w-full py-2 px-3 flex justify-between"><span>🔥 親密（進階）</span><span class="text-xs text-stone-400">30 AP / 好感≥${ch.advReq}</span></button>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById("m-close").onclick = close;
+      document.getElementById("act-talk").onclick = () => startTalk(cid);
+      document.getElementById("act-gift").onclick = () => { ui.modal = "gift"; render(); };
+      document.getElementById("act-blood").onclick = () => doBlood(cid);
+      document.getElementById("act-int").onclick = () => doIntimate(cid, false);
+      document.getElementById("act-adv").onclick = () => doIntimate(cid, true);
+    }
+
+    else if (ui.modal === "gift") {
+      const cid = ui.selectedChar;
+      const gifts = Object.entries(state.inventory).filter(([id, n]) => n > 0 && ITEMS[id]?.cat === "gift");
+      layer.innerHTML = `
+        <div class="absolute inset-0 modal-bg z-30 flex items-center justify-center">
+          <div class="modal-card p-6 w-[520px]">
+            <div class="flex justify-between items-center mb-3">
+              <div class="font-bold text-amber-200">🎁 選擇要贈送給 ${CHARS[cid].name} 的禮物</div>
+              <button id="m-close" class="hud-btn px-2.5 py-0.5">×</button>
+            </div>
+            ${gifts.length === 0 ? `<div class="text-sm text-stone-400 py-8 text-center">背包中目前沒有禮物，可前往「戶外 → 教堂 → 告解室」商店購買！</div>` : `
+              <div class="grid grid-cols-3 gap-2.5 max-h-60 overflow-y-auto scroll-thin">
+                ${gifts.map(([id, n]) => `
+                  <button data-gift="${id}" class="hud-btn p-3 text-left">
+                    <div class="text-xl">${ITEMS[id].icon} <span class="text-sm font-bold">${ITEMS[id].name}</span></div>
+                    <div class="text-[11px] text-stone-400 mt-1">持有 ×${n}</div>
+                  </button>`).join("")}
+              </div>`}
+          </div>
+        </div>`;
+      document.getElementById("m-close").onclick = close;
+      layer.querySelectorAll("[data-gift]").forEach(b => b.onclick = () => giveGift(cid, b.dataset.gift));
+    }
+
+    else if (ui.modal === "talk") {
+      const t = ui.talkState, ch = CHARS[t.charId] || { emoji: "✨", color: "#f0b88a" };
+      layer.innerHTML = `
+        <div class="absolute inset-0 z-30 bg-black/35 flex flex-col justify-end p-6">
+          ${ART_PORTRAIT[t.charId] ? `<img src="${ART_PORTRAIT[t.charId]}" alt="${ch.name}" class="absolute right-6 bottom-10 h-[82%] object-contain pointer-events-none drop-shadow-[0_12px_28px_rgba(0,0,0,0.8)]" onerror="this.style.display='none'" />` :
+          `<div class="absolute right-10 bottom-36 w-52 h-80 rounded-3xl border-2 flex flex-col items-center justify-center shadow-2xl" style="background:linear-gradient(180deg,#2a1e33,#150f1c);border-color:${ch.color};"><div class="text-7xl">${ch.emoji}</div><div class="mt-3 text-sm font-bold" style="color:${ch.color}">${ch.name} 大型立繪區</div></div>`}
+          ${t.choices ? `
+            <div class="mb-4 ml-12 max-w-md space-y-2 z-40">
+              ${t.choices.map((c, i) => `<button data-ch="${i}" class="hud-btn w-full py-2.5 px-4 text-left text-sm font-bold border-purple-400/80">${c.text}</button>`).join("")}
+            </div>` : ""}
+          <div class="z-40 ml-12 mr-12">
+            <div class="inline-block px-4 py-1 rounded-t-lg bg-purple-900/90 border border-b-0 border-purple-400 text-xs font-bold text-purple-100">${t.speaker}</div>
+            <div id="talk-box" class="rounded-b-xl rounded-tr-xl bg-[#1a1324]/92 border-2 border-purple-400/80 p-5 min-h-[120px] flex flex-col justify-between cursor-pointer">
+              <div class="text-sm leading-relaxed whitespace-pre-line">${t.text}</div>
+              ${!t.choices ? `<div class="text-right text-xs text-purple-300 mt-2">點擊對話框關閉 ▼</div>` : ""}
+            </div>
+          </div>
+        </div>`;
+      if (t.choices) {
+        layer.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => t.choices[Number(b.dataset.ch)].onPick());
+      } else {
+        document.getElementById("talk-box").onclick = close;
+      }
+    }
+
+    else if (ui.modal === "bag") {
+      const owned = Object.entries(state.inventory).filter(([, n]) => n > 0);
+      const sel = ui.selectedItem && state.inventory[ui.selectedItem] ? ITEMS[ui.selectedItem] : null;
+      layer.innerHTML = `
+        <div class="absolute inset-0 modal-bg z-30 flex items-center justify-center">
+          <div class="modal-card p-6 w-[760px] max-w-[92%]">
+            <div class="flex justify-between items-center mb-4">
+              <div class="text-lg font-bold text-amber-200">🎒 背包（補 AP 食物今日已用 ${state.daily.apFoodUsed} / 2 次）</div>
+              <button id="m-close" class="hud-btn px-3 py-0.5">×</button>
+            </div>
+            <div class="grid grid-cols-6 gap-2.5 min-h-[170px] max-h-[210px] overflow-y-auto scroll-thin mb-4">
+              ${owned.length === 0 ? `<div class="col-span-6 text-center text-stone-400 py-12 text-sm">背包空空如也</div>` :
+                owned.map(([id, n]) => `
+                  <button data-item="${id}" class="p-2.5 rounded-xl border-2 text-center transition ${ui.selectedItem === id ? "bg-amber-900/50 border-amber-300" : "bg-black/30 border-stone-600 hover:border-amber-400/60"}">
+                    <div class="text-2xl">${ITEMS[id].icon}</div>
+                    <div class="text-[11px] font-bold truncate mt-1">${ITEMS[id].name}</div>
+                    <div class="text-[10px] text-amber-300">×${n}</div>
+                  </button>`).join("")}
+            </div>
+            <div class="rounded-xl bg-black/35 border border-stone-600 p-4 flex items-center justify-between gap-4 min-h-[84px]">
+              <div class="text-xs leading-relaxed">
+                ${sel ? `<div class="text-sm font-bold text-amber-200 mb-1">${sel.icon} ${sel.name}</div><div class="text-stone-300">${sel.desc}</div>` : `<span class="text-stone-400">點選上方道具查看說明（消耗品會顯示「使用」按鈕）</span>`}
+              </div>
+              ${sel && sel.cat === "food" ? `<button id="bag-use" class="hud-btn px-5 py-2 font-bold text-sm bg-emerald-800/80 border-emerald-400 shrink-0">使用</button>` : ""}
+            </div>
+          </div>
+        </div>`;
+      document.getElementById("m-close").onclick = close;
+      layer.querySelectorAll("[data-item]").forEach(b => b.onclick = () => { ui.selectedItem = b.dataset.item; render(); });
+      const uBtn = document.getElementById("bag-use"); if (uBtn) uBtn.onclick = () => { useFood(sel.id); render(); };
+    }
+
+    else if (ui.modal === "boys") {
+      layer.innerHTML = `
+        <div class="absolute inset-0 modal-bg z-30 flex items-center justify-center">
+          <div class="modal-card p-6 w-[780px] max-w-[92%]">
+            <div class="flex justify-between items-center mb-4">
+              <div class="text-lg font-bold text-rose-200">💗 男主狀態總覽（獻血總值：${totalLoyalty()} / 300）</div>
+              <button id="m-close" class="hud-btn px-3 py-0.5">×</button>
+            </div>
+            <div class="grid grid-cols-3 gap-4">
+              ${["char_A","char_B","char_C"].map(cid => {
+                const ch = CHARS[cid], cap = getCap(cid), locked = isLockedAtCap(cid);
+                return `<div class="rounded-xl bg-black/35 border border-stone-600 p-4 text-center">
+                  <div class="w-24 h-28 mx-auto rounded-2xl border-2 flex items-center justify-center text-5xl mb-2" style="border-color:${ch.color};background:#1d1526;">${ch.emoji}</div>
+                  <div class="font-bold text-base" style="color:${ch.color}">${ch.name}</div>
+                  <div class="text-[11px] text-stone-400 mb-3">${ch.title}</div>
+                  <div class="text-left text-xs mb-1 flex justify-between"><span>好感</span><span>${state.affection[cid]}/${cap} ${locked ? "🔒" : ""}</span></div>
+                  <div class="bar-track mb-2.5"><div class="h-full bg-pink-400" style="width:${state.affection[cid]}%"></div></div>
+                  <div class="text-left text-xs mb-1 flex justify-between"><span>忠誠(獻血)</span><span>${state.loyalty[cid]}/100</span></div>
+                  <div class="bar-track mb-2"><div class="h-full bg-red-500" style="width:${state.loyalty[cid]}%"></div></div>
+                  <div class="text-[11px] text-amber-300/90">${locked ? `請玩「${ch.gameName}」突破鎖！` : `突破小遊戲：${ch.gameName}`}</div>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>
+        </div>`;
+      document.getElementById("m-close").onclick = close;
+    }
+
+    else if (ui.modal === "shop") {
+      const list = Object.values(ITEMS).filter(it => it.price !== null && it.cat === ui.shopTab);
+      layer.innerHTML = `
+        <div class="absolute inset-0 modal-bg z-30 flex items-center justify-center">
+          <div class="modal-card p-6 w-[780px] max-w-[92%]">
+            <div class="flex justify-between items-center mb-3">
+              <div class="text-lg font-bold text-amber-200">🛒 告解室商店</div>
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-lg bg-amber-950/80 border border-amber-400 text-amber-300 text-sm font-bold">💰 ${state.gold} G</span>
+                <button id="m-close" class="hud-btn px-3 py-0.5">×</button>
+              </div>
+            </div>
+            <div class="flex gap-2 mb-3 text-xs">
+              ${[["gift","禮物 (9)"],["food","補血／補AP (4)"],["material","素材／特殊 (5)"]].map(([k,l]) =>
+                `<button data-stab="${k}" class="px-3.5 py-1.5 rounded-lg font-bold border ${ui.shopTab === k ? "bg-amber-700 border-amber-300 text-white" : "bg-black/30 border-stone-600 text-stone-300"}">${l}</button>`).join("")}
+            </div>
+            <div class="space-y-2 max-h-[290px] overflow-y-auto scroll-thin pr-1">
+              ${list.map(it => `
+                <div class="flex items-center justify-between bg-black/35 border border-stone-700 rounded-xl px-3.5 py-2.5">
+                  <div class="flex items-center gap-3">
+                    <span class="text-2xl">${it.icon}</span>
+                    <div>
+                      <div class="text-sm font-bold">${it.name} <span class="text-[11px] text-stone-400 font-normal">（持有 ${state.inventory[it.id] || 0}）</span></div>
+                      <div class="text-[11px] text-stone-400">${it.desc}</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 shrink-0">
+                    <span class="text-amber-300 font-bold text-sm">${it.price} G</span>
+                    <button data-buy="${it.id}" class="hud-btn px-4 py-1.5 text-xs font-bold ${state.gold >= it.price ? "bg-emerald-800/80 border-emerald-400" : "opacity-40"}">購買</button>
+                  </div>
+                </div>`).join("")}
+            </div>
+            <div class="text-[11px] text-stone-400 mt-3">※ 食譜、鑰匙、聖水為探索限定解謎道具，商店不販售。</div>
+          </div>
+        </div>`;
+      document.getElementById("m-close").onclick = close;
+      layer.querySelectorAll("[data-stab]").forEach(b => b.onclick = () => { ui.shopTab = b.dataset.stab; render(); });
+      layer.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => {
+        const it = ITEMS[b.dataset.buy];
+        if (state.gold < it.price) { showToast("金幣不足！可透過三款小遊戲賺取金幣。"); return; }
+        state.gold -= it.price; addItem(it.id, 1);
+        showToast(`已購買「${it.name}」（剩餘 ${state.gold} G）`);
+      });
+    }
+
+    else if (ui.modal === "sleep") {
+      const isLate = state.period === 3 && state.midnightActed;
+      layer.innerHTML = `
+        <div class="absolute inset-0 modal-bg z-30 flex items-center justify-center">
+          <div class="modal-card p-6 w-96 text-center">
+            <h3 class="text-lg font-bold text-amber-200 mb-2">🛏️ 確定要現在就寢嗎？</h3>
+            <p class="text-xs text-stone-200 leading-relaxed mb-5">
+              目前為「${PERIODS[state.period]}（${isLate ? "深夜已行動・晚睡" : "早睡"}）」<br/>
+              明早回復：<span class="text-amber-300 font-bold">${isLate ? "70 AP / HP +12" : "100 AP / HP +20"}</span><br/>
+              並自動存檔進入第 ${state.day + 1} 天。
+            </p>
+            <div class="flex gap-3 justify-center">
+              <button id="sl-ok" class="hud-btn px-6 py-2 font-bold bg-amber-700 border-amber-300">確定入睡</button>
+              <button id="m-close" class="hud-btn px-6 py-2 text-sm">取消</button>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById("sl-ok").onclick = () => doSleep("auto");
+      document.getElementById("m-close").onclick = close;
+    }
+
+    else if (ui.modal === "minimap") {
+      const groups = [
+        ["三樓", ["3f_attic"]],
+        ["二樓", ["2f_stairs","room_charB","lab","lab_secret","2f_hallway","room_mc","room_charA","balcony"]],
+        ["一樓", ["living_room","kitchen","bathroom","room_charC"]],
+        ["戶外", ["castle_gate","garden","church","confessional","basement"]]
+      ];
+      layer.innerHTML = `
+        <div class="absolute inset-0 modal-bg z-30 flex items-center justify-center">
+          <div class="modal-card p-6 w-[760px] max-w-[92%]">
+            <div class="flex justify-between items-center mb-3">
+              <div class="text-lg font-bold text-amber-200">🗺️ 城堡 18 區小地圖（點擊未上鎖房間可快速移動）</div>
+              <button id="m-close" class="hud-btn px-3 py-0.5">×</button>
+            </div>
+            <div class="grid grid-cols-4 gap-3 text-xs">
+              ${groups.map(([g, ids]) => `
+                <div class="bg-black/30 rounded-xl p-2.5 border border-stone-700 space-y-1.5">
+                  <div class="font-bold text-center text-rose-200 mb-1">${g}</div>
+                  ${ids.map(id => {
+                    const r = ROOMS[id], locked = r.lock && state.affection[r.lock.char] < r.lock.req;
+                    const cur = state.room === id;
+                    const who = getCharsInRoom(id).map(c => CHARS[c.id].emoji).join("");
+                    return `<button data-jump="${id}" class="w-full py-1.5 px-2 rounded-lg border text-left flex justify-between items-center ${cur ? "bg-amber-800/70 border-amber-300 text-white font-bold" : locked ? "bg-stone-900/70 border-stone-700 text-stone-500" : "bg-[#22192b] border-stone-600 hover:border-amber-300"}">
+                      <span class="truncate">${cur ? "★ " : ""}${r.name}${locked ? " 🔒" : ""}</span><span>${who}</span>
+                    </button>`;
+                  }).join("")}
+                </div>`).join("")}
+            </div>
+          </div>
+        </div>`;
+      document.getElementById("m-close").onclick = close;
+      layer.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => moveRoom(b.dataset.jump));
+    }
+
+    else if (ui.modal === "save") {
+      const saves = loadAllSaves();
+      layer.innerHTML = `
+        <div class="absolute inset-0 modal-bg z-30 flex items-center justify-center">
+          <div class="modal-card p-6 w-[760px] max-w-[92%]">
+            <div class="flex justify-between items-center mb-3">
+              <div class="text-lg font-bold text-amber-200">⚙️ 系統選單／存讀檔</div>
+              <button id="m-close" class="hud-btn px-3 py-0.5">×</button>
+            </div>
+            <div class="flex gap-2 mb-3 text-xs">
+              ${[["save","存檔 Save"],["load","讀檔 Load"],["debug","🧪 試玩快捷工具"],["gal","🖼️ CG 圖鑑"]].map(([k,l]) =>
+                `<button data-svt="${k}" class="px-3.5 py-1.5 rounded-lg font-bold border ${ui.saveTab === k ? "bg-purple-700 border-purple-300" : "bg-black/30 border-stone-600"}">${l}</button>`).join("")}
+              <button id="sys-title" class="ml-auto px-3 py-1.5 rounded-lg bg-rose-950 border border-rose-500/70 text-rose-200">返回標題</button>
+            </div>
+            ${ui.saveTab === "debug" ? `
+              <div class="grid grid-cols-2 gap-3 text-xs p-2">
+                <button id="dbg-gold" class="hud-btn p-3 font-bold">💰 金幣 +50 G</button>
+                <button id="dbg-aff" class="hud-btn p-3 font-bold">💗 三位男主好感 +20（上限內）</button>
+                <button id="dbg-bm" class="hud-btn p-3 font-bold">🌕 跳至 11/15 血月日（含解鎖角色 D）</button>
+                <button id="dbg-end" class="hud-btn p-3 font-bold">🎬 直接預覽第 30 天結局結算</button>
+              </div>` : `
+              <div class="grid grid-cols-2 gap-2.5 text-xs">
+                ${["auto","slot1","slot2","slot3","slot4","slot5"].map(sid => {
+                  const s = saves[sid];
+                  return `<button data-slot="${sid}" class="hud-btn p-3 text-left">
+                    <div class="font-bold ${sid === "auto" ? "text-amber-300" : "text-emerald-300"}">${sid === "auto" ? "自動存檔 AUTO" : sid.toUpperCase()}</div>
+                    <div class="text-stone-300 mt-1">${s ? `11/${String(s.day).padStart(2,"0")} ${s.period}｜${s.roomName}｜${s.gold}G (${s.savedAt})` : "（空白槽位）"}</div>
+                  </button>`;
+                }).join("")}
+              </div>`}
+          </div>
+        </div>`;
+      document.getElementById("m-close").onclick = close;
+      document.getElementById("sys-title").onclick = () => { ui.modal = null; ui.screen = "title"; render(); };
+      layer.querySelectorAll("[data-svt]").forEach(b => b.onclick = () => {
+        if (b.dataset.svt === "gal") { ui.modal = "gallery"; render(); return; }
+        ui.saveTab = b.dataset.svt; render();
+      });
+      layer.querySelectorAll("[data-slot]").forEach(b => b.onclick = () => {
+        const sid = b.dataset.slot;
+        if (ui.saveTab === "save") { saveSlot(sid); showToast(`已儲存至 ${sid}`); }
+        else { if (!loadSlot(sid)) showToast("該槽位為空"); }
+      });
+      if (ui.saveTab === "debug") {
+        document.getElementById("dbg-gold").onclick = () => { state.gold += 50; showToast("試玩：金幣 +50 G！"); };
+        document.getElementById("dbg-aff").onclick = () => { ["char_A","char_B","char_C"].forEach(c => addAffection(c, 20)); showToast("試玩：三位男主好感 +20！"); };
+        document.getElementById("dbg-bm").onclick = () => { state.day = 15; state.period = 2; state.flags.charDUnlocked = true; ui.modal = null; showToast("已跳至 11/15 血月日夜晚！教堂可遇見角色 D！"); };
+        document.getElementById("dbg-end").onclick = () => { ui.modal = null; ui.screen = "ending"; render(); };
+      }
+    }
+
+    else if (ui.modal === "gallery") {
+      layer.innerHTML = `
+        <div class="absolute inset-0 modal-bg z-30 flex items-center justify-center">
+          <div class="modal-card p-6 w-[800px] max-w-[94%]">
+            <div class="flex justify-between items-center mb-3">
+              <div class="text-lg font-bold text-purple-200">🖼️ 回想／CG 圖鑑（已解鎖 ${state.unlockedCG.length} / ${CG_LIST.length}）</div>
+              <button id="m-close" class="hud-btn px-3 py-0.5">×</button>
+            </div>
+            <div class="grid grid-cols-3 gap-3 max-h-[340px] overflow-y-auto scroll-thin">
+              ${CG_LIST.map(cg => {
+                const ok = state.unlockedCG.includes(cg.id);
+                return `<div class="rounded-xl p-3 border text-center ${ok ? "bg-purple-950/60 border-amber-300" : "bg-black/40 border-stone-700 opacity-60"}">
+                  <div class="h-20 flex items-center justify-center text-3xl">${ok ? CHARS[cg.char].emoji : "🔒"}</div>
+                  <div class="text-xs font-bold mt-1">${ok ? cg.name : "？？？"}</div>
+                  <div class="text-[10px] text-stone-400">${CHARS[cg.char].name}｜${cg.id}</div>
+                </div>`;
+              }).join("")}
+            </div>
+          </div>
+        </div>`;
+      document.getElementById("m-close").onclick = close;
+    }
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

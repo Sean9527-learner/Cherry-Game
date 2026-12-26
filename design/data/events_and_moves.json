@@ -57,7 +57,7 @@
       "character": "男主 2",
       "location": "調藥室密室",
       "schedule_window": null,
-      "affection_required": 70,
+      "affection_required": null,
       "description": null,
       "one_time_priority": true
     },
@@ -67,7 +67,7 @@
       "character": "男主 3",
       "location": "男主 3 房間",
       "schedule_window": null,
-      "affection_required": 10,
+      "affection_required": null,
       "description": null,
       "one_time_priority": true
     },
@@ -87,7 +87,7 @@
       "character": "男主 3",
       "location": "浴室",
       "schedule_window": null,
-      "affection_required": 50,
+      "affection_required": null,
       "description": "好感度夠高後說出家裡的秘密",
       "one_time_priority": true
     }
@@ -99,7 +99,7 @@
       "character": "男主 1",
       "location": "陽台",
       "schedule_window": "夜晚／一五六\n深夜／三日",
-      "affection_required": 20,
+      "affection_required": null,
       "description": "女主半身外掛在陽台",
       "repeatable": true
     },
@@ -109,7 +109,7 @@
       "character": "男主 1",
       "location": "花園",
       "schedule_window": "夜晚／三四日\n深夜／一四",
-      "affection_required": 40,
+      "affection_required": null,
       "description": "女主咬著玫瑰花、男主咬其脖子",
       "repeatable": true
     },
@@ -129,7 +129,7 @@
       "character": "男主 1",
       "location": "地下堡壘",
       "schedule_window": "上午／二、下午／二\n深夜／二五六",
-      "affection_required": 60,
+      "affection_required": null,
       "description": "趴在大型透明福馬林罐子上",
       "repeatable": true
     },
@@ -159,7 +159,7 @@
       "character": "男主 1",
       "location": "男主 1 所在地皆可",
       "schedule_window": "任何時段",
-      "affection_required": 20,
+      "affection_required": null,
       "description": null,
       "repeatable": true
     },
@@ -169,7 +169,7 @@
       "character": "男主 1",
       "location": "男主 1 所在地皆可",
       "schedule_window": "任何時段",
-      "affection_required": 40,
+      "affection_required": null,
       "description": null,
       "repeatable": true
     },
@@ -179,7 +179,7 @@
       "character": "男主 2",
       "location": "廚房",
       "schedule_window": null,
-      "affection_required": 30,
+      "affection_required": null,
       "description": "廚房檯面上",
       "repeatable": true
     },
@@ -189,7 +189,7 @@
       "character": "男主 2",
       "location": "浴室",
       "schedule_window": null,
-      "affection_required": 50,
+      "affection_required": null,
       "description": "馬桶",
       "repeatable": true
     },
@@ -199,7 +199,7 @@
       "character": "男主 2",
       "location": "浴室",
       "schedule_window": null,
-      "affection_required": 50,
+      "affection_required": null,
       "description": "浴缸裡檢查",
       "repeatable": true
     },
@@ -209,7 +209,7 @@
       "character": "男主 2",
       "location": "調藥室密室",
       "schedule_window": null,
-      "affection_required": 70,
+      "affection_required": null,
       "description": "趴在研究桌，打翻的藥水",
       "repeatable": true
     },
@@ -219,7 +219,7 @@
       "character": "男主 2",
       "location": "調藥室密室",
       "schedule_window": null,
-      "affection_required": 70,
+      "affection_required": null,
       "description": "觸手怪物",
       "repeatable": true
     },
@@ -229,7 +229,7 @@
       "character": "男主 2",
       "location": "男主 2 所在地皆可",
       "schedule_window": "任何時段",
-      "affection_required": 5,
+      "affection_required": null,
       "description": "一天內對各個男主各限一次",
       "repeatable": true
     },
@@ -239,7 +239,7 @@
       "character": "男主 2",
       "location": "男主 2 所在地皆可",
       "schedule_window": "任何時段",
-      "affection_required": 30,
+      "affection_required": null,
       "description": null,
       "repeatable": true
     },
@@ -249,7 +249,7 @@
       "character": "男主 2",
       "location": "男主 2 所在地皆可",
       "schedule_window": "任何時段",
-      "affection_required": 50,
+      "affection_required": null,
       "description": null,
       "repeatable": true
     },
@@ -259,7 +259,7 @@
       "character": "男主 3",
       "location": "男主 3 房間",
       "schedule_window": null,
-      "affection_required": 10,
+      "affection_required": null,
       "description": null,
       "repeatable": true
     },
@@ -269,7 +269,7 @@
       "character": "男主 3",
       "location": "男主 3 房間",
       "schedule_window": "每天深夜",
-      "affection_required": 30,
+      "affection_required": null,
       "description": null,
       "repeatable": true
     },
@@ -279,7 +279,7 @@
       "character": "男主 3",
       "location": "男主 3 房間",
       "schedule_window": "每天深夜",
-      "affection_required": 30,
+      "affection_required": null,
       "description": null,
       "repeatable": true
     },
@@ -289,7 +289,7 @@
       "character": "男主 3",
       "location": "浴室",
       "schedule_window": "週六上午",
-      "affection_required": 50,
+      "affection_required": null,
       "description": null,
       "repeatable": true
     },
@@ -309,7 +309,7 @@
       "character": "男主 3",
       "location": "男主 3 所在地皆可",
       "schedule_window": "任何時段",
-      "affection_required": 10,
+      "affection_required": null,
       "description": null,
       "repeatable": true
     },
@@ -319,7 +319,7 @@
       "character": "男主 3",
       "location": "男主 3 所在地皆可",
       "schedule_window": "任何時段",
-      "affection_required": 30,
+      "affection_required": null,
       "description": null,
       "repeatable": true
     }

@@ -1,6 +1,6 @@
 {
   "source_sheet": "城堡區域",
-  "total_rooms": 12,
+  "total_rooms": 19,
   "rooms": [
     {
       "id": "living_room",
@@ -60,7 +60,7 @@
       "floor": "二樓",
       "move_ap_cost": 0,
       "loot_categories": [],
-      "notes": "睡覺（結算隔天 AP）"
+      "notes": "睡覺（結算隔天 AP 與血量）"
     },
     {
       "id": "room_charA",
@@ -121,6 +121,69 @@
         "書"
       ],
       "notes": "男主 1 秘密據點"
+    },
+    {
+      "id": "stairs_2f",
+      "name": "2F 樓梯口",
+      "floor": "二樓",
+      "move_ap_cost": 0,
+      "loot_categories": [],
+      "notes": "連通 1F 客廳、2F 長廊、男主 2 房、調藥室"
+    },
+    {
+      "id": "hallway_2f",
+      "name": "2F 長廊",
+      "floor": "二樓",
+      "move_ap_cost": 0,
+      "loot_categories": [],
+      "notes": "連通 2F 樓梯口、男主 1 房、女主房、3F 閣樓"
+    },
+    {
+      "id": "attic_3f",
+      "name": "3F 閣樓",
+      "floor": "三樓",
+      "move_ap_cost": 0,
+      "loot_categories": [
+        "書",
+        "生活用品"
+      ],
+      "notes": "由 2F 長廊 ↗ 進入（V1.1 新增）"
+    },
+    {
+      "id": "castle_gate",
+      "name": "城堡門外",
+      "floor": "戶外",
+      "move_ap_cost": 0,
+      "loot_categories": [],
+      "notes": "由 1F 客廳 ↘ 出門，分叉前往花園或堡壘入口"
+    },
+    {
+      "id": "basement_entrance",
+      "name": "堡壘入口",
+      "floor": "戶外地下",
+      "move_ap_cost": 0,
+      "loot_categories": [],
+      "notes": "由城堡門外 ↗ 前往，內接地下堡壘（好感 60 解鎖）"
+    },
+    {
+      "id": "church",
+      "name": "教堂",
+      "floor": "外出",
+      "move_ap_cost": 0,
+      "loot_categories": [
+        "書"
+      ],
+      "notes": "由花園 ↖ 前往，側邊連通告解室"
+    },
+    {
+      "id": "confessional",
+      "name": "告解室",
+      "floor": "外出",
+      "move_ap_cost": 0,
+      "loot_categories": [
+        "商店（糖果與禮物）"
+      ],
+      "notes": "V1.1 商店：使用金幣購買補血糖果（30 G）與禮物"
     }
   ]
 }

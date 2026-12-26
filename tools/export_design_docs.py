@@ -46,7 +46,8 @@ def load_workbook_sheets(xlsx_path: Path) -> Dict[str, Dict[int, Dict[str, str]]
         for sheet in wb_root.findall(".//main:sheet", NS):
             name = sheet.attrib["name"]
             rid = sheet.attrib["{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"]
-            target = "xl/" + rel_map[rid].lstrip("/")
+            raw_target = rel_map[rid].lstrip("/")
+            target = raw_target if raw_target.startswith("xl/") else ("xl/" + raw_target)
             ws_root = ET.fromstring(zf.read(target))
             rows: Dict[int, Dict[str, str]] = {}
             for row in ws_root.findall(".//main:sheetData/main:row", NS):
@@ -105,10 +106,14 @@ def parse_int_or_str(val: str | None) -> Any:
 
 def build_rooms(sheet: Dict[int, Dict[str, str]]) -> Dict[str, Any]:
     rooms = []
-    for r in range(5, 17):
+    for r in sorted(sheet.keys()):
+        if r < 5:
+            continue
         row = sheet.get(r)
         if not row or "A" not in row:
             continue
+        if row["A"] in ("區域總數", "合計"):
+            break
         items_raw = row.get("E", "無")
         loot_categories = [] if items_raw == "無" else [s.strip() for s in re.split(r"[、,，/]", items_raw) if s.strip()]
         rooms.append({

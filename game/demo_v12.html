@@ -30,10 +30,10 @@
     }
     .door-btn {
       position: absolute; transform: translate(-50%, -50%);
-      background: rgba(24, 18, 32, 0.86); border: 1.5px solid #a8829c; color: #fcefe6;
+      background: rgba(24, 18, 32, 0.90); border: 1.5px solid #a8829c; color: #fcefe6;
       padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer;
       display: flex; align-items: center; gap: 6px; white-space: nowrap; transition: all .15s;
-      z-index: 12;
+      z-index: 25; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
     }
     .door-btn:hover { background: #6b2d49; border-color: #ffd19e; transform: translate(-50%, -50%) scale(1.05); }
     .door-btn.locked { border-color: #7c6f78; color: #b6a6b0; background: rgba(20,16,24,0.82); }
@@ -43,7 +43,7 @@
     }
     .char-token:hover { transform: translate(-50%, -104%) scale(1.05); filter: drop-shadow(0 0 12px rgba(255,205,140,0.65)); }
     .hotspot-btn {
-      position: absolute; transform: translate(-50%, -50%); z-index: 14;
+      position: absolute; transform: translate(-50%, -50%); z-index: 18;
       background: rgba(180, 120, 35, 0.9); border: 1.5px solid #fde68a; color: #fffbeb;
       padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
       box-shadow: 0 4px 14px rgba(0,0,0,0.45); transition: all .15s;
@@ -68,7 +68,7 @@
   const PERIOD_TIME = ["08:00-12:00", "13:00-18:00", "19:00-22:59", "23:00-01:00"];
   const WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"];
   const DIR_ARROW = { nw: "↖", ne: "↗", sw: "↙", se: "↘" };
-  const DIR_POS = { nw: { x: 27, y: 37 }, ne: { x: 73, y: 37 }, sw: { x: 28, y: 78 }, se: { x: 72, y: 78 } };
+  const DIR_POS = { nw: { x: 30, y: 34 }, ne: { x: 70, y: 34 }, sw: { x: 37, y: 69 }, se: { x: 63, y: 69 } };
 
   const ROOMS = {
     living_room: { id: "living_room", name: "客廳", floor: "1F", theme: ["#3b2434", "#221520"], neighbors: { nw: "2f_stairs", ne: "kitchen", sw: "room_charC", se: "castle_gate" }, note: "挑高的哥德古堡大廳，首日起始點。" },

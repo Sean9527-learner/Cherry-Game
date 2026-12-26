@@ -1747,8 +1747,8 @@
     },
     "summary_by_status": {
       "待上色": 18,
-      "待繪製": 160,
-      "已完成": 35
+      "待繪製": 149,
+      "已完成": 46
     },
     "assets": [
       {
@@ -3306,10 +3306,10 @@
         "description": "花園賞花（男主A）",
         "filename": "mini_flower_bg.png",
         "spec": "2560×1440 透明",
-        "status": "待繪製",
+        "status": "已完成",
         "basis": "小遊戲&商店",
         "phase": "P2 玩法",
-        "notes": "4×4 翻牌棋盤背景框與 30 秒計時區"
+        "notes": "art/minigames/｜4×4 翻牌棋盤背景框與 30 秒計時區"
       },
       {
         "id": "ART-131",
@@ -3318,10 +3318,10 @@
         "description": "花園賞花（男主A）",
         "filename": "mini_flower_card_back.png",
         "spec": "256×256 透明",
-        "status": "待繪製",
+        "status": "已完成",
         "basis": "小遊戲&商店",
         "phase": "P2 玩法",
-        "notes": "16 張牌背面統一樣式"
+        "notes": "art/minigames/｜16 張牌背面統一樣式"
       },
       {
         "id": "ART-132",
@@ -3330,10 +3330,10 @@
         "description": "花園賞花（男主A）",
         "filename": "mini_flower_cards.png",
         "spec": "256×256 ×8 透明",
-        "status": "待繪製",
+        "status": "已完成",
         "basis": "小遊戲&商店",
         "phase": "P2 玩法",
-        "notes": "8 種玫瑰與花草卡面圖組"
+        "notes": "art/minigames/｜8 種玫瑰與花草卡面圖組"
       },
       {
         "id": "ART-133",
@@ -3342,10 +3342,10 @@
         "description": "閣樓觀星（男主B）",
         "filename": "mini_star_bg.png",
         "spec": "2560×1440",
-        "status": "待繪製",
+        "status": "已完成",
         "basis": "小遊戲&商店",
         "phase": "P2 玩法",
-        "notes": "望遠鏡圓形視野夜空與計數區"
+        "notes": "art/minigames/｜望遠鏡圓形視野夜空與計數區"
       },
       {
         "id": "ART-134",
@@ -3354,10 +3354,10 @@
         "description": "閣樓觀星（男主B）",
         "filename": "mini_star_target.png",
         "spec": "256×256 透明",
-        "status": "待繪製",
+        "status": "已完成",
         "basis": "小遊戲&商店",
         "phase": "P2 玩法",
-        "notes": "縮放點擊目標星星與命中星光特效"
+        "notes": "art/minigames/｜縮放點擊目標星星與命中星光特效"
       },
       {
         "id": "ART-135",
@@ -3366,10 +3366,10 @@
         "description": "廚房烤蛋糕（男主C）",
         "filename": "mini_cake_oven.png",
         "spec": "2560×1440",
-        "status": "待繪製",
+        "status": "已完成",
         "basis": "小遊戲&商店",
         "phase": "P2 玩法",
-        "notes": "烤箱操作視窗背景"
+        "notes": "art/minigames/｜烤箱操作視窗背景"
       },
       {
         "id": "ART-136",
@@ -3378,10 +3378,10 @@
         "description": "廚房烤蛋糕（男主C）",
         "filename": "mini_cake_gauge.png",
         "spec": "依操作區 透明",
-        "status": "待繪製",
+        "status": "已完成",
         "basis": "小遊戲&商店",
         "phase": "P2 玩法",
-        "notes": "長按上下指標、移動綠色區間與進度條"
+        "notes": "art/minigames/｜長按上下指標、移動綠色區間與進度條"
       },
       {
         "id": "ART-137",
@@ -3390,10 +3390,10 @@
         "description": "廚房烤蛋糕（男主C）",
         "filename": "mini_cake_stage.png",
         "spec": "256×256 ×3 透明",
-        "status": "待繪製",
+        "status": "已完成",
         "basis": "小遊戲&商店",
         "phase": "P2 玩法",
-        "notes": "麵糊／烘焙中／金黃完成蛋糕圖組"
+        "notes": "art/minigames/｜麵糊／烘焙中／金黃完成蛋糕圖組"
       },
       {
         "id": "ART-138",
@@ -3402,10 +3402,10 @@
         "description": "三款小遊戲共用",
         "filename": "mini_result_panel.png",
         "spec": "1280×720 透明",
-        "status": "待繪製",
+        "status": "已完成",
         "basis": "小遊戲&商店",
         "phase": "P2 玩法",
-        "notes": "顯示可惜／不錯／完美評價、金幣、好感與階段鎖突破"
+        "notes": "art/minigames/｜顯示可惜／不錯／完美評價、金幣、好感與階段鎖突破"
       },
       {
         "id": "ART-139",
@@ -3822,10 +3822,10 @@
         "description": "小遊戲介面（補齊）",
         "filename": "ui_mini_intro.png",
         "spec": "1200×640 透明",
-        "status": "待繪製",
+        "status": "已完成",
         "basis": "小遊戲介面（補齊）",
         "phase": "P2 玩法",
-        "notes": "顯示 600×320｜三款小遊戲共用開場規則說明與「開始」按鈕"
+        "notes": "art/minigames/｜顯示 600×320｜三款小遊戲共用開場規則說明與「開始」按鈕"
       },
       {
         "id": "ART-174",
@@ -3834,10 +3834,10 @@
         "description": "小遊戲介面（補齊）",
         "filename": "ui_mini_rank_badges.png",
         "spec": "256×256 ×3 透明",
-        "status": "待繪製",
+        "status": "已完成",
         "basis": "小遊戲介面（補齊）",
         "phase": "P2 玩法",
-        "notes": "顯示 128×128｜結算面板用三階評價徽章＋突破階段鎖閃光標籤"
+        "notes": "art/minigames/｜顯示 128×128｜結算面板用三階評價徽章＋突破階段鎖閃光標籤"
       },
       {
         "id": "ART-175",

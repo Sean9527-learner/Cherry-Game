@@ -56,6 +56,7 @@
     .hotspot-btn:hover { background: #d97706; transform: translate(-50%, -52%) scale(1.06); }
     .bar-track { background: #2c2135; border: 1px solid #6e5268; border-radius: 999px; overflow: hidden; height: 14px; }
     .scroll-thin::-webkit-scrollbar { width: 6px; }
+    .px-art { image-rendering: pixelated; image-rendering: crisp-edges; }
     .scroll-thin::-webkit-scrollbar-thumb { background: #6c4c63; border-radius: 4px; }
   </style>
 </head>
@@ -69,6 +70,7 @@
   "use strict";
 
   // ===================== 1. 靜態企劃資料（V1.2 最新定案） =====================
+  const MG_ART = {"mini_flower_bg": "../art/minigames/mini_flower_bg.png", "mini_flower_card_back": "../art/minigames/mini_flower_card_back.png", "mini_flower_card_0": "../art/minigames/mini_flower_card_0.png", "mini_flower_card_1": "../art/minigames/mini_flower_card_1.png", "mini_flower_card_2": "../art/minigames/mini_flower_card_2.png", "mini_flower_card_3": "../art/minigames/mini_flower_card_3.png", "mini_flower_card_4": "../art/minigames/mini_flower_card_4.png", "mini_flower_card_5": "../art/minigames/mini_flower_card_5.png", "mini_flower_card_6": "../art/minigames/mini_flower_card_6.png", "mini_flower_card_7": "../art/minigames/mini_flower_card_7.png", "mini_star_bg": "../art/minigames/mini_star_bg.png", "mini_star_target_0": "../art/minigames/mini_star_target_0.png", "mini_star_target_1": "../art/minigames/mini_star_target_1.png", "mini_cake_oven": "../art/minigames/mini_cake_oven.png", "mini_cake_gauge": "../art/minigames/mini_cake_gauge.png", "mini_cake_pointer": "../art/minigames/mini_cake_pointer.png", "mini_cake_stage_0": "../art/minigames/mini_cake_stage_0.png", "mini_cake_stage_1": "../art/minigames/mini_cake_stage_1.png", "mini_cake_stage_2": "../art/minigames/mini_cake_stage_2.png", "mini_result_panel": "../art/minigames/mini_result_panel.png", "ui_mini_intro": "../art/minigames/ui_mini_intro.png", "ui_mini_rank_0": "../art/minigames/ui_mini_rank_0.png", "ui_mini_rank_1": "../art/minigames/ui_mini_rank_1.png", "ui_mini_rank_2": "../art/minigames/ui_mini_rank_2.png"};
   const PERIODS = ["上午", "下午", "夜晚", "深夜"];
   const PERIOD_TIME = ["08:00-12:00", "13:00-18:00", "19:00-22:59", "23:00-01:00"];
   const WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"];
@@ -696,24 +698,30 @@
     if (ui.mgCleanup) { ui.mgCleanup(); ui.mgCleanup = null; }
 
     if (type === "flower") {
-      // 4x4 翻牌，8 種花樣，30 秒，開場亮牌 1.8 秒
-      const icons = ["🌹","🌷","🌺","🌸","🌻","🌼","💐","🪷"];
-      const deck = [...icons, ...icons].sort(() => Math.random() - 0.5).map((ic, idx) => ({ idx, ic, matched: false, open: true }));
+      // 4x4 翻牌，8 種像素花卡，30 秒，開場亮牌 1.8 秒
+      const kinds = [0,1,2,3,4,5,6,7];
+      const deck = [...kinds, ...kinds].sort(() => Math.random() - 0.5).map((kind, idx) => ({ idx, kind, matched: false, open: true }));
       let timeLeft = 30.0, matched = 0, locked = true, picked = [];
       const renderGrid = () => {
         box.innerHTML = `
-          <div class="flex items-center justify-between mb-3 px-4 py-2 rounded-xl bg-black/40 border border-emerald-500/40 text-sm">
-            <span class="font-bold text-emerald-300">🌹 花園賞花（突破男主 A）</span>
+          <div class="flex items-center justify-between mb-2 px-4 py-2 rounded-xl bg-black/50 border border-amber-400/50 text-sm">
+            <span class="font-bold text-amber-200">🌹 花園賞花（突破男主 A）</span>
             <span class="text-rose-300 font-mono">剩餘 ${timeLeft.toFixed(1)}s</span>
             <span class="text-amber-300 font-bold">已配對：${matched} / 8 組</span>
           </div>
-          <div class="grid grid-cols-4 gap-3 max-w-[460px] mx-auto mt-4">
-            ${deck.map(c => `
-              <button data-idx="${c.idx}" class="h-20 rounded-xl text-3xl font-bold border-2 transition ${c.matched ? "bg-amber-900/50 border-amber-400" : (c.open ? "bg-emerald-900/60 border-emerald-300" : "bg-[#241b2e] border-[#6b4d6d] hover:border-amber-300")}">
-                ${c.open || c.matched ? c.ic : "❔"}
-              </button>`).join("")}
+          <div class="relative mx-auto flex items-center justify-center" style="width:456px;height:476px;">
+            <img src="${MG_ART.mini_flower_bg}" class="px-art absolute inset-0 w-full h-full pointer-events-none" />
+            <div class="relative z-10 grid grid-cols-4 gap-2.5 p-4 w-full h-full">
+              ${deck.map(c => {
+                const showFace = c.open || c.matched;
+                const src = showFace ? MG_ART["mini_flower_card_" + c.kind] : MG_ART.mini_flower_card_back;
+                return `<button data-idx="${c.idx}" class="relative flex items-center justify-center transition-transform hover:scale-105 ${c.matched ? "opacity-90 drop-shadow-[0_0_8px_rgba(252,232,184,0.8)]" : ""}" style="background:none;border:none;cursor:pointer;padding:0;">
+                  <img src="${src}" class="px-art w-full h-full object-contain" />
+                </button>`;
+              }).join("")}
+            </div>
           </div>
-          <p class="text-center text-xs text-stone-300 mt-3">${locked && timeLeft > 28 ? "先記住花樣位置！即將蓋牌……" : "點擊兩張相同花樣配對（5 組以上「不錯」即可突破）"}</p>
+          <p class="text-center text-xs text-stone-300 mt-2">${locked && timeLeft > 28 ? "先記住花樣位置！即將蓋牌……" : "點擊兩張相同花樣配對（5 組以上「不錯」即可突破）"}</p>
         `;
         box.querySelectorAll("button[data-idx]").forEach(btn => {
           btn.onclick = () => {
@@ -724,7 +732,7 @@
             if (picked.length === 2) {
               locked = true;
               const [a, b] = picked;
-              if (a.ic === b.ic) {
+              if (a.kind === b.kind) {
                 a.matched = b.matched = true; matched++; picked = []; locked = false; renderGrid();
                 if (matched === 8) finishMinigame("flower", matched);
               } else {
@@ -746,34 +754,39 @@
     }
 
     else if (type === "star") {
-      // 閣樓觀星：30 秒內點擊縮小星星（停留 1.8 秒）
+      // 閣樓觀星：黃銅望遠鏡夜空 + 像素閃爍目標星（平滑縮小）
       let timeLeft = 30.0, hits = 0;
       box.innerHTML = `
-        <div class="flex items-center justify-between mb-2 px-4 py-2 rounded-xl bg-black/40 border border-indigo-400/40 text-sm">
-          <span class="font-bold text-indigo-300">🔭 閣樓觀星（突破男主 B）</span>
+        <div class="flex items-center justify-between mb-2 px-4 py-2 rounded-xl bg-black/50 border border-amber-400/50 text-sm">
+          <span class="font-bold text-amber-200">🔭 閣樓觀星（突破男主 B）</span>
           <span id="star-time" class="text-rose-300 font-mono">剩餘 30.0s</span>
           <span id="star-hits" class="text-amber-300 font-bold">已點擊：0 顆 ★（目標 ≥ 8）</span>
         </div>
-        <div id="star-sky" class="relative mx-auto rounded-full border-4 border-indigo-400/70 bg-[#0c1024] overflow-hidden" style="width:390px;height:390px;">
-          <div class="absolute inset-0 pointer-events-none opacity-25" style="background:radial-gradient(circle,transparent 65%,#000 100%);"></div>
+        <div id="star-sky" class="relative mx-auto overflow-hidden" style="width:420px;height:420px;">
+          <img src="${MG_ART.mini_star_bg}" class="px-art absolute inset-0 w-full h-full pointer-events-none" />
         </div>
       `;
       const sky = document.getElementById("star-sky");
       const spawnStar = () => {
         if (!sky) return;
-        const r = Math.random() * 140;
+        const r = Math.random() * 145;
         const ang = Math.random() * Math.PI * 2;
-        const x = 195 + Math.cos(ang) * r;
-        const y = 195 + Math.sin(ang) * r;
+        const x = 210 + Math.cos(ang) * r;
+        const y = 210 + Math.sin(ang) * r;
         const btn = document.createElement("button");
-        btn.textContent = "★";
-        btn.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:62px;height:62px;border-radius:50%;border:2px solid #fde047;background:rgba(250,204,21,0.22);color:#fef08a;font-size:26px;cursor:pointer;box-shadow:0 0 14px rgba(250,204,21,0.55);animation:starShrink 1.8s linear forwards;`;
+        btn.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:64px;height:64px;background:none;border:none;padding:0;cursor:pointer;animation:starShrink 1.8s linear forwards;`;
+        btn.innerHTML = `<img src="${MG_ART.mini_star_target_0}" class="px-art w-full h-full pointer-events-none" />`;
         sky.appendChild(btn);
         const rm = setTimeout(() => btn.remove(), 1820);
         btn.onclick = () => {
-          clearTimeout(rm); btn.remove(); hits++;
+          clearTimeout(rm);
+          hits++;
           const hEl = document.getElementById("star-hits");
           if (hEl) hEl.textContent = `已點擊：${hits} 顆 ★（目標 ≥ 8）`;
+          btn.style.animation = "none";
+          btn.style.transform = "translate(-50%,-50%) scale(1.15)";
+          btn.innerHTML = `<img src="${MG_ART.mini_star_target_1}" class="px-art w-full h-full pointer-events-none" />`;
+          setTimeout(() => btn.remove(), 180);
         };
       };
       spawnStar();
@@ -788,29 +801,33 @@
     }
 
     else if (type === "cake") {
-      // 廚房烤蛋糕：30 秒長按使指標上升、放開下降，維持在移動綠區累積進度
+      // 廚房烤蛋糕：哥德磚造烤箱 + 像素三階段蛋糕 + 黃銅溫度計平衡條
       let timeLeft = 30.0, cakes = 0, prog = 0;
       let cursor = 50, zoneTop = 35, zoneDir = 1, holding = false;
       box.innerHTML = `
-        <div class="flex items-center justify-between mb-3 px-4 py-2 rounded-xl bg-black/40 border border-amber-400/40 text-sm">
-          <span class="font-bold text-amber-300">🍰 廚房烤蛋糕（突破男主 C）</span>
+        <div class="flex items-center justify-between mb-2 px-4 py-2 rounded-xl bg-black/50 border border-amber-400/50 text-sm">
+          <span class="font-bold text-amber-200">🍰 廚房烤蛋糕（突破男主 C）</span>
           <span id="cake-time" class="text-rose-300 font-mono">剩餘 30.0s</span>
           <span id="cake-cnt" class="text-emerald-300 font-bold">已完成：0 個（目標 ≥ 2）</span>
         </div>
         <div class="flex items-center justify-center gap-10 mt-2">
-          <div class="text-center w-64">
-            <div class="h-48 rounded-2xl border-2 border-amber-400/60 bg-amber-950/40 flex flex-col items-center justify-center mb-3">
-              <div id="cake-emoji" class="text-6xl mb-2">🥣</div>
-              <div id="cake-prog-txt" class="text-sm font-bold text-amber-200">目前進度：0%</div>
+          <div class="text-center w-80">
+            <div class="relative mx-auto mb-2" style="width:310px;height:270px;">
+              <img src="${MG_ART.mini_cake_oven}" class="px-art w-full h-full object-contain" />
+              <img id="cake-stage-img" src="${MG_ART.mini_cake_stage_0}" class="px-art absolute left-1/2 -translate-x-1/2" style="top:78px;width:96px;height:96px;" />
             </div>
+            <div id="cake-prog-txt" class="text-xs font-bold text-amber-200 mb-1">目前進度：0%</div>
             <div class="bar-track mb-3"><div id="cake-prog-bar" class="h-full bg-emerald-400" style="width:0%"></div></div>
-            <button id="cake-hold-btn" class="w-full py-3 rounded-xl font-bold bg-amber-600 hover:bg-amber-500 active:bg-rose-600 text-white border border-amber-300">
-              按住加溫（或長按空白鍵）
+            <button id="cake-hold-btn" class="hud-btn w-full py-2.5 font-bold bg-amber-800/80 border-amber-300 text-amber-100 active:bg-rose-700">
+              🔥 按住加溫（或長按空白鍵）
             </button>
           </div>
-          <div class="relative w-16 h-72 rounded-xl bg-[#181220] border-2 border-stone-400 overflow-hidden">
-            <div id="cake-zone" class="absolute left-1 right-1 rounded-lg bg-emerald-500/45 border-2 border-emerald-300" style="top:35%;height:30%;"></div>
-            <div id="cake-cur" class="absolute left-0 right-0 h-3 bg-rose-500 border border-white rounded" style="top:50%;"></div>
+          <div class="relative" style="width:76px;height:320px;">
+            <img src="${MG_ART.mini_cake_gauge}" class="px-art absolute inset-0 w-full h-full pointer-events-none" />
+            <div class="absolute inset-x-3 top-3 bottom-3 overflow-hidden">
+              <div id="cake-zone" class="absolute left-0 right-0 rounded bg-emerald-400/45 border-2 border-emerald-300" style="top:35%;height:30%;"></div>
+            </div>
+            <img id="cake-cur" src="${MG_ART.mini_cake_pointer}" class="px-art absolute left-1/2 -translate-x-1/2 pointer-events-none" style="top:50%;width:84px;height:26px;transform:translate(-50%,-50%);" />
           </div>
         </div>
       `;
@@ -825,11 +842,11 @@
 
       const loop = setInterval(() => {
         timeLeft = Math.max(0, timeLeft - 0.05);
-        cursor = Math.max(2, Math.min(94, cursor + (holding ? -2.3 : 1.75)));
+        cursor = Math.max(8, Math.min(92, cursor + (holding ? -2.3 : 1.75)));
         zoneTop += zoneDir * 0.65;
         if (zoneTop <= 6 || zoneTop >= 64) zoneDir *= -1;
         if (cursor >= zoneTop && cursor <= zoneTop + 30) {
-          prog += 1.15; // 約 4.3 秒滿 100%
+          prog += 1.15;
           if (prog >= 100) { prog = 0; cakes++; }
         }
         const tEl = document.getElementById("cake-time");
@@ -838,14 +855,14 @@
         const curEl = document.getElementById("cake-cur");
         const pBar = document.getElementById("cake-prog-bar");
         const pTxt = document.getElementById("cake-prog-txt");
-        const emo = document.getElementById("cake-emoji");
+        const stImg = document.getElementById("cake-stage-img");
         if (tEl) tEl.textContent = `剩餘 ${timeLeft.toFixed(1)}s`;
         if (cEl) cEl.textContent = `已完成：${cakes} 個（目標 ≥ 2）`;
         if (zEl) zEl.style.top = `${zoneTop}%`;
         if (curEl) curEl.style.top = `${cursor}%`;
         if (pBar) pBar.style.width = `${Math.min(100, prog)}%`;
         if (pTxt) pTxt.textContent = `目前進度：${Math.floor(prog)}%`;
-        if (emo) emo.textContent = prog > 70 ? "🍰" : (prog > 30 ? "🧁" : "🥣");
+        if (stImg) stImg.src = prog > 70 ? MG_ART.mini_cake_stage_2 : (prog > 30 ? MG_ART.mini_cake_stage_1 : MG_ART.mini_cake_stage_0);
         if (timeLeft <= 0) finishMinigame("cake", cakes);
       }, 50);
       ui.mgCleanup = () => {
@@ -956,33 +973,41 @@
       if (mg.phase === "intro") {
         stage.innerHTML = `
           <div class="w-full h-full flex items-center justify-center p-8">
-            <div class="modal-card p-8 max-w-md w-full text-center">
-              <div class="text-xs text-amber-300 mb-1">小遊戲挑戰（消耗 10 AP・結算後推進時段）</div>
-              <h2 class="text-2xl font-bold mb-3">${meta.name}（${meta.char}）</h2>
-              <p class="text-sm text-stone-200 leading-relaxed mb-6">${meta.rule}</p>
-              <div class="flex gap-3 justify-center">
-                <button id="mg-go" class="hud-btn px-7 py-2.5 font-bold bg-emerald-800/80 border-emerald-400">開始挑戰</button>
-                <button id="mg-cancel" class="hud-btn px-6 py-2.5 text-sm">返回</button>
+            <div class="relative flex flex-col items-center justify-center text-center px-12 py-10" style="width:520px;height:320px;">
+              <img src="${MG_ART.ui_mini_intro}" class="px-art absolute inset-0 w-full h-full pointer-events-none" />
+              <div class="relative z-10 w-full">
+                <div class="text-xs text-amber-300 mb-1">小遊戲挑戰（消耗 10 AP・結算後推進時段）</div>
+                <h2 class="text-2xl font-bold text-amber-100 mb-4">${meta.name}（${meta.char}）</h2>
+                <p class="text-sm text-stone-200 leading-relaxed mb-6">${meta.rule}</p>
+                <div class="flex gap-3 justify-center">
+                  <button id="mg-go" class="hud-btn px-7 py-2 font-bold bg-rose-900/90 border-amber-300 text-amber-100">開始挑戰</button>
+                  <button id="mg-cancel" class="hud-btn px-6 py-2 text-sm">返回</button>
+                </div>
               </div>
             </div>
           </div>`;
         document.getElementById("mg-go").onclick = () => { mg.phase = "play"; render(); mountMinigamePlay(mg.type); };
         document.getElementById("mg-cancel").onclick = () => { ui.screen = "play"; render(); };
       } else if (mg.phase === "play") {
-        stage.innerHTML = `<div id="mg-play-area" class="w-full h-full p-6"></div>`;
+        stage.innerHTML = `<div id="mg-play-area" class="w-full h-full p-5"></div>`;
       } else if (mg.phase === "result") {
         const r = mg.result;
+        const badgeSrc = r.rank === "完美" ? MG_ART.ui_mini_rank_2 : (r.rank === "不錯" ? MG_ART.ui_mini_rank_1 : MG_ART.ui_mini_rank_0);
         stage.innerHTML = `
           <div class="w-full h-full flex items-center justify-center p-8">
-            <div class="modal-card p-8 max-w-md w-full text-center">
-              <div class="inline-block px-5 py-1.5 rounded-full text-lg font-extrabold mb-3 ${r.rank === "完美" ? "bg-amber-600" : r.rank === "不錯" ? "bg-emerald-700" : "bg-stone-700"}">評價：${r.rank}</div>
-              <h3 class="text-xl font-bold mb-2">${r.name} 結算（${r.score} ${r.unit}）</h3>
-              <div class="bg-black/35 rounded-xl p-4 text-sm space-y-1.5 mb-5">
-                <div class="text-amber-300 font-bold">獲得金幣：+${r.gold} G</div>
-                <div class="text-rose-200">${r.charName} 好感度：+${r.affGain}</div>
-                ${r.brokeLock ? `<div class="text-emerald-300 font-bold">★ 階段鎖突破！上限 ${r.brokeLock.oldCap} → ${r.brokeLock.newCap} ★</div>` : ""}
+            <div class="relative flex flex-col items-center justify-between text-center px-12 pt-5 pb-8" style="width:520px;height:370px;">
+              <img src="${MG_ART.mini_result_panel}" class="px-art absolute inset-0 w-full h-full pointer-events-none" />
+              <div class="relative z-10 font-extrabold text-amber-100 text-base tracking-widest mt-1">${r.name}・評價「${r.rank}」</div>
+              <div class="relative z-10 flex items-center gap-5 my-2">
+                <img src="${badgeSrc}" class="px-art w-24 h-24" />
+                <div class="text-left text-sm space-y-1">
+                  <div class="text-stone-200 font-bold">成績：${r.score} ${r.unit}</div>
+                  <div class="text-amber-300 font-bold">獲得金幣：+${r.gold} G</div>
+                  <div class="text-rose-200">${r.charName} 好感度：+${r.affGain}</div>
+                  ${r.brokeLock ? `<div class="text-emerald-300 font-bold">★ 突破階段鎖：${r.brokeLock.oldCap} → ${r.brokeLock.newCap}</div>` : ""}
+                </div>
               </div>
-              <button id="mg-done" class="hud-btn px-8 py-2.5 font-bold">確認並推進時段</button>
+              <button id="mg-done" class="relative z-10 hud-btn px-8 py-2 font-bold bg-rose-900/90 border-amber-300 text-amber-100">確認並推進時段</button>
             </div>
           </div>`;
         document.getElementById("mg-done").onclick = () => {

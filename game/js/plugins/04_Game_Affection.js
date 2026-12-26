@@ -379,7 +379,7 @@
         return "";
     };
 
-    GameAffection.interactDetailed = function (characterId, actionId) {
+    GameAffection.interactDetailed = function (characterId, actionId, options) {
         var cid = GameCore.normalizeCharId(characterId);
         var error = GameAffection.checkAction(cid, actionId);
         if (error !== "") {
@@ -388,7 +388,9 @@
 
         var rule = GameAffection.rules[actionId];
         var data = GameAffection.characterData[cid];
-        var reward = GameAffection.randomReward(rule.min, rule.max);
+        var reward = (options && Number.isFinite(options.overrideReward))
+            ? Math.max(0, Math.round(options.overrideReward))
+            : GameAffection.randomReward(rule.min, rule.max);
         var addRes = GameAffection.addDetailed(cid, reward);
 
         // 忠誠度（獻血累積）

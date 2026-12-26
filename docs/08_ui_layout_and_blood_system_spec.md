@@ -201,12 +201,21 @@ flowchart TB
 
 ---
 
-## 四、待補齊 UI 畫面清單（已全數登錄至 Excel《美術清單(場景)》）
+## 四、已補繪 UI 畫面線框圖清單（`1280×720`，對應 Excel《美術清單(場景)》）
 
-除現有 7 組手繪線框（`00_start`～`05_saving`）外，完整遊戲循環尚需以下介面（規格皆已補入 Excel《美術清單(場景)》）：
-- **高優先**：角色互動動作選單（`ui_action_menu.png`、`ui_gift_picker.png`）、告解室商店（`ui_shop_panel.png`、`ui_shop_row.png`）、主畫面 HUD 補遺（金幣欄 `ui_gold_box.png`、右上系統齒輪 `ui_btn_settings.png`、消磨時間 `ui_btn_wait.png`、睡覺確認彈窗 `ui_sleep_confirm.png`、物件提示氣泡 `ui_scene_toast.png`、鎖頭 `ui_lock.png`）、對話三段式選項框（`ui_choice_btn.png`）、三款小遊戲規則提示與評價徽章（`ui_mini_intro.png`、`ui_mini_rank_badges.png`）。
-- **中優先**：ESC 存讀檔與系統設定（`ui_save_load_panel.png`、`ui_save_slot.png`、`ui_settings_slider.png`）、CG 回想圖鑑（`ui_gallery_panel.png`、`ui_gallery_locked.png`）、多結局結算與統計面板（`ui_ending_panel.png`）。
-- **低優先（選配）**：城堡 18 區簡化小地圖彈窗（`ui_minimap_panel.png`）、血月日／低血量邊緣濾鏡（`ui_screen_vignette.png`）。
+除原有 7 組手繪線框（`00_start`～`05_saving`）外，已於 [`design/ui_wireframes&map/`](../design/ui_wireframes%26map/) 補齊全部 12 張 `1280×720` 線框構圖：
+- **高優先**：
+  - [`01_main_hud_v2.png`](../design/ui_wireframes%26map/01_main_hud_v2.png)：主探索 HUD 補遺（金幣欄、系統齒輪、消磨時間鈕、門禁鎖頭、物件提示氣泡、女主房睡覺確認彈窗）
+  - [`04_talk_choices.png`](../design/ui_wireframes%26map/04_talk_choices.png)：對話框＋名牌＋三段式輕選項按鈕
+  - [`06_action_menu.png`](../design/ui_wireframes%26map/06_action_menu.png)：點擊角色後的互動動作選單（聊天／送禮／獻血／親密／進階／換位置）＋送禮道具選取
+  - [`07_shop.png`](../design/ui_wireframes%26map/07_shop.png)：告解室商店（共用 `880×552` 彈窗、分類分頁、商品列與購買按鈕）
+  - [`08a_minigame_flower.png`](../design/ui_wireframes%26map/08a_minigame_flower.png)／[`08b_minigame_star.png`](../design/ui_wireframes%26map/08b_minigame_star.png)／[`08c_minigame_cake.png`](../design/ui_wireframes%26map/08c_minigame_cake.png)／[`08d_minigame_result.png`](../design/ui_wireframes%26map/08d_minigame_result.png)：三款小遊戲操作介面＋共用開場與結算評價面板
+- **中優先**：
+  - [`09_save_load.png`](../design/ui_wireframes%26map/09_save_load.png)：ESC 系統選單／存讀檔（自動＋6 手動槽）與音量字速設定
+  - [`10_gallery.png`](../design/ui_wireframes%26map/10_gallery.png)：CG 回想圖鑑（`1000×580` 寬視窗、分類頁籤與鎖定縮圖）
+  - [`11_ending.png`](../design/ui_wireframes%26map/11_ending.png)：多結局結算畫面（結局插畫區、標題徽章、結語框、30 天統計與隱藏後記按鈕）
+- **低優先（選配）**：
+  - [`12_minimap_overlay.png`](../design/ui_wireframes%26map/12_minimap_overlay.png)：城堡 18 區簡化小地圖彈窗＋血月日／低血量紅框警示濾鏡示意
 
 ---
 

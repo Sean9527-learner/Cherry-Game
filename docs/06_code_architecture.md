@@ -20,8 +20,8 @@
 | `game/js/plugins/04_Game_Affection.js` | **已實作 V1.1** | 全域 `window.GameAffection`：三位男主好感度、忠誠度（捐血值，獻血 `-20 血` 換 `+10~15 忠誠`）、三階段上限鎖與小遊戲突破 |
 | `game/js/plugins/05_Game_Room.js` | **已實作 V1.1** | 全域 `window.GameRoom`：城堡 19 大區域（2:1 等角 `nw/ne/sw/se` 四向移動）、秘密據點門禁（60/70）、告解室商店與每日道具刷新 |
 | `game/js/plugins/06_Game_Schedule.js` | **已實作 V1.0** | 全域 `window.GameSchedule`：7 天 × 4 時段 × 3 男主完整行程與同室多角色支援 |
-| `game/js/plugins/07_Game_Interaction.js` | **已實作 V1.1** | 全域 `window.GameInteraction`：12 項道具（含 `item_candy`）、背包無限次食用補血（`0 AP, +15 血`）、告解室商店、送禮與 9 大事件 CG |
-| `game/js/plugins/08_Game_UI.js` | **已實作 V1.1** | 全域 `window.GameUI`：完整對齊 `00_start`～`05_saving` 構圖、2:1 菱形等角 SVG 舞台、入睡過場結算與好感＋忠誠雙軌結局 |
+| `game/js/plugins/07_Game_Interaction.js` | **已實作 V1.1** | 全域 `window.GameInteraction`：12 項道具（含 `item_candy`）、背包補血、告解室商店、4 階語氣對話／情境招呼／3 選 1 聊天話題與 9 大事件 CG |
+| `game/js/plugins/08_Game_UI.js` | **已實作 V1.1** | 全域 `window.GameUI`：完整對齊 `00_start`～`05_saving` 構圖、2:1 菱形等角舞台、關係階段徽章／3 選 1 聊天面板、入睡過場與雙軌結局 |
 | `game/js/plugins/09_Game_Minigame.js` | **已實作 V1.1** | 全域 `window.GameMinigame`：衣物分類、花園翻牌、廚房烤蛋糕突破小遊戲，通關額外發放 `1 × item_candy` 與 `35/60 G` |
 | `game/js/plugins/10_Game_Gallery.js` | **已實作 V1.0** | 全域 `window.GameGallery`：32 個 CG／演出插槽解鎖與跨存檔 `localStorage` 持久化 |
 | `game/js/plugins/11_Game_Save.js` | **已實作 V1.0** | 全域 `window.GameSave`：自動＋6 手動存檔槽、JSON 匯出／匯入與 RPG Maker MV `DataManager` 橋接 |

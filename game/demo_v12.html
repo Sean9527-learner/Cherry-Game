@@ -18,6 +18,11 @@
     .vignette-lowhp { box-shadow: inset 0 0 70px 18px rgba(220, 38, 38, 0.55); animation: pulseRed 1.4s infinite; }
     .vignette-bloodmoon { box-shadow: inset 0 0 85px 22px rgba(153, 27, 27, 0.65); }
     @keyframes pulseRed { 0%,100%{box-shadow:inset 0 0 55px 12px rgba(220,38,38,0.45);} 50%{box-shadow:inset 0 0 90px 26px rgba(220,38,38,0.75);} }
+    @keyframes starShrink {
+      0% { transform: translate(-50%, -50%) scale(1.35); opacity: 1; }
+      75% { opacity: 0.95; }
+      100% { transform: translate(-50%, -50%) scale(0.05); opacity: 0.1; }
+    }
     .hud-btn {
       background: rgba(24, 18, 32, 0.88); border: 1.5px solid #8c6a82; color: #f8e8dc;
       border-radius: 10px; transition: all .15s; cursor: pointer;
@@ -762,10 +767,9 @@
         const y = 195 + Math.sin(ang) * r;
         const btn = document.createElement("button");
         btn.textContent = "★";
-        btn.style.cssText = `position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%) scale(1.25);width:54px;height:54px;border-radius:50%;border:2px solid #fde047;background:rgba(250,204,21,0.18);color:#fef08a;font-size:24px;cursor:pointer;transition:transform 1.7s linear,opacity 1.7s linear;`;
+        btn.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:62px;height:62px;border-radius:50%;border:2px solid #fde047;background:rgba(250,204,21,0.22);color:#fef08a;font-size:26px;cursor:pointer;box-shadow:0 0 14px rgba(250,204,21,0.55);animation:starShrink 1.8s linear forwards;`;
         sky.appendChild(btn);
-        requestAnimationFrame(() => { btn.style.transform = "translate(-50%,-50%) scale(0.35)"; btn.style.opacity = "0.25"; });
-        const rm = setTimeout(() => btn.remove(), 1750);
+        const rm = setTimeout(() => btn.remove(), 1820);
         btn.onclick = () => {
           clearTimeout(rm); btn.remove(); hits++;
           const hEl = document.getElementById("star-hits");

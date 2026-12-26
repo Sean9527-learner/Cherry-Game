@@ -442,6 +442,43 @@
                 "</div></div>";
         }
 
+        var toneTier = GameInteraction.getToneTier(cid);
+        var topicHtml = "";
+        if (mb.activeTopic) {
+            var choiceBtns = mb.activeTopic.choices.map(function (ch, idx) {
+                return (
+                    '<button type="button" class="talk-choice-btn" data-choice="' + idx + '">' +
+                    (idx + 1) + ". " + escapeHtml(ch.text) +
+                    "</button>"
+                );
+            }).join("");
+            topicHtml =
+                '<div class="talk-topic-panel">' +
+                '<div class="talk-topic-head"><span>💬 選擇回應（' + escapeHtml(mb.activeTopic.tag) + '｜-15 AP）</span>' +
+                '<button type="button" id="btn-cancel-topic" style="padding:2px 8px; font-size:11.5px;">先算了</button></div>' +
+                '<div class="talk-choice-list">' + choiceBtns + "</div>" +
+                "</div>";
+        }
+
+        var actionsSectionHtml = mb.activeTopic
+            ? topicHtml
+            : (
+                '<div class="modeb-actions-grid">' +
+                '<button type="button" class="action-tile" data-act="talk" ' + (talkCount >= 1 ? "disabled" : "") + ">" +
+                '<span class="action-tile-title">💬 日常聊天</span><span class="action-tile-sub">-15 AP｜依回應 +2~5</span></button>' +
+                '<button type="button" class="action-tile" data-act="toggleGift" ' + (giftCount >= 1 ? "disabled" : "") + ">" +
+                '<span class="action-tile-title">🎁 贈送禮物</span><span class="action-tile-sub">-10 AP｜普通+1~2／偏好+5~10</span></button>' +
+                '<button type="button" class="action-tile" data-act="blood" ' + (aff < bloodReq || bloodCount >= 1 ? "disabled" : "") + ">" +
+                '<span class="action-tile-title">🩸 獻血</span><span class="action-tile-sub">-20 AP · 血-20｜忠誠+10~15</span></button>' +
+                '<button type="button" class="action-tile" data-act="intimate" ' + (aff < intReq ? "disabled" : "") + ">" +
+                '<span class="action-tile-title">✦ 親密互動</span><span class="action-tile-sub">門檻 ' + intReq + "｜-30 AP</span></button>" +
+                '<button type="button" class="action-tile" data-act="intimateAdv" ' + (aff < intAdvReq ? "disabled" : "") + ">" +
+                '<span class="action-tile-title">❖ 進階親密</span><span class="action-tile-sub">門檻 ' + intAdvReq + "｜-30 AP</span></button>" +
+                "</div>" +
+                giftTrayHtml +
+                sceneMoveHtml
+            );
+
         el.overlayModeB.innerHTML =
             '<div class="talk-portrait-meta">' + assetTag(portraitFile) + '<button type="button" id="btn-modeb-close">返回探索</button></div>' +
             '<div class="talk-portrait-right">' + renderImageOrSVG(portraitFile, portraitSvg, "layer-img") + "</div>" +
@@ -451,6 +488,7 @@
             '<div class="talk-char-name">' + escapeHtml(charData.name + " · " + charData.title) + "</div>" +
             '<div class="talk-char-sub">個性：' + escapeHtml(charData.traits) + "｜偏好：" + escapeHtml(charData.favoriteLabel) + "</div>" +
             "</div>" +
+            '<span class="tone-tier-badge tier-' + toneTier.id + '">關係：' + escapeHtml(toneTier.label) + "</span>" +
             "</div>" +
             '<div class="dual-bars-grid">' +
             '<div><div class="stat-bar-head"><span>♥ 好感度</span><span>' + aff + " / " + cap + "</span></div>" +
@@ -465,24 +503,11 @@
             '<span class="daily-chip">今日獻血 ' + bloodCount + '/1</span>' +
             '<span class="daily-chip">目前血量 ' + GameAP.getBlood() + '/100</span>' +
             "</div>" +
-            '<div class="modeb-actions-grid">' +
-            '<button type="button" class="action-tile" data-act="talk" ' + (talkCount >= 1 ? "disabled" : "") + ">" +
-            '<span class="action-tile-title">💬 日常聊天</span><span class="action-tile-sub">-15 AP｜好感 +3~5</span></button>' +
-            '<button type="button" class="action-tile" data-act="toggleGift" ' + (giftCount >= 1 ? "disabled" : "") + ">" +
-            '<span class="action-tile-title">🎁 贈送禮物</span><span class="action-tile-sub">-10 AP｜普通+1~2／偏好+5~10</span></button>' +
-            '<button type="button" class="action-tile" data-act="blood" ' + (aff < bloodReq || bloodCount >= 1 ? "disabled" : "") + ">" +
-            '<span class="action-tile-title">🩸 獻血</span><span class="action-tile-sub">-20 AP · 血-20｜忠誠+10~15</span></button>' +
-            '<button type="button" class="action-tile" data-act="intimate" ' + (aff < intReq ? "disabled" : "") + ">" +
-            '<span class="action-tile-title">✦ 親密互動</span><span class="action-tile-sub">門檻 ' + intReq + "｜-30 AP</span></button>" +
-            '<button type="button" class="action-tile" data-act="intimateAdv" ' + (aff < intAdvReq ? "disabled" : "") + ">" +
-            '<span class="action-tile-title">❖ 進階親密</span><span class="action-tile-sub">門檻 ' + intAdvReq + "｜-30 AP</span></button>" +
-            "</div>" +
-            giftTrayHtml +
-            sceneMoveHtml +
+            actionsSectionHtml +
             "</div>" +
             '<div class="talk-dialogue-translucent">' +
             '<div><div class="talk-speaker-tag">' + escapeHtml(charData.name) + '</div><div class="talk-dialogue-text">' + escapeHtml(mb.dialogue) + "</div></div>" +
-            '<div class="talk-dialogue-foot">' + assetTag("ui_dialogue.png / 04_talk") + "<span>地點：" + escapeHtml(GameRoom.getCurrent().name) + "</span></div>" +
+            '<div class="talk-dialogue-foot">' + assetTag("ui_dialogue.png / 04_talk") + "<span>" + escapeHtml((mb.contextTag ? mb.contextTag + "｜" : "") + "地點：" + GameRoom.getCurrent().name) + "</span></div>" +
             "</div>";
 
         $("btn-modeb-close").addEventListener("click", function () {
@@ -490,11 +515,55 @@
             GameUI.render();
         });
 
+        var cancelTopicBtn = $("btn-cancel-topic");
+        if (cancelTopicBtn) {
+            cancelTopicBtn.addEventListener("click", function () {
+                mb.activeTopic = null;
+                var g = GameInteraction.getGreeting(cid, roomId);
+                mb.dialogue = g.dialogue;
+                mb.expression = g.expression;
+                mb.contextTag = g.contextTag;
+                renderModeB();
+            });
+        }
+
+        el.overlayModeB.querySelectorAll(".talk-choice-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                if (!mb.activeTopic) return;
+                var idx = Number(btn.getAttribute("data-choice"));
+                var topicId = mb.activeTopic.id;
+                var res = GameInteraction.resolveTalkChoice(cid, topicId, idx);
+                mb.activeTopic = null;
+                mb.expression = res.expression;
+                mb.dialogue = res.dialogue;
+                mb.contextTag = res.moodTag || toneTier.label;
+                setToast(res.message);
+                handlePostActionTransition(res.triggeredEvent, cid, false);
+            });
+        });
+
         el.overlayModeB.querySelectorAll(".action-tile").forEach(function (btn) {
             btn.addEventListener("click", function () {
                 var act = btn.getAttribute("data-act");
                 if (act === "toggleGift") {
                     mb.giftOpen = !mb.giftOpen;
+                    renderModeB();
+                    return;
+                }
+                if (act === "talk") {
+                    var topicRes = GameInteraction.startTalkTopic(cid, roomId);
+                    if (!topicRes.ok) {
+                        mb.expression = "upset";
+                        mb.dialogue = "（" + topicRes.message + "）";
+                        setToast(topicRes.message);
+                        renderModeB();
+                        return;
+                    }
+                    mb.giftOpen = false;
+                    mb.activeTopic = topicRes.topic;
+                    mb.expression = topicRes.topic.promptExpression || "base";
+                    mb.dialogue = topicRes.topic.prompt;
+                    mb.contextTag = "話題：" + topicRes.topic.tag;
                     renderModeB();
                     return;
                 }
@@ -1065,10 +1134,13 @@
         var cid = GameCore.normalizeCharId(charId);
         var charData = GameAffection.getCharData(cid);
         if (!charData) return;
+        var greeting = GameInteraction.getGreeting(cid, GameRoom.getCurrentId());
         state.modeB = {
             charId: cid,
-            expression: "base",
-            dialogue: "「" + charData.name + " 正在此處。請選擇要進行的互動。」（立繪對話模式 04_talk）",
+            expression: greeting.expression || "base",
+            dialogue: greeting.dialogue,
+            contextTag: greeting.contextTag || "",
+            activeTopic: null,
             giftOpen: false,
             selectedGroupIdx: 0,
             selectedPosIdx: 0

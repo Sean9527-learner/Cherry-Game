@@ -463,54 +463,159 @@
         return h;
     }
 
+    // 一次性解謎／關鍵道具配置（對齊《區域&道具》，附天數／時段／好感門檻避免首日全掃）
+    GameRoom.puzzlePickups = {
+        bathroom: {
+            slotKey: "puzzle_bathroom_sponge",
+            itemId: "item_sponge",
+            x: 36,
+            y: 62,
+            minDay: 1,
+            label: "菜瓜布（洗手台櫃子）"
+        },
+        kitchen: {
+            slotKey: "puzzle_kitchen_herb",
+            itemId: "item_herb",
+            x: 66,
+            y: 58,
+            minDay: 2,
+            label: "驅鬼藥草（牆上乾燥架）"
+        },
+        room_charB: {
+            slotKey: "puzzle_charB_recipe",
+            itemId: "item_recipe",
+            x: 64,
+            y: 59,
+            minDay: 3,
+            altAffection: { charId: "char_B", min: 10 },
+            label: "古舊食譜（書堆夾層）"
+        },
+        balcony: {
+            slotKey: "puzzle_balcony_butterfly",
+            itemId: "item_butterfly",
+            x: 62,
+            y: 61,
+            minDay: 2,
+            minPeriod: 2, // 夜晚／深夜限定
+            label: "死掉的蝴蝶（夜開玫瑰叢）"
+        },
+        attic_3f: {
+            slotKey: "puzzle_attic_key",
+            itemId: "item_key",
+            x: 36,
+            y: 62,
+            minDay: 3,
+            label: "古堡鑰匙（閣樓舊箱）"
+        },
+        church: {
+            slotKey: "puzzle_church_cross",
+            itemId: "item_cross",
+            x: 65,
+            y: 60,
+            minDay: 4,
+            altMinPeriod: 2, // 第 4 天起，或夜晚／深夜提前發現
+            label: "十字架項鍊（禮拜堂講台）"
+        },
+        basement: {
+            slotKey: "puzzle_basement_slime",
+            itemId: "item_slime_liquid",
+            x: 36,
+            y: 63,
+            minDay: 1, // 地下堡壘本身已有男主 1 好感 >= 60 門禁
+            label: "黏呼呼的液體（木箱旁）"
+        }
+    };
+
+    var DAILY_SURPRISE_ROOMS = [
+        "living_room", "kitchen", "bathroom", "garden",
+        "hallway_2f", "attic_3f", "church", "room_charC"
+    ];
+    var DAILY_SURPRISE_POOL = ["item_coin_pouch", "item_daily", "item_coin_pouch", "item_food"];
+
+    // 每日全古堡僅隨機挑選 2 間房刷新 1 個小驚喜（遺落金幣袋或普通小物，絕不刷偏好禮物）
+    GameRoom.getDailySurpriseRooms = function (day) {
+        var d = Number(day || (GameCore.state && GameCore.state.day) || 1);
+        var len = DAILY_SURPRISE_ROOMS.length;
+        var idx1 = (d * 5 + 1) % len;
+        var idx2 = (idx1 + 2 + (d % 3)) % len;
+        if (idx2 === idx1) {
+            idx2 = (idx1 + 1) % len;
+        }
+        return [DAILY_SURPRISE_ROOMS[idx1], DAILY_SURPRISE_ROOMS[idx2]];
+    };
+
+    function isPuzzlePickupUnlocked(cfg, day, period) {
+        if (!cfg) return false;
+        if (cfg.altAffection && window.GameAffection) {
+            if (GameAffection.get(cfg.altAffection.charId) >= cfg.altAffection.min) {
+                return true;
+            }
+        }
+        if (cfg.altMinPeriod !== undefined && period >= cfg.altMinPeriod) {
+            return true;
+        }
+        if (cfg.minDay && day < cfg.minDay) {
+            return false;
+        }
+        if (cfg.minPeriod !== undefined && period < cfg.minPeriod) {
+            return false;
+        }
+        return true;
+    }
+
     GameRoom.getAvailablePickups = function (roomId) {
         var room = GameRoom.get(roomId || GameRoom.getCurrentId());
-        if (!room || !room.items || room.items.length === 0 || GameTime.isFinished()) {
+        if (!room || GameTime.isFinished()) {
             return [];
         }
 
         var day = GameCore.state.day;
+        var period = GameCore.state.period || 0;
         if (!GameCore.state.dailyRoomPickups || GameCore.state.dailyRoomPickups.day !== day) {
             GameCore.state.dailyRoomPickups = { day: day, picked: {} };
         }
+        if (!GameCore.state.pickedPuzzleItems) {
+            GameCore.state.pickedPuzzleItems = {};
+        }
 
-        var pickedMap = GameCore.state.dailyRoomPickups.picked;
-        var roomHash = hashString(room.id);
+        var pickedDaily = GameCore.state.dailyRoomPickups.picked;
+        var pickedPuzzle = GameCore.state.pickedPuzzleItems;
         var result = [];
 
-        if (room.items.length === 1) {
-            var slotKeySingle = room.id + "_0";
-            if (!pickedMap[slotKeySingle]) {
-                var coord0 = (room.pickupCoords && room.pickupCoords[0]) || { x: 35, y: 63 };
-                result.push({
-                    slotKey: slotKeySingle,
-                    itemId: room.items[0],
-                    x: coord0.x,
-                    y: coord0.y
-                });
-            }
-            return result;
+        // 1. 檢查一次性解謎關鍵道具
+        var pCfg = GameRoom.puzzlePickups[room.id];
+        if (pCfg && !pickedPuzzle[pCfg.slotKey] && isPuzzlePickupUnlocked(pCfg, day, period)) {
+            result.push({
+                slotKey: pCfg.slotKey,
+                itemId: pCfg.itemId,
+                x: pCfg.x,
+                y: pCfg.y,
+                isPuzzle: true,
+                label: pCfg.label
+            });
         }
 
-        var primaryIdx = (day + roomHash) % room.items.length;
-        var secondaryIdx = (primaryIdx + 1) % room.items.length;
-        var slotsToSpawn = [primaryIdx];
-        if ((day * 3 + roomHash) % 3 !== 0) {
-            slotsToSpawn.push(secondaryIdx);
-        }
-
-        slotsToSpawn.forEach(function (itemIdx, posIdx) {
-            var slotKey = room.id + "_" + posIdx;
-            if (!pickedMap[slotKey]) {
-                var coord = (room.pickupCoords && room.pickupCoords[posIdx]) || { x: 35 + posIdx * 30, y: 62 };
+        // 2. 檢查是否為今日全堡 2 處小驚喜房間之一
+        var surpriseRooms = GameRoom.getDailySurpriseRooms(day);
+        var sIdx = surpriseRooms.indexOf(room.id);
+        if (sIdx !== -1) {
+            var bonusSlotKey = "bonus_" + room.id + "_" + day;
+            if (!pickedDaily[bonusSlotKey]) {
+                var itemIdx = (day * 3 + hashString(room.id) + sIdx) % DAILY_SURPRISE_POOL.length;
+                var bonusItemId = DAILY_SURPRISE_POOL[itemIdx];
+                var coord = (room.pickupCoords && room.pickupCoords[0]) || { x: 35, y: 63 };
+                if (result.length > 0 && Math.abs(coord.x - result[0].x) < 12) {
+                    coord = { x: coord.x > 50 ? 35 : 66, y: 61 };
+                }
                 result.push({
-                    slotKey: slotKey,
-                    itemId: room.items[itemIdx],
+                    slotKey: bonusSlotKey,
+                    itemId: bonusItemId,
                     x: coord.x,
-                    y: coord.y
+                    y: coord.y,
+                    isSurprise: true
                 });
             }
-        });
+        }
 
         return result;
     };

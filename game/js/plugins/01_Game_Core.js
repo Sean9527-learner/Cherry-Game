@@ -143,6 +143,8 @@
                 day: 1,
                 picked: {}
             },
+            pickedPuzzleItems: {},
+            puzzleFlags: {},
             inventory: {
                 item_candy: 1
             },
@@ -207,6 +209,14 @@
                 day: Number(raw.dailyRoomPickups.day || base.day),
                 picked: Object.assign({}, raw.dailyRoomPickups.picked || {})
             };
+        }
+
+        if (raw.pickedPuzzleItems && typeof raw.pickedPuzzleItems === "object") {
+            base.pickedPuzzleItems = Object.assign({}, raw.pickedPuzzleItems);
+        }
+
+        if (raw.puzzleFlags && typeof raw.puzzleFlags === "object") {
+            base.puzzleFlags = Object.assign({}, raw.puzzleFlags);
         }
 
         base.inventory = {};

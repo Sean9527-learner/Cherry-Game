@@ -107,6 +107,106 @@
             consumable: true,
             bloodRestore: 15,
             desc: "微甜的紅莓糖果。在背包點選「使用」立即回復 15 點血量（0 AP、不推進時段、每日無次數上限）。"
+        },
+        item_steak: {
+            id: "item_steak",
+            name: "補血牛排",
+            category: "消耗品／補血",
+            icon: "item_steak.png",
+            emoji: "🥩",
+            consumable: true,
+            bloodRestore: 35,
+            desc: "依古堡食譜於廚房烹調的紅酒牛排。食用可立即回復 35 點血量（0 AP、不推進時段）。"
+        },
+        item_sponge: {
+            id: "item_sponge",
+            name: "菜瓜布",
+            category: "解謎道具",
+            icon: "item_sponge.png",
+            emoji: "🧽",
+            puzzleItem: true,
+            desc: "在浴室洗手台櫃子找到的粗布菜瓜布，似乎可用來擦拭 2F 長廊沾滿灰塵的陳年盔甲。"
+        },
+        item_herb: {
+            id: "item_herb",
+            name: "驅鬼藥草",
+            category: "解謎道具",
+            icon: "item_herb.png",
+            emoji: "🌿",
+            puzzleItem: true,
+            desc: "懸掛在廚房牆上的乾燥藥草，散發微苦清香，是調藥室秘方缺少的素材之一。"
+        },
+        item_recipe: {
+            id: "item_recipe",
+            name: "古舊食譜",
+            category: "解謎道具",
+            icon: "item_recipe.png",
+            emoji: "📜",
+            puzzleItem: true,
+            desc: "夾在男主 2 房書堆中的料理手稿，記錄著補血牛排的做法，可於廚房料理鍋使用。"
+        },
+        item_butterfly: {
+            id: "item_butterfly",
+            name: "死掉的蝴蝶",
+            category: "解謎道具",
+            icon: "item_butterfly.png",
+            emoji: "🦋",
+            puzzleItem: true,
+            desc: "夜晚於陽台花叢間發現的黑色乾燥蝴蝶標本，是調藥室秘方缺少的素材之一。"
+        },
+        item_key: {
+            id: "item_key",
+            name: "古堡鑰匙",
+            category: "解謎道具",
+            icon: "item_key.png",
+            emoji: "🗝️",
+            puzzleItem: true,
+            desc: "3F 閣樓寶箱中取得的銅製鑰匙，似乎能打開地下堡壘裡上鎖的木箱。"
+        },
+        item_cross: {
+            id: "item_cross",
+            name: "十字架項鍊",
+            category: "解謎道具",
+            icon: "item_cross.png",
+            emoji: "✝️",
+            puzzleItem: true,
+            desc: "在教堂講台拾獲的銀製十字架，可於 2F 樓梯口水晶球前驗證身分。"
+        },
+        item_slime_liquid: {
+            id: "item_slime_liquid",
+            name: "黏呼呼的液體",
+            category: "解謎道具",
+            icon: "item_slime_liquid.png",
+            emoji: "🧪",
+            puzzleItem: true,
+            desc: "從地下堡壘木箱旁收集到的綠色黏稠液體，是調藥室秘方缺少的最後一項素材。"
+        },
+        item_sword: {
+            id: "item_sword",
+            name: "長劍",
+            category: "解謎道具",
+            icon: "item_sword.png",
+            emoji: "⚔️",
+            puzzleItem: true,
+            desc: "擦拭 2F 長廊陳年盔甲後獲得的沉重古劍，似乎能在調藥室密室派上用場。"
+        },
+        item_holy_water: {
+            id: "item_holy_water",
+            name: "聖水",
+            category: "解謎道具",
+            icon: "item_holy_water.png",
+            emoji: "💧",
+            puzzleItem: true,
+            desc: "用古堡鑰匙打開地下堡壘木箱獲得的澄澈液體，教堂講台似乎正需要這份神聖飲品。"
+        },
+        item_coin_pouch: {
+            id: "item_coin_pouch",
+            name: "遺落金幣袋",
+            category: "每日驚喜",
+            icon: "ui_coin.png",
+            emoji: "💰",
+            goldReward: 15,
+            desc: "在古堡角落拾獲的小錢袋，拾取後直接獲得 15 G，可於教堂告解室商店消費。"
         }
     };
 
@@ -1310,15 +1410,29 @@
         });
     };
 
-    // 撿取當前房間內道具（0 AP）
+    // 撿取當前房間內道具（0 AP；支援一次性解謎道具與每日小驚喜金幣袋）
     GameInteraction.pickupItem = function (roomId, slotKey, itemId) {
         if (GameTime.isFinished()) {
             return { ok: false, message: "遊戲期限已結束。" };
         }
-        var rid = GameCore.normalizeRoomId(roomId || GameRoom.getCurrentId());
         var item = GameInteraction.getItem(itemId);
         if (!item) {
             return { ok: false, message: "找不到該道具資料。" };
+        }
+
+        var isPuzzleSlot = typeof slotKey === "string" && slotKey.indexOf("puzzle_") === 0;
+        if (isPuzzleSlot) {
+            if (!GameCore.state.pickedPuzzleItems) {
+                GameCore.state.pickedPuzzleItems = {};
+            }
+            if (GameCore.state.pickedPuzzleItems[slotKey]) {
+                return { ok: false, message: "這個關鍵道具已經拿過了。" };
+            }
+            GameCore.state.pickedPuzzleItems[slotKey] = true;
+            GameCore.addItem(itemId, 1);
+            var pMsg = "發現關鍵道具「" + item.name + "」！（已放入背包）";
+            GameCore.addLog(pMsg);
+            return { ok: true, item: item, isPuzzle: true, message: pMsg };
         }
 
         var day = GameCore.state.day;
@@ -1326,18 +1440,111 @@
             GameCore.state.dailyRoomPickups = { day: day, picked: {} };
         }
         if (GameCore.state.dailyRoomPickups.picked[slotKey]) {
-            return { ok: false, message: "此道具今天已經撿取過了。" };
+            return { ok: false, message: "此處的小驚喜今天已經領取過了。" };
         }
 
         GameCore.state.dailyRoomPickups.picked[slotKey] = true;
-        GameCore.addItem(itemId, 1);
 
-        var msg = "獲得「" + item.name + "」× 1（已放入背包）。";
+        if (item.goldReward) {
+            GameCore.addGold(item.goldReward);
+            var gMsg = "撿到「" + item.name + "」，獲得 " + item.goldReward + " G（餘額 " + GameCore.getGold() + " G）。";
+            GameCore.addLog(gMsg);
+            return { ok: true, item: item, goldGain: item.goldReward, message: gMsg };
+        }
+
+        GameCore.addItem(itemId, 1);
+        var msg = "發現今日小驚喜：「" + item.name + "」× 1（已放入背包）。";
         GameCore.addLog(msg);
         return { ok: true, item: item, message: msg };
     };
 
-    // 使用背包消耗品（例如糖果補血：0 AP、不推進時段、每日無上限）
+    // 房間解謎機關互動（對齊《區域&道具》：盔甲、料理鍋、調藥桌、木箱、水晶球）
+    GameInteraction.roomPuzzles = {
+        hallway_2f: {
+            flag: "armor_cleaned",
+            label: "🛡️ 檢視陳年盔甲",
+            hint: "「陳年盔甲，非常的髒……要是有菜瓜布也許能擦出什麼。」",
+            reqItems: ["item_sponge"],
+            consume: true,
+            rewardItem: "item_sword",
+            successText: "用菜瓜布擦拭陳年盔甲，暗格彈開獲得「長劍」！（「這是給我的嗎？好重」）"
+        },
+        kitchen: {
+            flag: "steak_cooked",
+            label: "🍲 檢視料理鍋",
+            hint: "「讓我想想做什麼料理好呢……如果有食譜就能做補血牛排了。」",
+            reqItems: ["item_recipe"],
+            consume: true,
+            rewardItem: "item_steak",
+            successText: "依古舊食譜烹調完成，獲得「補血牛排」× 1！（「吃點補血料理吧。」）"
+        },
+        lab: {
+            flag: "slime_summoned",
+            label: "📖 檢視調藥秘方",
+            hint: "「缺少素材：驅鬼藥草、死掉的蝴蝶、黏呼呼的液體。」",
+            reqItems: ["item_herb", "item_butterfly", "item_slime_liquid"],
+            consume: true,
+            rewardItem: null,
+            successText: "三種素材融合發光——「密室裡好像出現了什麼……」（已解鎖密室彩蛋旗標）"
+        },
+        basement: {
+            flag: "basement_chest_opened",
+            label: "📦 檢視上鎖木箱",
+            hint: "「木箱似乎上鎖了……需要一把古堡鑰匙。」",
+            reqItems: ["item_key"],
+            consume: true,
+            rewardItem: "item_holy_water",
+            successText: "用古堡鑰匙打開木箱，獲得「聖水」！（「這水是拿來喝的嗎？」）"
+        },
+        stairs_2f: {
+            flag: "crystal_verified",
+            label: "🔮 檢視水晶球",
+            hint: "「十字架能驗證您的身分……也許教堂裡能找到十字架項鍊。」",
+            reqItems: ["item_cross"],
+            consume: false,
+            rewardItem: null,
+            successText: "十字架項鍊在水晶球前泛起微光——「血月之夜，以聖水喚醒教堂講台，便能揭開古堡源頭的真相。」"
+        }
+    };
+
+    GameInteraction.getRoomPuzzle = function (roomId) {
+        var rid = GameCore.normalizeRoomId(roomId || GameRoom.getCurrentId());
+        var cfg = GameInteraction.roomPuzzles[rid];
+        if (!cfg) return null;
+        var flags = GameCore.state.puzzleFlags || {};
+        if (flags[cfg.flag]) return null;
+        return cfg;
+    };
+
+    GameInteraction.interactRoomPuzzle = function (roomId) {
+        var rid = GameCore.normalizeRoomId(roomId || GameRoom.getCurrentId());
+        var cfg = GameInteraction.getRoomPuzzle(rid);
+        if (!cfg) {
+            return { ok: false, solved: false, message: "此處目前沒有待解開的機關。" };
+        }
+        var hasAll = cfg.reqItems.every(function (id) {
+            return GameCore.getItemCount(id) > 0;
+        });
+        if (!hasAll) {
+            return { ok: true, solved: false, message: cfg.hint };
+        }
+        if (cfg.consume) {
+            cfg.reqItems.forEach(function (id) {
+                GameCore.removeItem(id, 1);
+            });
+        }
+        if (!GameCore.state.puzzleFlags) {
+            GameCore.state.puzzleFlags = {};
+        }
+        GameCore.state.puzzleFlags[cfg.flag] = true;
+        if (cfg.rewardItem) {
+            GameCore.addItem(cfg.rewardItem, 1);
+        }
+        GameCore.addLog(cfg.successText);
+        return { ok: true, solved: true, rewardItem: cfg.rewardItem, message: cfg.successText };
+    };
+
+    // 使用背包消耗品（例如糖果／牛排補血：0 AP、不推進時段、每日無上限）
     GameInteraction.useItem = function (itemId) {
         if (GameTime.isFinished()) {
             return { ok: false, message: "遊戲期限已結束。" };
@@ -1347,7 +1554,7 @@
             return { ok: false, message: "找不到此道具。" };
         }
         if (!item.consumable) {
-            return { ok: false, message: "「" + item.name + "」不是消耗品，僅可檢視說明或作為禮物贈送。" };
+            return { ok: false, message: "「" + item.name + "」不是消耗品，僅可檢視說明或作為探索／禮物用途。" };
         }
         if (GameCore.getItemCount(itemId) <= 0) {
             return { ok: false, message: "背包中沒有「" + item.name + "」。" };
@@ -1392,12 +1599,15 @@
         return { ok: true, item: item, price: entry.price, goldLeft: GameCore.getGold(), message: msg };
     };
 
-    // 贈送禮物（會先檢查條件與每日總送禮上限再扣除道具）
+    // 贈送禮物（會先檢查條件與每日總送禮上限再扣除道具；解謎關鍵道具不可送出）
     GameInteraction.giveGift = function (charId, itemId) {
         var cid = GameCore.normalizeCharId(charId);
         var item = GameInteraction.getItem(itemId);
         if (!item) {
             return { ok: false, message: "找不到指定道具。" };
+        }
+        if (item.puzzleItem) {
+            return { ok: false, message: "「" + item.name + "」是探索解謎關鍵道具，不能拿去送禮喔！" };
         }
         if (GameCore.getItemCount(itemId) <= 0) {
             return { ok: false, message: "背包中沒有「" + item.name + "」。" };

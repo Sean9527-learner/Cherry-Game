@@ -298,19 +298,28 @@
         pickups.forEach(function (pk) {
             var item = GameInteraction.getItem(pk.itemId);
             if (!item) return;
+            var prefix = pk.isPuzzle ? "🔍 關鍵：" : "✨ 小驚喜：";
             entitiesHtml +=
                 '<button type="button" class="pickup-hotspot" style="left:' + pk.x + "%; top:" + pk.y + '%;" data-slot="' + escapeHtml(pk.slotKey) + '" data-item="' + escapeHtml(pk.itemId) + '">' +
-                "<span>✨ " + getItemEmoji(item) + " 拾取：" + escapeHtml(item.name) + "</span>" +
+                "<span>" + prefix + getItemEmoji(item) + " " + escapeHtml(item.name) + "</span>" +
                 "</button>";
         });
 
+        var facilityBtns = "";
         if (room.canSleep) {
-            entitiesHtml += '<button type="button" class="btn-gold facility-hotspot" data-facility="sleep">🛏️ ' + escapeHtml(room.facilityLabel) + "</button>";
+            facilityBtns += '<button type="button" class="btn-gold facility-hotspot" data-facility="sleep">🛏️ ' + escapeHtml(room.facilityLabel) + "</button>";
         } else if (room.hasShop) {
-            entitiesHtml += '<button type="button" class="btn-gold facility-hotspot" data-facility="shop">🛒 ' + escapeHtml(room.facilityLabel) + "</button>";
+            facilityBtns += '<button type="button" class="btn-gold facility-hotspot" data-facility="shop">🛒 ' + escapeHtml(room.facilityLabel) + "</button>";
         } else if (room.minigame) {
-            entitiesHtml += '<button type="button" class="btn-gold facility-hotspot" data-facility="minigame" data-game="' + escapeHtml(room.minigame) + '">✦ ' + escapeHtml(room.facilityLabel) + "</button>";
+            facilityBtns += '<button type="button" class="btn-gold facility-hotspot" data-facility="minigame" data-game="' + escapeHtml(room.minigame) + '">✦ ' + escapeHtml(room.facilityLabel) + "</button>";
         }
+
+        var roomPuzzle = GameInteraction.getRoomPuzzle(room.id);
+        if (roomPuzzle) {
+            var puzzleStyle = facilityBtns ? ' style="bottom:118px;"' : "";
+            facilityBtns += '<button type="button" class="btn-gold facility-hotspot" data-facility="puzzle"' + puzzleStyle + ">" + escapeHtml(roomPuzzle.label) + "</button>";
+        }
+        entitiesHtml += facilityBtns;
 
         el.layerEntities.innerHTML = entitiesHtml;
 
@@ -328,8 +337,7 @@
             });
         });
 
-        var facBtn = el.layerEntities.querySelector(".facility-hotspot");
-        if (facBtn) {
+        el.layerEntities.querySelectorAll(".facility-hotspot").forEach(function (facBtn) {
             facBtn.addEventListener("click", function () {
                 var kind = facBtn.getAttribute("data-facility");
                 if (kind === "sleep") {
@@ -339,9 +347,13 @@
                     GameUI.render();
                 } else if (kind === "minigame") {
                     GameUI.openMinigame(facBtn.getAttribute("data-game"));
+                } else if (kind === "puzzle") {
+                    var pRes = GameInteraction.interactRoomPuzzle(room.id);
+                    setToast(pRes.message);
+                    GameUI.render();
                 }
             });
-        }
+        });
 
         // 4 Isometric Diagonal Arrows (nw ↖ / ne ↗ / sw ↙ / se ↘)
         var dirs = [
@@ -398,7 +410,10 @@
         var intAdvReq = GameAffection.getRequired(cid, "intimateAdv");
         var bloodReq = GameAffection.getRequired(cid, "blood");
 
-        var invList = GameCore.getInventoryList();
+        var invList = GameCore.getInventoryList().filter(function (entry) {
+            var it = GameInteraction.getItem(entry.id);
+            return it && !it.puzzleItem;
+        });
         var giftTrayHtml = "";
         if (mb.giftOpen) {
             if (invList.length === 0) {

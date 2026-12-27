@@ -17,7 +17,8 @@
         "minigame": "廚房烤蛋糕（點擊烤箱）",
         "move_ap_cost": 0,
         "pickups": [
-          "驅鬼藥草（點擊牆上的藥草）"
+          "驅鬼藥草（第 2 天起",
+          "點擊牆上的藥草）"
         ],
         "inspect_hint": "（點擊鍋子）「讓我想想做什麼料理好呢。」",
         "notes": "在此房間消耗食譜，可得到消耗品牛排",
@@ -43,7 +44,8 @@
         "minigame": null,
         "move_ap_cost": 0,
         "pickups": [
-          "菜瓜布（點擊洗手台櫃子）"
+          "菜瓜布（第 1 天起",
+          "點擊洗手台櫃子）"
         ],
         "inspect_hint": null,
         "notes": "",
@@ -81,7 +83,8 @@
         "minigame": null,
         "move_ap_cost": 0,
         "pickups": [
-          "食譜（點擊特定書本）"
+          "食譜（第 3 天起或男主 2 好感 ≥ 10",
+          "點擊特定書本）"
         ],
         "inspect_hint": null,
         "notes": "",
@@ -155,7 +158,8 @@
         "minigame": null,
         "move_ap_cost": 0,
         "pickups": [
-          "死掉的蝴蝶（點擊特定花朵）"
+          "死掉的蝴蝶（第 2 天起且夜晚／深夜",
+          "點擊特定花朵）"
         ],
         "inspect_hint": null,
         "notes": "",
@@ -169,7 +173,8 @@
         "minigame": "閣樓觀星（點擊望遠鏡）",
         "move_ap_cost": 0,
         "pickups": [
-          "鑰匙（點擊寶箱）"
+          "鑰匙（第 3 天起",
+          "點擊寶箱）"
         ],
         "inspect_hint": null,
         "notes": "",
@@ -207,7 +212,8 @@
         "minigame": null,
         "move_ap_cost": 0,
         "pickups": [
-          "十字架項鍊（點擊講台）"
+          "十字架項鍊（第 4 天起或夜晚／深夜",
+          "點擊講台）"
         ],
         "inspect_hint": "（點擊講台）「復活…需要神聖的飲品」",
         "notes": "在此房間消耗聖水，當月15日~30日可以解鎖角色D",
@@ -233,7 +239,8 @@
         "minigame": null,
         "move_ap_cost": 0,
         "pickups": [
-          "黏呼呼的液體（點擊木箱）"
+          "黏呼呼的液體（男主 1 好感 ≥ 60 解鎖堡壘後",
+          "點擊木箱）"
         ],
         "inspect_hint": "（點擊木箱）「似乎上鎖了。」",
         "notes": "在此房間消耗鑰匙，可打開寶箱得到聖水",
